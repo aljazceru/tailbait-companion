@@ -141,3 +141,12 @@ bounded scan bursts (~5 s) instead of 30 s waits, and a "companion lost
 *Execution plan for F1–F5: see `workplan-p0-and-idf-port.md` (Track A = P0
 fixes on the Arduino build, Track B = IDF port for the persistent link,
 B0 decides the cheap vs full route).*
+
+## T2 full-matrix run additions (2026-08-17, see tools/e2e/t2-evidence/REPORT.md)
+
+- N1 (app-design): modern Android sends probes WITHOUT SSID for visible
+  networks — hotspot-follow must correlate probe-MAC↔beacon co-occurrence,
+  not probe SSIDs. F12 NEW: capture association-request frames (client MAC
+  + SSID, deterministic timing). F13 NEW: pack multiple records per GATT
+  notification / raise pump budget (drops=2032 under beacon load). F14
+  NEW: channel field from DS IE. Harness fix: SSID display offset 12→13.
