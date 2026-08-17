@@ -10,7 +10,8 @@
 static String inBuf;
 
 static void cmdDevices() {
-  jout("-- devices (" + String(usedDeviceCount()) + ") --");
+  jout("-- devices (" + String(usedDeviceCount()) + "/" + String(MAX_DEVICES) +
+       ", evicted " + String(nDevEvicted) + ") --");
   for (auto& d : devices) {
     if (!d.used) continue;
     char macS[18]; hexMac(d.key, macS, sizeof(macS));

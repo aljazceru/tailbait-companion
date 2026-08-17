@@ -11,6 +11,7 @@ int8_t  curPlace = -1;
 uint32_t nBleSeen = 0, nWifiSeen = 0, cycleCount = 0;
 AlertRow alertRows[6];
 uint8_t  alertCount = 0;
+uint32_t nDevEvicted = 0;   // A1: devices dropped to make room (policy, not silent)
 
 static Preferences prefs;
 
@@ -81,20 +82,50 @@ uint8_t usedDeviceCount() {
 }
 
 // ============================ devices ============================
+// A1: eviction candidate = oldest lastSeenMs among devices that are NOT
+// whitelisted, NOT alerted, and seen at <= 1 place (harmless one-placers).
+// Fallback: oldest lastSeenMs overall except whitelisted.
+static Device* pickEvictee(bool strict) {
+  Device* best = nullptr;
+  for (auto& d : devices) {
+    if (!d.used || d.whitelisted) continue;
+    if (strict && (d.alerted || devicePlaceCount(d) > 1)) continue;
+    if (!best || d.lastSeenMs < best->lastSeenMs) best = &d;
+  }
+  return best;
+}
+
+static Device* evictDevice() {
+  Device* v = pickEvictee(true);
+  if (!v) v = pickEvictee(false);
+  if (!v) return nullptr;             // everything pinned — give up
+  nDevEvicted++;
+  char macS[18]; hexMac(v->key, macS, sizeof(macS));
+  jout("{\"ev\":\"dev_evict\",\"mac\":\"" + String(macS) +
+       "\",\"id\":\"" + String(v->label) +
+       "\",\"ageMs\":" + String(millis() - v->lastSeenMs) +
+       ",\"places\":" + String(devicePlaceCount(*v)) +
+       ",\"hits\":" + String(v->hits) +
+       ",\"total\":" + String(nDevEvicted) + "}");
+  memset(v, 0, sizeof(Device));
+  return v;
+}
+
 Device* findDevice(const uint8_t* key7, bool create) {
   for (auto& d : devices)
     if (d.used && memcmp(d.key, key7, 7) == 0) return &d;
   if (!create) return nullptr;
-  for (auto& d : devices) {
-    if (d.used) continue;
-    memset(&d, 0, sizeof(d));
-    memcpy(d.key, key7, 7);
-    d.used = true;
-    d.highestRssi = -128;
-    d.kind = key7[6];
-    return &d;
-  }
-  return nullptr;
+  Device* slot = nullptr;
+  for (auto& d : devices)
+    if (!d.used) { slot = &d; break; }
+  if (!slot) slot = evictDevice();   // A1: evict-then-insert, never drop
+  if (!slot) return nullptr;
+  memset(slot, 0, sizeof(Device));
+  memcpy(slot->key, key7, 7);
+  slot->used = true;
+  slot->highestRssi = -128;
+  slot->kind = key7[6];
+  return slot;
 }
 
 void recordSighting(const uint8_t* key7, const char* label, int8_t rssi,
@@ -301,7 +332,7 @@ void wlLoad() {
 void dataWipe() {
   memset(devices, 0, sizeof(devices));
   memset(places, 0, sizeof(places));
-  curPlace = -1; nBleSeen = nWifiSeen = 0; alertCount = 0;
+  curPlace = -1; nBleSeen = nWifiSeen = 0; alertCount = 0; nDevEvicted = 0;
 }
 
 // ---- simulation: inject a synthetic stalker seen at 3 synthetic places ----

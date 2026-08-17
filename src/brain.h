@@ -61,6 +61,7 @@ extern int8_t  curPlace;              // most recent place id
 extern uint32_t nBleSeen, nWifiSeen, cycleCount;
 extern AlertRow alertRows[6];
 extern uint8_t  alertCount;
+extern uint32_t nDevEvicted;       // A1: policy evictions since wipe
 
 // ---- places ----
 float placeSimilarity(const Place& a, const Place& b);
