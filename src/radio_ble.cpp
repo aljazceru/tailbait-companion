@@ -21,16 +21,33 @@ static const SvcEntry SVC_TABLE[] = {
 };
 static const size_t SVC_N = sizeof(SVC_TABLE) / sizeof(SVC_TABLE[0]);
 
+bool parseAppleMd(const uint8_t* md, size_t len, AppleParse& out) {
+  if (len < 4) return false;
+  uint16_t cid = md[0] | ((uint16_t)md[1] << 8);
+  if (cid != 0x004C) return false;              // Apple
+
+  uint8_t typ = md[2];
+  if (typ == 0x12 && len >= 5) {                // Find My OFFLINE finding
+    out.isTracker = true;
+    out.separated = (md[4] & 0x04) != 0;        // status byte = md[4]
+    out.typeLabel = "AirTag/FM";
+    // fingerprint: first 5 bytes of pubkey at md[5..9]
+    if (len >= 10) {
+      memcpy(out.fmKey, md + 5, 5);
+      out.useFmKey = true;
+    }
+    return true;
+  }
+  if (typ == 0x02 && md[3] == 0x15) {           // iBeacon
+    out.typeLabel = "iBeacon";
+    return true;
+  }
+  return false;
+}
+
 /**
- * Parse advertisement and record the sighting.
- *
- * Apple Find My payload layout (matches ManufacturerDataParser.kt — the
- * md string here INCLUDES the 2-byte company id):
- *   md[0..1] company id (0x4C 0x00)
- *   md[2]    type (0x12 = Find My offline finding)
- *   md[3]    length (0x19)
- *   md[4]    status byte — bit 2 (0x04) = separated from owner
- *   md[5..10] first 6 bytes of rotating public key (fingerprint source)
+ * Parse advertisement and record the sighting. Apple manufacturer data is
+ * decoded by parseAppleMd() above — layout documented there.
  */
 class ScanCallbacks : public NimBLEScanCallbacks {
   void onScanEnd(const NimBLEScanResults& r, int reason) override {
@@ -69,25 +86,16 @@ class ScanCallbacks : public NimBLEScanCallbacks {
 
     if (adv->haveManufacturerData()) {           // ManufacturerDataParser
       std::string md = adv->getManufacturerData();
-      if (md.size() >= 2) {
-        uint16_t cid = (uint8_t)md[0] | ((uint8_t)md[1] << 8);
-        if (cid == 0x004C && md.size() >= 4) {   // Apple
-          uint8_t typ = (uint8_t)md[2];
-          if (typ == 0x12 && md.size() >= 5) {   // Find My OFFLINE finding
-            separated = (uint8_t)md[4] & 0x04;   // status byte = md[4]
-            isTracker = true;
-            type = "AirTag/FM";
-            if (!label[0]) strncpy(label, type, 16);
-            // fingerprint: first 5 bytes of pubkey at md[5..9]
-            if (md.size() >= 10) {
-              fmKey[0] = 'F'; fmKey[1] = 'M';
-              memcpy(fmKey + 2, md.data() + 5, 5);
-              useFmKey = true;
-            }
-          } else if (typ == 0x02 && md.size() >= 4 && (uint8_t)md[3] == 0x15) {
-            type = "iBeacon";
-            if (!label[0]) strncpy(label, type, 16);
-          }
+      AppleParse ap{};                           // value-init: all false/nullptr
+      if (parseAppleMd((const uint8_t*)md.data(), md.size(), ap)) {
+        if (ap.isTracker) isTracker = true;
+        separated = ap.separated;
+        type = ap.typeLabel;
+        if (!label[0]) strncpy(label, ap.typeLabel, 16);
+        if (ap.useFmKey) {
+          fmKey[0] = 'F'; fmKey[1] = 'M';
+          memcpy(fmKey + 2, ap.fmKey, 5);
+          useFmKey = true;
         }
       }
     }
