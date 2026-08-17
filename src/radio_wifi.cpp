@@ -184,8 +184,40 @@ void updatePlace() {
       }
     }
   }
+  // A2.2 fingerprint hysteresis: an AP that is in the CURRENT place's
+  // fingerprint stays in the new one unless it scans >= PLACE_HYST_DB
+  // below the weakest member — RSSI jitter can no longer churn membership.
+  // (APs absent from this scan have no evidence and are not held.)
+  if (curPlace >= 0 && curPlace < (int8_t)MAX_PLACES && places[curPlace].used) {
+    const Place& cp = places[curPlace];
+    for (uint8_t h = 0; h < cp.nAps; h++) {
+      int8_t hr = INT8_MIN;
+      for (uint16_t i = 0; i < got; i++)
+        if (macEq(recs[i].bssid, cp.macs[h])) { hr = recs[i].rssi; break; }
+      if (hr == INT8_MIN) continue;            // not seen this scan
+      bool listed = false;
+      for (uint8_t i = 0; i < fn; i++)
+        if (macEq(fm[i], cp.macs[h])) { listed = true; break; }
+      if (listed) continue;
+      if (hr < fr[fn - 1] - PLACE_HYST_DB) continue;  // fell too far
+      if (fn < MAX_FP_APS) fn++;               // room: append at the tail
+      // full: incumbent displaces the weakest member, then re-sort
+      memcpy(fm[fn - 1], cp.macs[h], 6);
+      fr[fn - 1] = hr;
+      for (int8_t k = fn - 1; k > 0 && fr[k] > fr[k - 1]; k--) {
+        uint8_t tm[6]; memcpy(tm, fm[k], 6); memcpy(fm[k], fm[k-1], 6); memcpy(fm[k-1], tm, 6);
+        int8_t tr = fr[k]; fr[k] = fr[k-1]; fr[k-1] = tr;
+      }
+    }
+  }
   if (fn < 2) return;                        // not enough context
   int8_t p = findOrCreatePlace(fm, fr, fn);
+  if (p == PLACE_PENDING) {
+    // A2.3: candidate awaits a confirming scan; keep attributing
+    // sightings to the last confirmed place meanwhile (~1 cycle cost).
+    jout("{\"ev\":\"place_pending\",\"aps\":" + String(fn) + "}");
+    return;
+  }
   if (p == curPlace) {
     places[p].lastMs = millis();
     places[p].visits++;

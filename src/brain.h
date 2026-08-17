@@ -64,9 +64,16 @@ extern uint8_t  alertCount;
 extern uint32_t nDevEvicted;       // A1: policy evictions since wipe
 
 // ---- places ----
+// findOrCreatePlace() result when a new-place candidate is awaiting its
+// confirming second scan (A2.3). Callers keep the previous curPlace.
+static const int8_t PLACE_PENDING = -2;
 float placeSimilarity(const Place& a, const Place& b);
 int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n);
 uint8_t countPlaces();
+
+// ---- A2.1: runtime new-place threshold (NVS-persisted, default 0.35) ----
+float getPlaceSim();
+void setPlaceSim(float v);          // clamps to (0,1]; persists + emits place_sim
 
 // ---- devices ----
 Device* findDevice(const uint8_t* key7, bool create);

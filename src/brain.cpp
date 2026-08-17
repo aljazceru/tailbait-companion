@@ -15,6 +15,38 @@ uint32_t nDevEvicted = 0;   // A1: devices dropped to make room (policy, not sil
 
 static Preferences prefs;
 
+// A2.3: new-place candidate awaiting a confirming second scan. Place-shaped
+// so placeSimilarity() can score it; `used` doubles as the live flag.
+static Place pendingCand = {};
+
+// ---- A2.1: runtime new-place threshold (NVS-persisted) ----
+static bool  simLoaded = false;
+static float placeSimNew = PLACE_SIM_NEW_DEFAULT;
+
+static void placeSimLoad() {   // lazy: NVS is up once the Arduino core is
+  if (simLoaded) return;       // initialized; first caller happens well after
+  simLoaded = true;
+  prefs.begin("tailbait", true);
+  placeSimNew = prefs.getFloat("placeSim", PLACE_SIM_NEW_DEFAULT);
+  prefs.end();
+}
+
+float getPlaceSim() {
+  placeSimLoad();
+  return placeSimNew;
+}
+
+void setPlaceSim(float v) {
+  if (v <= 0.0f || v > 1.0f) return;         // reject nonsense
+  placeSimNew = v;
+  simLoaded = true;
+  prefs.begin("tailbait", false);
+  prefs.putFloat("placeSim", v);
+  prefs.end();
+  pendingCand = {};                          // threshold change invalidates it
+  jout("{\"ev\":\"place_sim\",\"v\":" + String(v, 2) + "}");
+}
+
 // ============================ places ============================
 float placeSimilarity(const Place& a, const Place& b) {
   if (!a.nAps || !b.nAps) return 0;
@@ -35,18 +67,25 @@ static void sweepPlaceStats(uint8_t slot) {
   if (curPlace == (int8_t)slot) curPlace = -1;   // no dangling current place
 }
 
-int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n) {
+// Commit a fingerprint as a place, NOW: A2.4 merge guard, slot allocation
+// (with the A0 recycle sweep) and the place_new event. Used by the confirmed
+// two-scan path and by simInject() (one-shot sim bypasses confirmation).
+static int8_t commitPlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n) {
   Place tmp = {};
   tmp.nAps = n;
   memcpy(tmp.macs, macs, n * 6);
   memcpy(tmp.rssi, rssi, n);
-  float bestSim = 0; int8_t bestIdx = -1;
+  // A2.4 top-AP merge guard: same strongest AP + Jaccard >= PLACE_MERGE_SIM
+  // => fold into the existing place instead of creating a near-duplicate.
+  // (The candidate never held device stats, so nothing needs redirecting.)
   for (uint8_t i = 0; i < MAX_PLACES; i++) {
-    if (!places[i].used) continue;
-    float s = placeSimilarity(places[i], tmp);
-    if (s > bestSim) { bestSim = s; bestIdx = i; }
+    if (!places[i].used || !places[i].nAps || !n) continue;
+    if (!macEq(places[i].macs[0], macs[0])) continue;
+    if (placeSimilarity(places[i], tmp) < PLACE_MERGE_SIM) continue;
+    places[i].lastMs = millis();
+    places[i].visits++;
+    return (int8_t)i;
   }
-  if (bestSim >= PLACE_SIM_NEW) return bestIdx;
   int8_t slot = -1;
   for (uint8_t i = 0; i < MAX_PLACES; i++)
     if (!places[i].used) { slot = i; break; }
@@ -67,6 +106,41 @@ int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n)
   jout("{\"ev\":\"place_new\",\"id\":" + String(slot) + ",\"aps\":" + String(n) +
        ",\"top\":\"" + top1 + "\"}");
   return slot;
+}
+
+// A2.3: two-scan confirmation. A scan dissimilar (< threshold) from ALL
+// committed places only STAGES a candidate; the place is committed when the
+// next scan is also dissimilar from all committed places AND similar to the
+// candidate. Any match against a committed place drops the candidate.
+int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n) {
+  if (!n) return -1;
+  Place tmp = {};
+  tmp.nAps = n;
+  memcpy(tmp.macs, macs, n * 6);
+  memcpy(tmp.rssi, rssi, n);
+  float sim = getPlaceSim();
+  float bestSim = 0; int8_t bestIdx = -1;
+  for (uint8_t i = 0; i < MAX_PLACES; i++) {
+    if (!places[i].used) continue;
+    float s = placeSimilarity(places[i], tmp);
+    if (s > bestSim) { bestSim = s; bestIdx = i; }
+  }
+  if (bestSim >= sim) {                       // still at a known place
+    pendingCand = {};
+    return bestIdx;
+  }
+  if (pendingCand.used) {                     // second scan decides candidate
+    bool confirmed = placeSimilarity(pendingCand, tmp) >= sim;
+    pendingCand = {};
+    if (confirmed)
+      return commitPlace(macs, rssi, n);      // confirmed -> commit (A2.4 guard inside)
+    // else: fall through, stage this scan as the new candidate
+  }
+  pendingCand.used = true;
+  pendingCand.nAps = n;
+  memcpy(pendingCand.macs, macs, n * 6);
+  memcpy(pendingCand.rssi, rssi, n);
+  return PLACE_PENDING;
 }
 
 uint8_t countPlaces() {
@@ -332,6 +406,7 @@ void wlLoad() {
 void dataWipe() {
   memset(devices, 0, sizeof(devices));
   memset(places, 0, sizeof(places));
+  pendingCand = {};                 // drop any unconfirmed candidate
   curPlace = -1; nBleSeen = nWifiSeen = 0; alertCount = 0; nDevEvicted = 0;
 }
 
@@ -352,7 +427,7 @@ bool simInject(bool tracker, const uint8_t mac[6]) {
       fm[i][3] = (uint8_t)(0xB0 | p); fm[i][4] = i; fm[i][5] = (uint8_t)(0x50 + p * 0x11 + i);
       fr[i] = (int8_t)(-40 - i * 3);
     }
-    made[p] = findOrCreatePlace(fm, fr, MAX_FP_APS);
+    made[p] = commitPlace(fm, fr, MAX_FP_APS);   // direct commit — one-shot sim
   }
   uint8_t key[7]; memcpy(key, mac, 6); key[6] = K_BLE;
   uint32_t t = millis();
