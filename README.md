@@ -81,6 +81,7 @@ buffered in a 8 KB drop-oldest ring; drops are counted in STATUS.
     wipe
     mode [carry|sentinel]            # companion link mode
     dwell [ms]                       # sniffer channel dwell
+    placeSim [0..1]                  # new-place Jaccard threshold (NVS)
     link                             # link status
     tsync <epochSeconds>             # manual time sync
 

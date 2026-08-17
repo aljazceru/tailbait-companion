@@ -37,7 +37,7 @@ float getPlaceSim() {
 }
 
 void setPlaceSim(float v) {
-  if (v <= 0.0f || v > 1.0f) return;         // reject nonsense
+  if (!(v > 0.0f && v <= 1.0f)) return;      // reject nonsense + NaN
   placeSimNew = v;
   simLoaded = true;
   prefs.begin("tailbait", false);
@@ -71,10 +71,12 @@ static void sweepPlaceStats(uint8_t slot) {
 // (with the A0 recycle sweep) and the place_new event. Used by the confirmed
 // two-scan path and by simInject() (one-shot sim bypasses confirmation).
 static int8_t commitPlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n) {
+  if (n > MAX_FP_APS) n = MAX_FP_APS;         // fingerprint arrays are MAX_FP_APS
   Place tmp = {};
   tmp.nAps = n;
   memcpy(tmp.macs, macs, n * 6);
   memcpy(tmp.rssi, rssi, n);
+  char top1[18]; hexMac(macs[0], top1, sizeof(top1));
   // A2.4 top-AP merge guard: same strongest AP + Jaccard >= PLACE_MERGE_SIM
   // => fold into the existing place instead of creating a near-duplicate.
   // (The candidate never held device stats, so nothing needs redirecting.)
@@ -84,6 +86,8 @@ static int8_t commitPlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n
     if (placeSimilarity(places[i], tmp) < PLACE_MERGE_SIM) continue;
     places[i].lastMs = millis();
     places[i].visits++;
+    jout("{\"ev\":\"place_merge\",\"id\":" + String(i) +
+         ",\"top\":\"" + top1 + "\"}");
     return (int8_t)i;
   }
   int8_t slot = -1;
@@ -102,7 +106,6 @@ static int8_t commitPlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n
   memcpy(p.rssi, rssi, n);
   p.visits = 1;
   p.firstMs = p.lastMs = millis();
-  char top1[18]; hexMac(macs[0], top1, sizeof(top1));
   jout("{\"ev\":\"place_new\",\"id\":" + String(slot) + ",\"aps\":" + String(n) +
        ",\"top\":\"" + top1 + "\"}");
   return slot;
@@ -114,6 +117,7 @@ static int8_t commitPlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n
 // candidate. Any match against a committed place drops the candidate.
 int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n) {
   if (!n) return -1;
+  if (n > MAX_FP_APS) n = MAX_FP_APS;         // fingerprint arrays are MAX_FP_APS
   Place tmp = {};
   tmp.nAps = n;
   memcpy(tmp.macs, macs, n * 6);
@@ -418,6 +422,7 @@ void dataWipe() {
 bool simInject(bool tracker, const uint8_t mac[6]) {
   static uint8_t nonce = 0;
   nonce++;                                     // unique APs per call
+  pendingCand = {};                  // sim commits invalidate any staged candidate
   const uint8_t NPL = 3;                        // 3 distinct places
   int8_t made[NPL];
   for (uint8_t p = 0; p < NPL; p++) {
