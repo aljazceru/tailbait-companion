@@ -22,6 +22,13 @@ static const SvcEntry SVC_TABLE[] = {
 static const size_t SVC_N = sizeof(SVC_TABLE) / sizeof(SVC_TABLE[0]);
 
 bool parseAppleMd(const uint8_t* md, size_t len, AppleParse& out) {
+  // self-initializing: caller may pass an uninitialized AppleParse
+  out.isTracker = false;
+  out.separated = false;
+  out.useFmKey  = false;
+  memset(out.fmKey, 0, sizeof(out.fmKey));
+  out.typeLabel = "";
+
   if (len < 4) return false;
   uint16_t cid = md[0] | ((uint16_t)md[1] << 8);
   if (cid != 0x004C) return false;              // Apple
