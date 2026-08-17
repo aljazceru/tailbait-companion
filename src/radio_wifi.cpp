@@ -16,6 +16,7 @@ static uint8_t curChannel = 0;    // channel the radio is listening on
 static RateGate probeGate(GATE_PROBE_MS, 64);
 static RateGate staGate(GATE_STA_MS, 64);
 static RateGate beaconGate(GATE_BEACON_MS, 32);
+static RateGate assocGate(GATE_ASSOC_MS, 32);
 
 static void wifiBegin() {
   if (wifiUp) return;
@@ -82,18 +83,39 @@ static void snifferCb(void* buf, wifi_promiscuous_pkt_type_t /*type*/) {
   uint8_t toDS = f[1] & 0x01, fromDS = f[1] & 0x02;
   const uint8_t* tx = f + 10;                       // addr2 = transmitter
   int8_t rssi = (int8_t)pkt->rx_ctrl.rssi;
-  uint8_t ch = curChannel;
   uint32_t now = millis();
 
   bool isProbe  = (fcType == 0 && fcSub == 4);
   bool isBeacon = (fcType == 0 && fcSub == 8);
+  bool isAssoc  = (fcType == 0 && (fcSub == 0 || fcSub == 1));  // (re)assoc req
   bool isStaData = (fcType == 2 && toDS && !fromDS);  // client -> AP
-  if (!isProbe && !isBeacon && !isStaData) return;
+  if (!isProbe && !isBeacon && !isAssoc && !isStaData) return;
+
+  // N4: frame's TRUE channel from the DS Parameter IE when present;
+  // fall back to the current hop channel (adjacent bleed arrives tuned elsewhere)
+  const uint8_t* ies = nullptr;
+  uint16_t iesLen = 0;
+  if (isProbe)      { ies = f + 24; iesLen = flen - 24; }
+  else if (isBeacon){ if (flen < 36) return; ies = f + 36; iesLen = flen - 36; }
+  else if (isAssoc) { uint16_t off = (fcSub == 1) ? 34 : 28;  // reassoc: +6B current-AP
+                      if (flen <= off) return; ies = f + off; iesLen = flen - off; }
+  uint8_t ch = ies ? findDsChannelIe(ies, iesLen, curChannel) : curChannel;
+
+  if (isAssoc) {
+    // F12/N3: deterministic join event — client MAC + the SSID it joins.
+    // Modern Android probes carry empty SSIDs for visible networks (N1),
+    // so assoc-req is the reliable "phone joined hotspot X" signal.
+    uint8_t sl = 0;
+    const uint8_t* ssid = findSsidIe(ies, iesLen, sl);
+    recordSta(tx, rssi, ch);   // strong presence signal for local places too
+    if (assocGate.allow(tx, now))
+      clink::emitWifiAssoc(tx, rssi, ch, (ssid && sl) ? ssid : nullptr,
+                           (ssid && sl) ? sl : 0);
+    return;
+  }
 
   if (isProbe) {
     // proper IE iteration (SSID need not be the first IE)
-    const uint8_t* ies = f + 24;
-    uint16_t iesLen = flen - 24;
     uint8_t sl = 0;
     const uint8_t* ssid = findSsidIe(ies, iesLen, sl);
     if (ssid && sl > 0 && sl <= 16) {
@@ -110,15 +132,11 @@ static void snifferCb(void* buf, wifi_promiscuous_pkt_type_t /*type*/) {
   if (isBeacon) {
     // stream beacons to phone (hotspot-follow detection); not tracked locally
     // (stationary APs would flood the device table; place fingerprints cover them)
-    if (flen >= 36) {
-      const uint8_t* ies = f + 36;
-      uint16_t iesLen = flen - 36;
-      uint8_t sl = 0;
-      const uint8_t* ssid = findSsidIe(ies, iesLen, sl);
-      if (beaconGate.allow(tx, now))
-        clink::emitWifiBeacon(tx, rssi, ch, (ssid && sl && sl <= 32) ? ssid : nullptr,
-                             (ssid && sl) ? sl : 0);
-    }
+    uint8_t sl = 0;
+    const uint8_t* ssid = findSsidIe(ies, iesLen, sl);
+    if (beaconGate.allow(tx, now))
+      clink::emitWifiBeacon(tx, rssi, ch, (ssid && sl && sl <= 32) ? ssid : nullptr,
+                            (ssid && sl) ? sl : 0);
     return;
   }
 
@@ -141,7 +159,10 @@ void sniff(uint32_t durMs) {
     curChannel = ch;
     ci++;
     uint32_t dEnd = millis() + clink::dwellMs();
-    while (millis() < dEnd) delay(10);
+    while (millis() < dEnd) {
+      clink::pump();   // N2/F13: drain the ring DURING the blocking sniff —
+      delay(5);        // otherwise the link starves for the whole 8 s phase
+    }
   }
   esp_wifi_set_promiscuous(false);
   promisc = false;

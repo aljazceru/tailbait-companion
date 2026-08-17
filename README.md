@@ -28,6 +28,17 @@ hours — backlog sync is future work).
 
 ## What it sees
 
+- **WiFi (promiscuous, channel-hopping)**: probe requests (client MAC,
+  randomized-MAC flag, directed-probe SSIDs -> shadow identity), station
+  data frames, AP beacons (hotspot-follow detection on the phone), and
+  association requests (client MAC + SSID of the network being joined).
+
+  Note for app-side hotspot-follow: modern Android sends probes with an
+  EMPTY SSID for visible networks (wildcard probes; directed SSID probes
+  only target hidden networks). Correlate probe-MAC co-occurrence with
+  beacon BSSIDs instead of relying on probe SSIDs; the assoc-req record
+  (type 06) is the deterministic "joined network X" event.
+
 - **BLE** advertisements: tracker service UUIDs (SmartTag, Find My, Tile,
   Chipolo, Pebblebee, Cube, eufy, JioTag, Google FMDN), Apple Find My
   offline-finding frames with separated-from-owner bit and pubkey
@@ -58,6 +69,7 @@ default to 247).
   - `01 BLE_ADV`   mac[6] rssi(i8) t(u32) advLen(u8) adv[]
   - `02 WIFI_PROBE` mac[6] rssi(i8) ch(u8) t(u32) ssidLen(u8) ssid[]
   - `03 WIFI_STA`  mac[6] rssi(i8) ch(u8) t(u32)
+  - `06 WIFI_ASSOC` mac[6] rssi(i8) ch(u8) t(u32) ssidLen(u8) ssid[]  (assoc/reassoc request)
   - `04 WIFI_BEACON` mac[6] rssi(i8) ch(u8) t(u32) ssidLen(u8) ssid[]
   - `05 ALERT`     score255(u8) places(u8) flags(u8) labelLen(u8) label[]
   - `10 STATUS`    fwMaj fwMin mode subscribed tsync phase placeCnt devCnt

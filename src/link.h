@@ -61,6 +61,9 @@ void emitWifiProbe(const uint8_t* mac, int8_t rssi, uint8_t ch,
 void emitWifiSta(const uint8_t* mac, int8_t rssi, uint8_t ch);
 void emitWifiBeacon(const uint8_t* mac, int8_t rssi, uint8_t ch,
                     const uint8_t* ssid, uint8_t ssidLen);
+// F12: association request record (client joining network w/ SSID)
+void emitWifiAssoc(const uint8_t* mac, int8_t rssi, uint8_t ch,
+                   const uint8_t* ssid, uint8_t ssidLen);
 void emitAlert(const char* label, float score, uint8_t places,
                bool tracker, bool separated);
 

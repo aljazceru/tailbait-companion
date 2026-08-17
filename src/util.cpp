@@ -29,6 +29,17 @@ const uint8_t* findSsidIe(const uint8_t* ies, uint16_t iesLen, uint8_t& ssidLen)
   return nullptr;
 }
 
+uint8_t findDsChannelIe(const uint8_t* ies, uint16_t iesLen, uint8_t dflt) {
+  uint16_t i = 0;
+  while (i + 2 <= iesLen) {
+    uint8_t id = ies[i], len = ies[i + 1];
+    if (i + 2 + len > iesLen) break;
+    if (id == 0x03 && len >= 1) return ies[i + 2];
+    i += 2 + len;
+  }
+  return dflt;
+}
+
 RateGate::RateGate(uint32_t intervalMs, size_t capacity)
     : _interval(intervalMs), _cap(capacity), _ents(new Ent[capacity]()) {}
 

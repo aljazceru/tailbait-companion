@@ -76,6 +76,7 @@ static const uint32_t GATE_BLE_MS    = 3000;  // BLE adv per MAC
 static const uint32_t GATE_STA_MS    = 5000;  // WiFi station data per MAC
 static const uint32_t GATE_PROBE_MS  = 5000;  // WiFi probe per MAC
 static const uint32_t GATE_BEACON_MS = 20000; // AP beacon per BSSID
+static const uint32_t GATE_ASSOC_MS  = 5000;  // assoc/reassoc-req per MAC
 
 // ================= companion link (GATT) =================
 // Persistent link: NimBLE stays up across WiFi phases (controller coex).
@@ -93,4 +94,5 @@ static const uint32_t GATE_BEACON_MS = 20000; // AP beacon per BSSID
 // record ring buffer for the link (drop-oldest)
 static const size_t LINK_RING_SIZE = 8192;
 // max notifications per clink::pump() call (GATT backpressure)
-static const uint8_t LINK_MAX_NOTIF_PER_PUMP = 4;
+static const uint8_t LINK_MAX_NOTIF_PER_PUMP = 8;  // batches per pump; records
+// are packed several per notification up to MTU space (N2/F13 drop fix)

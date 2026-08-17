@@ -144,9 +144,11 @@ B0 decides the cheap vs full route).*
 
 ## T2 full-matrix run additions (2026-08-17, see tools/e2e/t2-evidence/REPORT.md)
 
-- N1 (app-design): modern Android sends probes WITHOUT SSID for visible
-  networks — hotspot-follow must correlate probe-MAC↔beacon co-occurrence,
-  not probe SSIDs. F12 NEW: capture association-request frames (client MAC
-  + SSID, deterministic timing). F13 NEW: pack multiple records per GATT
-  notification / raise pump budget (drops=2032 under beacon load). F14
-  NEW: channel field from DS IE. Harness fix: SSID display offset 12→13.
+X- N1–N6 RESOLVED (2026-08-17, verified live): F12 assoc-req capture —
+  synthetic (400 frames, ssid='TB-ASSOC-TEST' ch=6) AND live Pixel 9a
+  (`WIFI_ASSOC 1A:90:B6:E8:68:09 ch=6 ssid='TB-HOTSPOT-E2E'`); F13 record
+  packing + pump-during-sniff — drops 2032→6; F14 DS-IE channel — beacons
+  now log true ch=6; harness SSID offset fixed (12→13); UART TX buffer
+  4096; N1 documented in README for the app-side analyzer (correlate
+  probe-MAC↔beacon co-occurrence; assoc-req is the deterministic join
+  event).

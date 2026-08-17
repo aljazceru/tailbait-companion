@@ -8,7 +8,7 @@ namespace clink {
 // ---- record type ids ----
 enum RecType : uint8_t {
   R_BLE_ADV = 0x01, R_WIFI_PROBE = 0x02, R_WIFI_STA = 0x03,
-  R_WIFI_BEACON = 0x04, R_ALERT = 0x05, R_STATUS = 0x10,
+  R_WIFI_BEACON = 0x04, R_ALERT = 0x05, R_WIFI_ASSOC = 0x06, R_STATUS = 0x10,
 };
 enum CtrlType : uint8_t {
   C_SET_TIME = 0x01, C_SET_MODE = 0x02, C_FLUSH = 0x03,
@@ -188,22 +188,27 @@ void stackDown() {
 
 void pump() {
   if (!dataChr || !dataSubscribed || !connActive) return;
-  uint8_t n = 0;
-  uint8_t buf[244];
-  while (n < LINK_MAX_NOTIF_PER_PUMP) {
+  size_t mtuSpace = peerMtu > 3 ? peerMtu - 3 : 20;
+  if (mtuSpace > 244) mtuSpace = 244;
+  for (uint8_t n = 0; n < LINK_MAX_NOTIF_PER_PUMP; n++) {
+    uint8_t buf[244];
+    size_t used = 0;
     portENTER_CRITICAL(&ringMux);
-    if (rUsed < 2) { portEXIT_CRITICAL(&ringMux); break; }
-    size_t rec = 2 + (size_t)ring[(rTail + 1) % LINK_RING_SIZE];
-    if (rec > rUsed) { rHead = rTail = rUsed = 0; portEXIT_CRITICAL(&ringMux); break; }
-    size_t mtuSpace = (peerMtu > 3 ? peerMtu - 3 : 20);
-    if (rec > mtuSpace || rec > sizeof(buf)) { ringSkipRecord(); dropCount++; portEXIT_CRITICAL(&ringMux); continue; }
-    // read record bytes without popping
-    size_t pos = rTail;
-    for (size_t i = 0; i < rec; i++) { buf[i] = ring[pos]; pos = (pos + 1) % LINK_RING_SIZE; }
-    rTail = pos; rUsed -= rec;
+    while (rUsed >= 2) {
+      size_t rec = 2 + (size_t)ring[(rTail + 1) % LINK_RING_SIZE];
+      if (rec > rUsed) { rHead = rTail = rUsed = 0; break; }   // corrupt: reset
+      if (used > 0 && rec > mtuSpace - used) break;             // batch full
+      if (used == 0 && rec > mtuSpace) {                        // can't ever send
+        ringSkipRecord(); dropCount++;
+        break;
+      }
+      size_t pos = rTail;                                       // copy + pop
+      for (size_t i = 0; i < rec; i++) { buf[used + i] = ring[pos]; pos = (pos + 1) % LINK_RING_SIZE; }
+      rTail = pos; rUsed -= rec; used += rec;
+    }
     portEXIT_CRITICAL(&ringMux);
-    dataChr->notify(buf, rec);
-    n++;
+    if (used == 0) return;
+    dataChr->notify(buf, used);   // several records per notification (N2/F13)
   }
 }
 
@@ -300,6 +305,26 @@ void emitWifiBeacon(const uint8_t* mac, int8_t rssi, uint8_t ch,
   p[n++] = sl;
   if (sl && ssid) { memcpy(p + n, ssid, sl); n += sl; }
   ringWrite(R_WIFI_BEACON, p, n);
+}
+
+// F12/N3: association/reassociation request — client MAC + SSID of the
+// network it is JOINING, deterministic timing (unlike bursty probes).
+// Modern Android probes carry an empty SSID for visible networks (N1),
+// so this is the reliable "phone joined hotspot X" signal.
+void emitWifiAssoc(const uint8_t* mac, int8_t rssi, uint8_t ch,
+                   const uint8_t* ssid, uint8_t ssidLen) {
+  if (curMode != MODE_CARRY) return;
+  uint8_t p[6 + 1 + 1 + 4 + 1 + 32];
+  uint8_t n = 0;
+  memcpy(p, mac, 6); n += 6;
+  p[n++] = (uint8_t)rssi;
+  p[n++] = ch;
+  uint32_t t = stampNow();
+  memcpy(p + n, &t, 4); n += 4;
+  uint8_t sl = ssidLen > 32 ? 32 : ssidLen;
+  p[n++] = sl;
+  if (sl && ssid) { memcpy(p + n, ssid, sl); n += sl; }
+  ringWrite(R_WIFI_ASSOC, p, n);
 }
 
 void emitAlert(const char* label, float score, uint8_t places,

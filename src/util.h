@@ -28,6 +28,13 @@ uint16_t hashBuf(const uint8_t* s, uint8_t len);
 const uint8_t* findSsidIe(const uint8_t* ies, uint16_t iesLen, uint8_t& ssidLen);
 
 /**
+ * Extract the DS Parameter Set IE (id 0x03) channel — the frame's TRUE
+ * channel, vs the sniffer's current hop channel (adjacent-channel frames
+ * are received while tuned elsewhere). Falls back to dflt when absent.
+ */
+uint8_t findDsChannelIe(const uint8_t* ies, uint16_t iesLen, uint8_t dflt);
+
+/**
  * Simple per-MAC rate gate used to throttle the companion record stream.
  * Keeps a small MAC->lastMs table; entries too old are replaced.
  */

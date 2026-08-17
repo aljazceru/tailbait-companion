@@ -39,6 +39,7 @@ static void pushStatus() {
 }
 
 void setup() {
+  Serial.setTxBufferSize(4096);   // N6: serial dropped lines under load
   Serial.begin(115200);
   delay(200);
 
