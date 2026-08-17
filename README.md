@@ -1,74 +1,123 @@
-# TailBait-ESP32
+# TailBait-Companion
 
-A port of the [TailBait](../tailbait/) anti-stalking detection core to the
-LILYGO TTGO T-Display v1.1 (ESP32, ST7789 135x240, CH9102F).
+ESP32 companion firmware for [TailBait](../tailbait/) — the anti-stalking
+detector for Android. Evolved from the standalone
+[tailbait-esp32](../tailbait-esp32/) port into a **dual-mode** device.
 
-## What it does
+Built and verified with PlatformIO for four boards (TTGO T-Display v1.1,
+generic ESP32, ESP32-S3, ESP32-C3).
 
-Continuously watches for devices around you — **both BLE and WiFi** — and
-alerts when one keeps showing up across many distinct *places*.
+## Two modes
 
-## Mapping from the Android app
+**SENTINEL (default)** — the original standalone behavior, unchanged:
+continuously watches BLE + WiFi around it, computes "places" from
+surrounding-AP fingerprints (Jaccard similarity, no GPS needed), scores
+devices with the same 7-factor threat model as the Android app, alerts on
+the display/serial. Leave it wall-powered at home/office/hotel.
 
-| TailBait (Android)                | This port                                        |
-|-----------------------------------|--------------------------------------------------|
-| GPS locations (lat/lon, Haversine)| Place = fingerprint of nearby AP BSSIDs (Jaccard) |
-| ≥3 distinct locations, ≥100 m     | ≥3 distinct places (Jaccard < 0.90)              |
-| ThreatScoreCalculator (7 factors) | same weights, fingerprint-dissimilarity as "distance" |
-| Apple Find My parsing (0x12, status 0x04 = separated) | same, + pubkey fingerprint key (survives MAC rotation) |
-| Tracker service UUIDs (FD5A/FEED/…) | same table                                   |
-| Companion-device filter (80% coverage, RSSI ≥ −50) | same                              |
-| Whitelist (UI)                    | whitelist via buttons + serial, stored in NVS    |
-| ShadowAnalyzer (MAC-rotation-resistant identity) | directed-probe SSID hash shadow identities |
-| DetectionWorker every 15 min      | analysis at the end of every radio cycle (~25 s) |
-| Notifications                     | display ALERTS page + JSON events on serial      |
+**CARRY** — in addition, streams raw radio records over a BLE GATT link to
+the TailBait app, which geotags them with phone GPS and runs the full
+detection pipeline (fingerprints, MAC-rotation linking, maps). The phone
+gets data from a radio spectrum it is deliberately blinded to, and from an
+unthrottled scanner that Android background limits can't touch.
 
-## WiFi expansion (new)
+Switch at runtime: serial `mode carry|sentinel`, GATT control write, or via
+the app. Persisted in NVS. The GATT server always runs; in sentinel mode
+it carries alerts/status only (raw backlog would overflow any link after
+hours — backlog sync is future work).
 
-The ESP32's promiscuous mode adds what the phone app can't do:
+## What it sees
 
-- **WiFi device tracking**: probe requests and station frames give a
-  per-device MAC + RSSI trail, flagged when the MAC is randomized
-  (locally-administered bit).
-- **Shadow identities**: directed probes leak the SSIDs a phone has saved —
-  a stable, rotation-proof identity (analog of the app's ShadowAnalyzer).
+- **BLE** advertisements: tracker service UUIDs (SmartTag, Find My, Tile,
+  Chipolo, Pebblebee, Cube, eufy, JioTag, Google FMDN), Apple Find My
+  offline-finding frames with separated-from-owner bit and pubkey
+  fingerprint key (survives AirTag MAC rotation).
+- **WiFi** (promiscuous, channel-hopping): probe requests (client MAC,
+  randomized-MAC flag, directed-probe SSIDs -> shadow identity), station
+  data frames, and AP beacons (hotspot-follow detection on the phone).
 
 ## Radio scheduling
 
-The single radio is time-sliced: BLE scan (12 s) → promiscuous WiFi sniff
-(8 s) → AP scan for the place fingerprint (~2 s) → analyze → repeat.
+Single radio, time-sliced: BLE scan (12 s) → promiscuous WiFi sniff
+(8 s, hops channels 1–13, dwell configurable 50–2000 ms, default 300 ms)
+→ AP scan for place fingerprint (~2 s) → analyze → repeat.
 
-## Usage
+The NimBLE stack stays initialized for the whole firmware lifetime
+(GATT server for the phone link); the scheduler stops only the client
+*scan* during WiFi phases. Controller software coexistence keeps a live
+link breathing through WiFi phases at reduced throughput.
 
-Serial console at 115200 (JSON events out, commands in):
+## Link protocol (GATT)
+
+Service `a7f00001-e8a4-4b0e-a1c3-7461696c6261` (tail bytes spell
+"tailba"). Just Works LE-secure-connections bonding is requested on
+connect; the bond persists. MTU ≥ 83 recommended (Android clients
+default to 247).
+
+- **DATA** `...0002` (notify) — TLV record stream, little-endian:
+  - `01 BLE_ADV`   mac[6] rssi(i8) t(u32) advLen(u8) adv[]
+  - `02 WIFI_PROBE` mac[6] rssi(i8) ch(u8) t(u32) ssidLen(u8) ssid[]
+  - `03 WIFI_STA`  mac[6] rssi(i8) ch(u8) t(u32)
+  - `04 WIFI_BEACON` mac[6] rssi(i8) ch(u8) t(u32) ssidLen(u8) ssid[]
+  - `05 ALERT`     score255(u8) places(u8) flags(u8) labelLen(u8) label[]
+  - `10 STATUS`    fwMaj fwMin mode subscribed tsync phase placeCnt devCnt
+    (u8×8) heap(u32) drops(u32) ble(u32) wifi(u32) cycle(u32) dwell(u16) rsv(u16)
+  - `t` is epoch-ms once time-synced, otherwise device millis (since boot).
+    Phone should SET_TIME immediately after subscribing.
+- **CTRL** `...0003` (write):
+  - `01 SET_TIME epochMs(u64)` · `02 SET_MODE u8` · `03 FLUSH` (no-op v1)
+  - `04 SET_CFG dwellMs(u16)` · `05 REQ_STATUS`
+- **STAT** `...0004` (read/notify) — STATUS record.
+
+Records are rate-gated per MAC (BLE 3 s, probe/sta 5 s, beacon 20 s) and
+buffered in a 8 KB drop-oldest ring; drops are counted in STATUS.
+
+## Serial console (115200)
 
     help | devices | places | alerts
     sim tracker AA:BB:CC:DD:EE:01   # inject synthetic stalker (demo/test)
     sim phone  AA:BB:CC:DD:EE:02
     wl | wl add AA:BB:CC:DD:EE:FF | wl clear
     wipe
+    mode [carry|sentinel]            # companion link mode
+    dwell [ms]                       # sniffer channel dwell
+    link                             # link status
+    tsync <epochSeconds>             # manual time sync
 
-Buttons: **LEFT** cycles pages (status/alerts), **RIGHT** on the alerts page
-whitelists the top device, **hold both** clears the whitelist.
+Buttons (TTGO): **LEFT** cycles pages, **RIGHT** on alerts whitelists the
+top device, **hold both** clears the whitelist.
+
+## Building
+
+    pip install platformio
+    pio run -e ttgo-t-display   # or esp32dev / esp32-s3 / esp32-c3
+    pio run -e ttgo-t-display -t upload
+    pio device monitor
+
+Plain boards (esp32dev/S3/C3) build without the display module
+(`HAS_DISPLAY` compile guard); serial console is the interface.
+
+## Divergence from the Android app
+
+- No GPS: "place" = AP-fingerprint dissimilarity, not meters (carry mode
+  fixes this on the phone side — the device itself stays GPS-less).
+- 48-device / 10-place working set in RAM.
+- Find My parsing matches `ManufacturerDataParser.kt` byte-for-byte
+  (status byte at md[4], pubkey fingerprint from md[5..]; the v0 standalone
+  sketch read these off-by-one — fixed here).
+- Known v1 gaps: link characteristics are not access-controlled at the
+  GATT layer (bonding is requested but not enforced; phone-side gating +
+  encrypted attrs are next), beacon/probe capture is not part of local
+  sentinel detection yet (streamed to phone only), no LittleFS backlog
+  sync for sentinel mode.
 
 ## Tuning
 
 - `PLACE_SIM_NEW` — Jaccard threshold for "new place". `0.90` = strict
-  (bench testing); use ~`0.35` for real mobile use where environments drift.
+  (bench testing); use ~`0.35` for real mobile use.
 - `MIN_PLACES`, `MIN_THREAT_ALERT` — as in the app (3, 0.5).
-- `MAX_*` — memory budget for the device/place tables (RAM is plentiful).
+- `SNIFF_DWELL_MS_DEFAULT`, `PHASE_MS` — sniffer cadence.
+- `MAX_*` — memory budget for the device/place tables.
 
-## Verified live
-
-- BLE scan: sees real devices (Govee light, laptop BlueZ advertisement)
-- Find My "separated" AirTag fingerprinting via injected advertisement data
-- WiFi tracking: neighbors' phones, randomized-MAC flag
-- Shadow identities from directed probes
-- Multi-place rotation via hotspot BSSID switching → real ALERT fired
-- End-to-end scoring: `sim tracker` → score 0.64 `tracker:true separated:true`
-
-## Limitations vs the phone app
-
-- No GPS: "distance between places" is fingerprint dissimilarity, not meters
-- No background cloud of scan data: 48-device / 10-place working set in RAM
-- BLE and WiFi cannot run simultaneously (time-sliced, ~20 s cadence)
+See `../tailbait/docs/esp32-companion-deep-dive.md` for the full design
+rationale (why GATT backhaul, randomization reality, roadmap).

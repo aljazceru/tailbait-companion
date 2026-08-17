@@ -1,0 +1,327 @@
+#include "brain.h"
+#include "util.h"
+#include "link.h"
+#include <Preferences.h>
+
+Device devices[MAX_DEVICES];
+Place  places[MAX_PLACES];
+uint8_t whitelist[MAX_WHITELIST][6];
+size_t  wlCount = 0;
+int8_t  curPlace = -1;
+uint32_t nBleSeen = 0, nWifiSeen = 0, cycleCount = 0;
+AlertRow alertRows[6];
+uint8_t  alertCount = 0;
+
+static Preferences prefs;
+
+// ============================ places ============================
+float placeSimilarity(const Place& a, const Place& b) {
+  if (!a.nAps || !b.nAps) return 0;
+  uint8_t inter = 0;
+  for (uint8_t i = 0; i < a.nAps; i++)
+    for (uint8_t j = 0; j < b.nAps; j++)
+      if (macEq(a.macs[i], b.macs[j])) { inter++; break; }
+  return (float)inter / (uint8_t)(a.nAps + b.nAps - inter);  // Jaccard
+}
+
+int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n) {
+  Place tmp = {};
+  tmp.nAps = n;
+  memcpy(tmp.macs, macs, n * 6);
+  memcpy(tmp.rssi, rssi, n);
+  float bestSim = 0; int8_t bestIdx = -1;
+  for (uint8_t i = 0; i < MAX_PLACES; i++) {
+    if (!places[i].used) continue;
+    float s = placeSimilarity(places[i], tmp);
+    if (s > bestSim) { bestSim = s; bestIdx = i; }
+  }
+  if (bestSim >= PLACE_SIM_NEW) return bestIdx;
+  int8_t slot = -1;
+  for (uint8_t i = 0; i < MAX_PLACES; i++)
+    if (!places[i].used) { slot = i; break; }
+  if (slot < 0) {
+    uint32_t oldest = UINT32_MAX;
+    for (uint8_t i = 0; i < MAX_PLACES; i++)
+      if (places[i].lastMs < oldest) { oldest = places[i].lastMs; slot = i; }
+  }
+  Place& p = places[slot];
+  p.used = true;
+  p.nAps = n;
+  memcpy(p.macs, macs, n * 6);
+  memcpy(p.rssi, rssi, n);
+  p.visits = 1;
+  p.firstMs = p.lastMs = millis();
+  char top1[18]; hexMac(macs[0], top1, sizeof(top1));
+  jout("{\"ev\":\"place_new\",\"id\":" + String(slot) + ",\"aps\":" + String(n) +
+       ",\"top\":\"" + top1 + "\"}");
+  return slot;
+}
+
+uint8_t countPlaces() {
+  uint8_t n = 0;
+  for (auto& p : places) n += p.used;
+  return n;
+}
+
+uint8_t usedDeviceCount() {
+  uint8_t n = 0;
+  for (auto& d : devices) n += d.used;
+  return n;
+}
+
+// ============================ devices ============================
+Device* findDevice(const uint8_t* key7, bool create) {
+  for (auto& d : devices)
+    if (d.used && memcmp(d.key, key7, 7) == 0) return &d;
+  if (!create) return nullptr;
+  for (auto& d : devices) {
+    if (d.used) continue;
+    memset(&d, 0, sizeof(d));
+    memcpy(d.key, key7, 7);
+    d.used = true;
+    d.highestRssi = -128;
+    d.kind = key7[6];
+    return &d;
+  }
+  return nullptr;
+}
+
+void recordSighting(const uint8_t* key7, const char* label, int8_t rssi,
+                    int8_t placeIdx, bool isTracker, bool separated,
+                    bool randMac, uint8_t kind) {
+  Device* d = findDevice(key7, true);
+  if (!d) return;
+  strncpy(d->label, label, sizeof(d->label) - 1);
+  d->isTracker |= isTracker;
+  d->findMySeparated |= separated;
+  d->randomizedMac |= randMac;
+  d->kind = kind;
+  uint32_t t = millis();
+  if (!d->firstSeenMs) d->firstSeenMs = t;
+  d->lastSeenMs = t;
+  d->hits++;
+  if (rssi > d->highestRssi) d->highestRssi = rssi;
+  if (!d->whitelisted) {
+    for (size_t i = 0; i < wlCount; i++)
+      if (macEq(whitelist[i], key7)) { d->whitelisted = true; break; }
+  }
+  if (d->whitelisted || placeIdx < 0) return;
+  PlaceStat* ps = nullptr;
+  for (auto& s : d->stats)
+    if (s.live && s.place == placeIdx) { ps = &s; break; }
+  if (!ps)
+    for (auto& s : d->stats)
+      if (!s.live) { ps = &s; memset(ps, 0, sizeof(*ps)); ps->live = true;
+                     ps->place = placeIdx; ps->bestRssi = -128; break; }
+  if (!ps) {  // evict least-recently-seen stat slot
+    ps = &d->stats[0];
+    for (auto& s : d->stats) if (s.lastMs < ps->lastMs) ps = &s;
+    memset(ps, 0, sizeof(*ps));
+    ps->live = true; ps->place = placeIdx; ps->bestRssi = -128;
+  }
+  ps->lastMs = t;
+  if (rssi > ps->bestRssi) ps->bestRssi = rssi;
+}
+
+uint8_t devicePlaceCount(const Device& d) {
+  bool seen[MAX_PLACES] = {};
+  for (auto& s : d.stats) if (s.live) seen[s.place] = true;
+  uint8_t n = 0;
+  for (uint8_t i = 0; i < MAX_PLACES; i++) n += seen[i];
+  return n;
+}
+
+// companion filter — DetectionAlgorithm.isCompanionDevice()
+static bool isCompanion(const Device& d) {
+  uint8_t userPlaces = countPlaces();
+  if (userPlaces < COMPANION_MIN_PL) return false;
+  if (d.highestRssi < COMPANION_RSSI) return false;
+  return (float)devicePlaceCount(d) / userPlaces >= COMPANION_COVER;
+}
+
+// signal strength factor — SignalStrength.fromRssi().threatWeight
+static float signalScore(int8_t rssi) {
+  if (rssi >= -35) return 1.0f;    // VERY_STRONG
+  if (rssi >= -50) return 0.75f;   // STRONG
+  if (rssi >= -65) return 0.5f;    // MEDIUM
+  if (rssi >= -80) return 0.25f;   // WEAK
+  return 0.1f;                     // VERY_WEAK
+}
+
+// device type factor — calculateEnhancedDeviceTypeScore()
+static float deviceTypeScore(const Device& d) {
+  float base;
+  if (d.isTracker) base = 1.0f;
+  else if (d.kind == K_WIFI_STA || d.kind == K_WIFI_SHADOW) base = 0.8f;  // phones
+  else base = 0.3f;
+  float score = base * 0.7f;
+  if (d.findMySeparated) score += d.isTracker ? 0.3f : 0.15f;
+  else if (d.randomizedMac) score += 0.1f;
+  return clamp01(score);
+}
+
+static void recordTimes(const Device& d, uint32_t& spanMs, uint32_t& avgGapMs) {
+  uint32_t ts[MAX_STATS]; uint8_t n = 0;
+  for (auto& s : d.stats)
+    if (s.live) ts[n++] = s.lastMs;
+  if (n < 2) { spanMs = 0; avgGapMs = UINT32_MAX; return; }
+  for (uint8_t i = 0; i < n; i++)
+    for (uint8_t j = i + 1; j < n; j++)
+      if (ts[j] < ts[i]) { uint32_t t = ts[i]; ts[i] = ts[j]; ts[j] = t; }
+  spanMs = ts[n - 1] - ts[0];
+  uint32_t sum = 0;
+  for (uint8_t i = 0; i + 1 < n; i++) sum += ts[i + 1] - ts[i];
+  avgGapMs = sum / (n - 1);
+}
+
+// avg pairwise fingerprint dissimilarity — the "distance" analog
+static float placeDistanceScore(const Device& d) {
+  float sum = 0; uint8_t pairs = 0;
+  for (uint8_t i = 0; i < MAX_STATS; i++) {
+    if (!d.stats[i].live) continue;
+    for (uint8_t j = i + 1; j < MAX_STATS; j++) {
+      if (!d.stats[j].live) continue;
+      if (!places[d.stats[i].place].used || !places[d.stats[j].place].used) continue;
+      sum += 1.0f - placeSimilarity(places[d.stats[i].place], places[d.stats[j].place]);
+      pairs++;
+    }
+  }
+  return pairs ? sum / pairs : 0;
+}
+
+// main score — port of ThreatScoreCalculator.calculateEnhanced()
+static float threatScore(const Device& d, float& movementOut) {
+  uint8_t pl = devicePlaceCount(d);
+  uint8_t userPlaces = countPlaces();
+  movementOut = userPlaces ? clamp01((float)pl / userPlaces) : 0;
+
+  uint32_t spanMs, avgGapMs;
+  recordTimes(d, spanMs, avgGapMs);
+
+  float s = 0;
+  s += movementOut * W_MOVEMENT;
+  s += clamp01(pl / 6.0f) * W_LOCCOUNT;
+  s += deviceTypeScore(d) * W_DEVTYPE;
+  s += signalScore(d.highestRssi) * W_SIGNAL;
+  s += placeDistanceScore(d) * W_PLACEDIST;
+  float consist = avgGapMs == UINT32_MAX ? 0.13f
+                  : avgGapMs < HOUR_MS ? 1.0f
+                  : avgGapMs < 6 * HOUR_MS ? 0.67f
+                  : avgGapMs < DAY_MS ? 0.33f : 0.13f;
+  s += consist * W_CONSIST;
+  float timeS = spanMs < HOUR_MS ? 0.25f : spanMs < DAY_MS ? 0.75f : 1.0f;
+  s += timeS * W_TIMESPAN;
+  return clamp01(s);
+}
+
+// ============================ analysis / alerts ============================
+void analyze() {
+  alertCount = 0;
+  for (auto& d : devices) {
+    if (!d.used || d.whitelisted) continue;
+    uint8_t pl = devicePlaceCount(d);
+    if (pl < MIN_PLACES) { d.lastScore = 0; continue; }
+    if (isCompanion(d)) continue;
+    float mv;
+    float score = threatScore(d, mv);
+    bool reAlert = d.alerted && score > d.lastScore + 0.1f;
+    d.lastScore = score;
+    if (score < MIN_THREAT_ALERT) continue;
+
+    // insertion into top-6 (highest first)
+    uint8_t idx = alertCount < 6 ? alertCount++ : 5;
+    while (idx > 0 && alertRows[idx - 1].score < score) {
+      if (idx < 5) alertRows[idx] = alertRows[idx - 1];
+      idx--;
+    }
+    alertRows[idx].dev = &d;
+    alertRows[idx].score = score;
+    if (alertCount > 6) alertCount = 6;
+
+    if (!d.alerted || reAlert) {
+      d.alerted = true;
+      jout("{\"ev\":\"ALERT\",\"id\":\"" + String(d.label) +
+           "\",\"score\":" + String(score, 2) +
+           ",\"places\":" + String(pl) +
+           (d.isTracker ? ",\"tracker\":true" : "") +
+           (d.findMySeparated ? ",\"separated\":true" : "") + "}");
+      clink::emitAlert(d.label, score, pl, d.isTracker, d.findMySeparated);
+    }
+  }
+}
+
+// ============================ whitelist (NVS) ============================
+static void wlSave() {
+  prefs.begin("tailbait", false);
+  prefs.putBytes("wl", whitelist, wlCount * 6);
+  prefs.end();
+}
+
+bool wlAdd(const uint8_t* mac) {
+  if (wlCount >= MAX_WHITELIST) return false;
+  for (size_t i = 0; i < wlCount; i++)
+    if (macEq(whitelist[i], mac)) return true;  // already there
+  memcpy(whitelist[wlCount++], mac, 6);
+  wlSave();
+  for (auto& d : devices)
+    if (d.used && macEq(d.key, mac)) d.whitelisted = true;
+  return true;
+}
+
+void wlClear() {
+  wlCount = 0;
+  wlSave();
+  for (auto& d : devices) d.whitelisted = false;
+}
+
+void wlLoad() {
+  prefs.begin("tailbait", true);
+  wlCount = prefs.getBytesLength("wl") / 6;
+  if (wlCount > MAX_WHITELIST) wlCount = MAX_WHITELIST;
+  if (wlCount) prefs.getBytes("wl", whitelist, wlCount * 6);
+  prefs.end();
+}
+
+// ============================ housekeeping ============================
+void dataWipe() {
+  memset(devices, 0, sizeof(devices));
+  memset(places, 0, sizeof(places));
+  curPlace = -1; nBleSeen = nWifiSeen = 0; alertCount = 0;
+}
+
+// ---- simulation: inject a synthetic stalker seen at 3 synthetic places ----
+bool simInject(bool tracker, const uint8_t mac[6]) {
+  const uint8_t NPL = 3;                        // 3 distinct places
+  int8_t made[NPL];
+  for (uint8_t p = 0; p < NPL; p++) {
+    uint8_t fm[MAX_FP_APS][6]; int8_t fr[MAX_FP_APS];
+    for (uint8_t i = 0; i < MAX_FP_APS; i++) {  // unique fake APs per place
+      fm[i][0] = 0x02; fm[i][1] = 0xDE; fm[i][2] = 0xAD;
+      fm[i][3] = (uint8_t)(0xB0 | p); fm[i][4] = i; fm[i][5] = (uint8_t)(0x50 + p * 0x11 + i);
+      fr[i] = (int8_t)(-40 - i * 3);
+    }
+    made[p] = findOrCreatePlace(fm, fr, MAX_FP_APS);
+  }
+  uint8_t key[7]; memcpy(key, mac, 6); key[6] = K_BLE;
+  uint32_t t = millis();
+  for (uint8_t p = 0; p < NPL; p++) {           // sightings 90/50/10 min ago
+    int8_t pi = made[p];
+    Device* d = findDevice(key, true);
+    if (!d) return false;
+    strncpy(d->label, tracker ? "SimAirTag" : "SimPhone", 16);
+    d->kind = K_BLE; d->isTracker = tracker; d->findMySeparated = tracker;
+    d->randomizedMac = !tracker;
+    d->highestRssi = -45;
+    if (!d->firstSeenMs) d->firstSeenMs = t - 90UL * 60000;
+    d->lastSeenMs = t - 10UL * 60000; d->hits += 5;
+    PlaceStat* ps = nullptr;
+    for (auto& s : d->stats) if (!s.live) { ps = &s; break; }
+    if (!ps) return false;
+    memset(ps, 0, sizeof(*ps));
+    ps->live = true; ps->place = pi;
+    ps->firstMs = t - (uint32_t)(90 - p * 40) * 60000UL;
+    ps->lastMs  = t - (uint32_t)(90 - p * 40 - 20) * 60000UL;
+    ps->bestRssi = -45 - p * 3;
+  }
+  return true;
+}
