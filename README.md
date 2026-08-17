@@ -81,6 +81,7 @@ buffered in a 8 KB drop-oldest ring; drops are counted in STATUS.
     wipe
     mode [carry|sentinel]            # companion link mode
     dwell [ms]                       # sniffer channel dwell
+    placeSim [0..1]                  # new-place Jaccard threshold (NVS)
     link                             # link status
     tsync <epochSeconds>             # manual time sync
 
@@ -113,8 +114,14 @@ Plain boards (esp32dev/S3/C3) build without the display module
 
 ## Tuning
 
-- `PLACE_SIM_NEW` — Jaccard threshold for "new place". `0.90` = strict
-  (bench testing); use ~`0.35` for real mobile use.
+- `placeSim <0..1>` — Jaccard threshold for "new place". Runtime +
+  NVS-persisted (default `0.35`); `placeSim 0.90` restores the strict
+  place identity used for static bench testing.
+- Place churn guards (A2): fingerprints keep the current place's APs
+  until they drop ≥ `PLACE_HYST_DB` (10 dB) below the weakest member;
+  a new place commits only after a second consecutive agreeing scan
+  (`place_pending` meanwhile); same top AP + Jaccard ≥ `PLACE_MERGE_SIM`
+  (0.5) merges into the existing place instead of creating one.
 - `MIN_PLACES`, `MIN_THREAT_ALERT` — as in the app (3, 0.5).
 - `SNIFF_DWELL_MS_DEFAULT`, `PHASE_MS` — sniffer cadence.
 - `MAX_*` — memory budget for the device/place tables.

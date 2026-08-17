@@ -11,8 +11,41 @@ int8_t  curPlace = -1;
 uint32_t nBleSeen = 0, nWifiSeen = 0, cycleCount = 0;
 AlertRow alertRows[6];
 uint8_t  alertCount = 0;
+uint32_t nDevEvicted = 0;   // A1: devices dropped to make room (policy, not silent)
 
 static Preferences prefs;
+
+// A2.3: new-place candidate awaiting a confirming second scan. Place-shaped
+// so placeSimilarity() can score it; `used` doubles as the live flag.
+static Place pendingCand = {};
+
+// ---- A2.1: runtime new-place threshold (NVS-persisted) ----
+static bool  simLoaded = false;
+static float placeSimNew = PLACE_SIM_NEW_DEFAULT;
+
+static void placeSimLoad() {   // lazy: NVS is up once the Arduino core is
+  if (simLoaded) return;       // initialized; first caller happens well after
+  simLoaded = true;
+  prefs.begin("tailbait", true);
+  placeSimNew = prefs.getFloat("placeSim", PLACE_SIM_NEW_DEFAULT);
+  prefs.end();
+}
+
+float getPlaceSim() {
+  placeSimLoad();
+  return placeSimNew;
+}
+
+void setPlaceSim(float v) {
+  if (!(v > 0.0f && v <= 1.0f)) return;      // reject nonsense + NaN
+  placeSimNew = v;
+  simLoaded = true;
+  prefs.begin("tailbait", false);
+  prefs.putFloat("placeSim", v);
+  prefs.end();
+  pendingCand = {};                          // threshold change invalidates it
+  jout("{\"ev\":\"place_sim\",\"v\":" + String(v, 2) + "}");
+}
 
 // ============================ places ============================
 float placeSimilarity(const Place& a, const Place& b) {
@@ -24,18 +57,39 @@ float placeSimilarity(const Place& a, const Place& b) {
   return (float)inter / (uint8_t)(a.nAps + b.nAps - inter);  // Jaccard
 }
 
-int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n) {
+// A0: kill device stats pointing at a place slot that is being recycled /
+// dropped, so stale rows cannot corrupt counts against the new occupant.
+static void sweepPlaceStats(uint8_t slot) {
+  for (auto& d : devices)
+    if (d.used)
+      for (auto& s : d.stats)
+        if (s.live && s.place == slot) s.live = false;
+  if (curPlace == (int8_t)slot) curPlace = -1;   // no dangling current place
+}
+
+// Commit a fingerprint as a place, NOW: A2.4 merge guard, slot allocation
+// (with the A0 recycle sweep) and the place_new event. Used by the confirmed
+// two-scan path and by simInject() (one-shot sim bypasses confirmation).
+static int8_t commitPlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n) {
+  if (n > MAX_FP_APS) n = MAX_FP_APS;         // fingerprint arrays are MAX_FP_APS
   Place tmp = {};
   tmp.nAps = n;
   memcpy(tmp.macs, macs, n * 6);
   memcpy(tmp.rssi, rssi, n);
-  float bestSim = 0; int8_t bestIdx = -1;
+  char top1[18]; hexMac(macs[0], top1, sizeof(top1));
+  // A2.4 top-AP merge guard: same strongest AP + Jaccard >= PLACE_MERGE_SIM
+  // => fold into the existing place instead of creating a near-duplicate.
+  // (The candidate never held device stats, so nothing needs redirecting.)
   for (uint8_t i = 0; i < MAX_PLACES; i++) {
-    if (!places[i].used) continue;
-    float s = placeSimilarity(places[i], tmp);
-    if (s > bestSim) { bestSim = s; bestIdx = i; }
+    if (!places[i].used || !places[i].nAps || !n) continue;
+    if (!macEq(places[i].macs[0], macs[0])) continue;
+    if (placeSimilarity(places[i], tmp) < PLACE_MERGE_SIM) continue;
+    places[i].lastMs = millis();
+    places[i].visits++;
+    jout("{\"ev\":\"place_merge\",\"id\":" + String(i) +
+         ",\"top\":\"" + top1 + "\"}");
+    return (int8_t)i;
   }
-  if (bestSim >= PLACE_SIM_NEW) return bestIdx;
   int8_t slot = -1;
   for (uint8_t i = 0; i < MAX_PLACES; i++)
     if (!places[i].used) { slot = i; break; }
@@ -44,6 +98,7 @@ int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n)
     for (uint8_t i = 0; i < MAX_PLACES; i++)
       if (places[i].lastMs < oldest) { oldest = places[i].lastMs; slot = i; }
   }
+  sweepPlaceStats((uint8_t)slot);   // A0: recycle must not orphan stats
   Place& p = places[slot];
   p.used = true;
   p.nAps = n;
@@ -51,10 +106,45 @@ int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n)
   memcpy(p.rssi, rssi, n);
   p.visits = 1;
   p.firstMs = p.lastMs = millis();
-  char top1[18]; hexMac(macs[0], top1, sizeof(top1));
   jout("{\"ev\":\"place_new\",\"id\":" + String(slot) + ",\"aps\":" + String(n) +
        ",\"top\":\"" + top1 + "\"}");
   return slot;
+}
+
+// A2.3: two-scan confirmation. A scan dissimilar (< threshold) from ALL
+// committed places only STAGES a candidate; the place is committed when the
+// next scan is also dissimilar from all committed places AND similar to the
+// candidate. Any match against a committed place drops the candidate.
+int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n) {
+  if (!n) return -1;
+  if (n > MAX_FP_APS) n = MAX_FP_APS;         // fingerprint arrays are MAX_FP_APS
+  Place tmp = {};
+  tmp.nAps = n;
+  memcpy(tmp.macs, macs, n * 6);
+  memcpy(tmp.rssi, rssi, n);
+  float sim = getPlaceSim();
+  float bestSim = 0; int8_t bestIdx = -1;
+  for (uint8_t i = 0; i < MAX_PLACES; i++) {
+    if (!places[i].used) continue;
+    float s = placeSimilarity(places[i], tmp);
+    if (s > bestSim) { bestSim = s; bestIdx = i; }
+  }
+  if (bestSim >= sim) {                       // still at a known place
+    pendingCand = {};
+    return bestIdx;
+  }
+  if (pendingCand.used) {                     // second scan decides candidate
+    bool confirmed = placeSimilarity(pendingCand, tmp) >= sim;
+    pendingCand = {};
+    if (confirmed)
+      return commitPlace(macs, rssi, n);      // confirmed -> commit (A2.4 guard inside)
+    // else: fall through, stage this scan as the new candidate
+  }
+  pendingCand.used = true;
+  pendingCand.nAps = n;
+  memcpy(pendingCand.macs, macs, n * 6);
+  memcpy(pendingCand.rssi, rssi, n);
+  return PLACE_PENDING;
 }
 
 uint8_t countPlaces() {
@@ -70,20 +160,50 @@ uint8_t usedDeviceCount() {
 }
 
 // ============================ devices ============================
+// A1: eviction candidate = oldest lastSeenMs among devices that are NOT
+// whitelisted, NOT alerted, and seen at <= 1 place (harmless one-placers).
+// Fallback: oldest lastSeenMs overall except whitelisted.
+static Device* pickEvictee(bool strict) {
+  Device* best = nullptr;
+  for (auto& d : devices) {
+    if (!d.used || d.whitelisted) continue;
+    if (strict && (d.alerted || devicePlaceCount(d) > 1)) continue;
+    if (!best || d.lastSeenMs < best->lastSeenMs) best = &d;
+  }
+  return best;
+}
+
+static Device* evictDevice() {
+  Device* v = pickEvictee(true);
+  if (!v) v = pickEvictee(false);
+  if (!v) return nullptr;             // everything pinned — give up
+  nDevEvicted++;
+  char macS[18]; hexMac(v->key, macS, sizeof(macS));
+  jout("{\"ev\":\"dev_evict\",\"mac\":\"" + String(macS) +
+       "\",\"id\":\"" + String(v->label) +
+       "\",\"ageMs\":" + String(millis() - v->lastSeenMs) +
+       ",\"places\":" + String(devicePlaceCount(*v)) +
+       ",\"hits\":" + String(v->hits) +
+       ",\"total\":" + String(nDevEvicted) + "}");
+  memset(v, 0, sizeof(Device));
+  return v;
+}
+
 Device* findDevice(const uint8_t* key7, bool create) {
   for (auto& d : devices)
     if (d.used && memcmp(d.key, key7, 7) == 0) return &d;
   if (!create) return nullptr;
-  for (auto& d : devices) {
-    if (d.used) continue;
-    memset(&d, 0, sizeof(d));
-    memcpy(d.key, key7, 7);
-    d.used = true;
-    d.highestRssi = -128;
-    d.kind = key7[6];
-    return &d;
-  }
-  return nullptr;
+  Device* slot = nullptr;
+  for (auto& d : devices)
+    if (!d.used) { slot = &d; break; }
+  if (!slot) slot = evictDevice();   // A1: evict-then-insert, never drop
+  if (!slot) return nullptr;
+  memset(slot, 0, sizeof(Device));
+  memcpy(slot->key, key7, 7);
+  slot->used = true;
+  slot->highestRssi = -128;
+  slot->kind = key7[6];
+  return slot;
 }
 
 void recordSighting(const uint8_t* key7, const char* label, int8_t rssi,
@@ -105,7 +225,9 @@ void recordSighting(const uint8_t* key7, const char* label, int8_t rssi,
     for (size_t i = 0; i < wlCount; i++)
       if (macEq(whitelist[i], key7)) { d->whitelisted = true; break; }
   }
-  if (d->whitelisted || placeIdx < 0) return;
+  if (d->whitelisted || placeIdx < 0 || placeIdx >= (int8_t)MAX_PLACES ||
+      !places[placeIdx].used)
+    return;   // A0: never record against a dead/recycled place slot
   PlaceStat* ps = nullptr;
   for (auto& s : d->stats)
     if (s.live && s.place == placeIdx) { ps = &s; break; }
@@ -125,7 +247,9 @@ void recordSighting(const uint8_t* key7, const char* label, int8_t rssi,
 
 uint8_t devicePlaceCount(const Device& d) {
   bool seen[MAX_PLACES] = {};
-  for (auto& s : d.stats) if (s.live) seen[s.place] = true;
+  for (auto& s : d.stats)
+    if (s.live && s.place < MAX_PLACES && places[s.place].used)  // A0: skip dead/recycled slots
+      seen[s.place] = true;
   uint8_t n = 0;
   for (uint8_t i = 0; i < MAX_PLACES; i++) n += seen[i];
   return n;
@@ -286,41 +410,50 @@ void wlLoad() {
 void dataWipe() {
   memset(devices, 0, sizeof(devices));
   memset(places, 0, sizeof(places));
-  curPlace = -1; nBleSeen = nWifiSeen = 0; alertCount = 0;
+  pendingCand = {};                 // drop any unconfirmed candidate
+  curPlace = -1; nBleSeen = nWifiSeen = 0; alertCount = 0; nDevEvicted = 0;
 }
 
 // ---- simulation: inject a synthetic stalker seen at 3 synthetic places ----
+// One-shot by design (A2): commits places directly, bypassing the two-scan
+// confirmation. Each call uses a fresh AP nonce so repeated injections
+// also exercise place-table eviction (A0 recycle sweep), and resets the
+// target device's place stats — every shot is a fresh scenario.
 bool simInject(bool tracker, const uint8_t mac[6]) {
+  static uint8_t nonce = 0;
+  nonce++;                                     // unique APs per call
+  pendingCand = {};                  // sim commits invalidate any staged candidate
   const uint8_t NPL = 3;                        // 3 distinct places
   int8_t made[NPL];
   for (uint8_t p = 0; p < NPL; p++) {
     uint8_t fm[MAX_FP_APS][6]; int8_t fr[MAX_FP_APS];
     for (uint8_t i = 0; i < MAX_FP_APS; i++) {  // unique fake APs per place
-      fm[i][0] = 0x02; fm[i][1] = 0xDE; fm[i][2] = 0xAD;
+      fm[i][0] = 0x02; fm[i][1] = 0xDE; fm[i][2] = (uint8_t)(0xAD ^ nonce);
       fm[i][3] = (uint8_t)(0xB0 | p); fm[i][4] = i; fm[i][5] = (uint8_t)(0x50 + p * 0x11 + i);
       fr[i] = (int8_t)(-40 - i * 3);
     }
-    made[p] = findOrCreatePlace(fm, fr, MAX_FP_APS);
+    made[p] = commitPlace(fm, fr, MAX_FP_APS);   // direct commit — one-shot sim
   }
   uint8_t key[7]; memcpy(key, mac, 6); key[6] = K_BLE;
   uint32_t t = millis();
-  for (uint8_t p = 0; p < NPL; p++) {           // sightings 90/50/10 min ago
-    int8_t pi = made[p];
-    Device* d = findDevice(key, true);
-    if (!d) return false;
-    strncpy(d->label, tracker ? "SimAirTag" : "SimPhone", 16);
-    d->kind = K_BLE; d->isTracker = tracker; d->findMySeparated = tracker;
-    d->randomizedMac = !tracker;
-    d->highestRssi = -45;
-    if (!d->firstSeenMs) d->firstSeenMs = t - 90UL * 60000;
-    d->lastSeenMs = t - 10UL * 60000; d->hits += 5;
+  Device* d = findDevice(key, true);
+  if (!d) return false;
+  for (auto& s : d->stats) s.live = false;     // fresh scenario per shot
+  d->alerted = false; d->lastScore = 0;
+  strncpy(d->label, tracker ? "SimAirTag" : "SimPhone", 16);
+  d->kind = K_BLE; d->isTracker = tracker; d->findMySeparated = tracker;
+  d->randomizedMac = !tracker;
+  d->highestRssi = -45;
+  if (!d->firstSeenMs) d->firstSeenMs = t - 90UL * 60000;
+  d->lastSeenMs = t - 10UL * 60000; d->hits += 5;
+  for (uint8_t p = 0; p < NPL; p++) {           // sightings 80/55/30 min ago
     PlaceStat* ps = nullptr;
     for (auto& s : d->stats) if (!s.live) { ps = &s; break; }
     if (!ps) return false;
     memset(ps, 0, sizeof(*ps));
-    ps->live = true; ps->place = pi;
-    ps->firstMs = t - (uint32_t)(90 - p * 40) * 60000UL;
-    ps->lastMs  = t - (uint32_t)(90 - p * 40 - 20) * 60000UL;
+    ps->live = true; ps->place = made[p];
+    ps->firstMs = t - (uint32_t)(80 - p * 25) * 60000UL;
+    ps->lastMs  = t - (uint32_t)(60 - p * 25) * 60000UL;
     ps->bestRssi = -45 - p * 3;
   }
   return true;

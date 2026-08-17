@@ -45,9 +45,12 @@ static const size_t MAX_WHITELIST = 16;
 // ================= detection thresholds (mirror DetectionAlgorithm) ========
 static const uint8_t  MIN_PLACES       = 3;     // alertThresholdCount
 static const float    MIN_THREAT_ALERT = 0.5f;  // MIN_THREAT_SCORE_FOR_ALERT
-static const float    PLACE_SIM_NEW    = 0.90f; // Jaccard below => new place
-// (0.90 = strict place identity for static bench testing;
-//  use 0.35 for real mobile use — environments drift)
+// A2.1: new-place Jaccard threshold is RUNTIME (`placeSim` console cmd,
+// NVS-persisted). Default 0.35 for mobile use; `placeSim 0.90` restores
+// the strict place identity used for static bench testing.
+static const float    PLACE_SIM_NEW_DEFAULT = 0.35f;
+static const float    PLACE_MERGE_SIM  = 0.50f;  // A2.4: same top AP + J >= this -> merge
+static const int8_t   PLACE_HYST_DB    = 10;     // A2.2: fingerprint membership hysteresis (dB)
 static const int16_t  COMPANION_RSSI   = -50;   // isCompanionDevice()
 static const float    COMPANION_COVER  = 0.8f;
 static const uint8_t  COMPANION_MIN_PL = 5;

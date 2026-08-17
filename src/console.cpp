@@ -10,7 +10,8 @@
 static String inBuf;
 
 static void cmdDevices() {
-  jout("-- devices (" + String(usedDeviceCount()) + ") --");
+  jout("-- devices (" + String(usedDeviceCount()) + "/" + String(MAX_DEVICES) +
+       ", evicted " + String(nDevEvicted) + ") --");
   for (auto& d : devices) {
     if (!d.used) continue;
     char macS[18]; hexMac(d.key, macS, sizeof(macS));
@@ -49,7 +50,8 @@ static void handleCmd(const String& line) {
   if (s == "help") {
     jout("cmds: devices | places | alerts | sim [tracker|phone] <MAC>");
     jout("      wl | wl add <MAC> | wl clear | wipe");
-    jout("      mode [carry|sentinel] | dwell [ms] | link | tsync <epochSec>");
+    jout("      placeSim [0..1] | mode [carry|sentinel] | dwell [ms]");
+    jout("      link | tsync <epochSec>");
   } else if (s.startsWith("sim")) {
     String arg = s.substring(4); arg.trim();
     bool tracker = arg.startsWith("tracker");
@@ -82,6 +84,14 @@ static void handleCmd(const String& line) {
     } else jout("format: wl add AA:BB:CC:DD:EE:FF");
   } else if (s == "wl clear") { wlClear(); jout("whitelist cleared"); }
   else if (s == "wipe") { dataWipe(); jout("data wiped"); }
+  else if (s.startsWith("placeSim")) {   // A2.1: runtime new-place threshold
+    String v = s.substring(8); v.trim();
+    if (v.length()) {
+      float f = v.toFloat();
+      if (f > 0 && f <= 1) setPlaceSim(f);
+      else jout("usage: placeSim <0..1>  (0.35 mobile, 0.90 strict bench)");
+    } else jout("placeSim=" + String(getPlaceSim(), 2));
+  }
   else if (s == "mode") {
     jout(String("mode=") + (clink::mode() == MODE_CARRY ? "carry" : "sentinel"));
   } else if (s == "mode carry") clink::setMode(MODE_CARRY);
