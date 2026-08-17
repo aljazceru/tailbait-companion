@@ -111,7 +111,6 @@ class ScanCallbacks : public NimBLEScanCallbacks {
       if (!payload.empty())
         clink::emitBleAdv(key, rssi, payload.data(), (uint8_t)payload.size());
     }
-
     jout("{\"ev\":\"ble\",\"id\":\"" + String(shown) + "\",\"mac\":\"" + String(macS) +
          "\",\"rssi\":" + String(rssi) +
          (type[0] ? ",\"type\":\"" + String(type) + "\"" : "") +
@@ -119,15 +118,16 @@ class ScanCallbacks : public NimBLEScanCallbacks {
   }
 };
 
+// Scan callbacks must survive NimBLE deinit cycles: the scan object is
+// destroyed by deinit(true), but a static instance stays valid and gets
+// re-registered on every stackUp.
+static ScanCallbacks scanCallbacks;
+
 void startScan() {
   NimBLEScan* pScan = NimBLEDevice::getScan();
-  static bool cbsInstalled = false;
-  if (!cbsInstalled) {   // install callbacks once; repeated calls would leak
-    pScan->setScanCallbacks(new ScanCallbacks(), false);
-    pScan->setActiveScan(true);
-    pScan->setMaxResults(0);
-    cbsInstalled = true;
-  }
+  pScan->setScanCallbacks(&scanCallbacks, false);   // re-registered each window
+  pScan->setActiveScan(true);
+  pScan->setMaxResults(0);
   bool ok = pScan->start(PHASE_MS[PH_BLE] / 1000, false, false);
   jout("{\"ev\":\"ble_start\",\"ok\":" + String(ok ? 1 : 0) + "}");
 }

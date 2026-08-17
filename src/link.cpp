@@ -127,14 +127,27 @@ class CtrlCallbacks : public NimBLECharacteristicCallbacks {
 };
 
 // ============================ lifecycle ============================
+// Classic ESP32 coexistence note: the arduino-esp32 prebuilt libs do not
+// support WiFi+NimBLE running simultaneously (esp_bt_controller_enable /
+// esp_wifi_start assert in coex_core_enable in BOTH enable orders). The link
+// is therefore windowed: the GATT server exists only during the BLE phase;
+// WiFi records captured while the link is down are held in the ring buffer
+// and flushed when the phone reconnects next window. On ESP32-S3/C3 (coex
+// supported) a persistent stack can be restored by calling stackUp() once.
+
+static bool stackAlive = false;
+
 void begin() {
-  // load persisted mode / dwell
+  // load persisted mode / dwell (NVS namespace created on first write)
   prefs.begin("tailbait", true);
   curMode = prefs.getUChar("mode", MODE_SENTINEL);
   dwell = prefs.getUShort("dwell", SNIFF_DWELL_MS_DEFAULT);
   prefs.end();
   if (curMode != MODE_SENTINEL && curMode != MODE_CARRY) curMode = MODE_SENTINEL;
+}
 
+void stackUp() {
+  if (stackAlive) return;
   bool ok = NimBLEDevice::init("TailBait-Companion");
   if (!ok) { jout("{\"ev\":\"ble_init_fail\"}"); return; }
   NimBLEDevice::setSecurityAuth(true /*bonding*/, false /*mitm*/, true /*sc*/);
@@ -156,7 +169,21 @@ void begin() {
   adv->addServiceUUID(TB_LINK_SVC_UUID);
   adv->enableScanResponse(true);
   adv->start();
+  stackAlive = true;
   jout("{\"ev\":\"link_up\",\"svc\":\"" TB_LINK_SVC_UUID "\"}");
+}
+
+void stackDown() {
+  if (!stackAlive) return;
+  NimBLEDevice::getAdvertising()->stop();
+  NimBLEDevice::deinit(true);   // frees server/characteristics; bonds persist in NVS
+  dataChr = nullptr;
+  statChr = nullptr;
+  connActive = false;
+  dataSubscribed = false;
+  peerMtu = 23;
+  stackAlive = false;
+  jout("{\"ev\":\"link_down\"}");
 }
 
 void pump() {
@@ -294,7 +321,7 @@ void storeStatus(const StatusSnap& s) { snap = s; }
 
 void publishStatus(const StatusSnap& s) {
   if (!statChr) return;
-  uint8_t p[8 + 18 + 2 + 2];   // u8x8 + u32x5 + u16 dwell + u16 rsv
+  uint8_t p[8 + 5 * 4 + 2 + 2];   // u8x8 + u32x5 + u16 dwell + u16 rsv = 32 bytes
   uint8_t n = 0;
   p[n++] = TB_FW_MAJOR;
   p[n++] = TB_FW_MINOR;

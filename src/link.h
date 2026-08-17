@@ -39,7 +39,9 @@
 namespace clink {
 
 // ---- lifecycle ----
-void begin();          // init NimBLE + GATT server + advertising (call once at boot)
+void begin();          // load prefs (no NimBLE init — call once at boot)
+void stackUp();        // init NimBLE + GATT server + advertising (BLE window open)
+void stackDown();      // deinit NimBLE (BLE window close; ring buffer survives)
 void pump();           // drain ring buffer into notifications (call from loop)
 
 // ---- state ----

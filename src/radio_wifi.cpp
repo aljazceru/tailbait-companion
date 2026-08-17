@@ -30,10 +30,15 @@ static void wifiBegin() {
 
 void ensureStarted() { wifiBegin(); }
 
+// Classic ESP32 coexistence: WiFi and NimBLE cannot run simultaneously with
+// the prebuilt core libs (coex_core_enable asserts in both enable orders).
+// The scheduler therefore fully tears the WiFi driver down before the BLE
+// window opens (v0 semantics) — stop() must deinit, not just idle.
 void stop() {
   if (!wifiUp) return;
   if (promisc) { esp_wifi_set_promiscuous(false); promisc = false; }
   esp_wifi_stop();
+  esp_wifi_deinit();
   wifiUp = false;
 }
 

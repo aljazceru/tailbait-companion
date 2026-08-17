@@ -43,20 +43,20 @@ void setup() {
   delay(200);
 
   wlLoad();
-
-  // NimBLE init + GATT server + advertising; must precede any BLE scanning
-  // (also loads persisted mode/dwell so the UI shows real state)
-  clink::begin();
+  clink::begin();     // prefs only — NimBLE stack comes up with the BLE phase
   ui::begin();
 
   jout("{\"ev\":\"boot\",\"fw\":" + String(TB_FW_MAJOR) + "." + String(TB_FW_MINOR) +
        ",\"mode\":\"" + (clink::mode() == MODE_CARRY ? "carry" : "sentinel") + "\"}");
 
-  // first place fingerprint before first detections
+  // first place fingerprint before first detections (v0 boot order: WiFi-only
+  // first, then full teardown, then the BLE window opens)
   wifi::updatePlace();
+  wifi::stop();
   jout("{\"ev\":\"boot\",\"place\":" + String(curPlace) + "}");
 
   phase = PH_BLE; phaseStart = millis();
+  clink::stackUp();
   ble::startScan();
   ui::draw(true, phase);
 }
@@ -72,7 +72,8 @@ void loop() {
   switch (phase) {
     case PH_BLE:
       if (millis() - phaseStart >= PHASE_MS[PH_BLE]) {
-        ble::stopScan();          // stop client scan only; server stays up
+        ble::stopScan();
+        clink::stackDown();   // BT fully down before WiFi phases (coex)
         phase = PH_SNIFF; phaseStart = millis();
       }
       break;
@@ -85,10 +86,11 @@ void loop() {
       phase = PH_ANALYZE; phaseStart = millis();
       break;
     case PH_ANALYZE:
-      wifi::stop();
+      wifi::stop();                       // full teardown so BT can init
       analyze();
       cycleCount++;
       phase = PH_BLE; phaseStart = millis();
+      clink::stackUp();                   // BLE window opens, phone reconnects
       ble::startScan();
       break;
     default: phase = PH_BLE;
