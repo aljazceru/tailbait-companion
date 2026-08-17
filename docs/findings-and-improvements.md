@@ -122,3 +122,8 @@ bounded scan bursts (~5 s) instead of 30 s waits, and a "companion lost
   `tools/` so the run is repeatable (`make e2e`).
 - **Alert dedup on phone:** ESP re-alerts on score delta ≥ 0.1 (by
   design); app should correlate by fingerprint, not label.
+
+---
+*Execution plan for F1–F5: see `workplan-p0-and-idf-port.md` (Track A = P0
+fixes on the Arduino build, Track B = IDF port for the persistent link,
+B0 decides the cheap vs full route).*
