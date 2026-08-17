@@ -49,15 +49,20 @@ replayed over a second ESP32/`esp32-bt` transmitter); assert label,
 
 ## P1 — architecture (removes the biggest structural limit)
 
-### F5. Windowed link is forced by classic ESP32 — move the companion to S3/C3
-Live proof: both init orders assert in `coex_core_enable` with NimBLE.
-Everything else already adapts (windowing lives in `main.cpp` + harness
-reconnect). On an S3/C3 build: restore persistent `clink::stackUp()` at
-boot, keep WiFi up permanently, forward BLE_ADV continuously, delete the
-rescan-per-window dance on the phone. Also unlocks S3 NimBLE coexistence
-tuning (dwell vs link latency). Hardware cost ≈ $5.
-**Caveat to verify:** S3 NimBLE-Arduino coex support in this core version
-(assert test first, same 10-minute bench we just did).
+### F5. Windowed link is forced by the Arduino libs — S3FN8 verified, verdict in
+Live proof: both init orders assert in `coex_core_enable` with NimBLE on
+**classic ESP32 AND S3FN8** — the Arduino core's prebuilt libs ship without
+the coexistence sdkconfig on every target. **BUT the S3FN8 silicon is fine:**
+the `coex-spike/` ESP-IDF 5.5.3 build (`CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y`)
+ran WiFi promiscuous + NimBLE GATT simultaneously for 170+ s, heap flat,
+with the phone harness holding a live connection (scan→connect→MTU 247)
+while the sniffer kept capturing frames.
+**Decision:** the companion should move to the **S3FN8 + ESP-IDF build** for
+the persistent link. Migration scope: swap Arduino APIs for IDF
+(Serial/millis/Preferences) and NimBLE-Arduino for the IDF NimBLE host;
+modules are already plain C++. Until then both boards run windowed (works,
+harness-verified). Classic-ESP32 TTGO stays useful as the display/sentinel
+unit.
 
 ### F6. Mode-aware scheduling
 Carry mode doesn't need `PH_PLACE` at all (phone GPS is the location
