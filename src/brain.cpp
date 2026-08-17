@@ -24,6 +24,16 @@ float placeSimilarity(const Place& a, const Place& b) {
   return (float)inter / (uint8_t)(a.nAps + b.nAps - inter);  // Jaccard
 }
 
+// A0: kill device stats pointing at a place slot that is being recycled /
+// dropped, so stale rows cannot corrupt counts against the new occupant.
+static void sweepPlaceStats(uint8_t slot) {
+  for (auto& d : devices)
+    if (d.used)
+      for (auto& s : d.stats)
+        if (s.live && s.place == slot) s.live = false;
+  if (curPlace == (int8_t)slot) curPlace = -1;   // no dangling current place
+}
+
 int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n) {
   Place tmp = {};
   tmp.nAps = n;
@@ -44,6 +54,7 @@ int8_t findOrCreatePlace(const uint8_t macs[][6], const int8_t* rssi, uint8_t n)
     for (uint8_t i = 0; i < MAX_PLACES; i++)
       if (places[i].lastMs < oldest) { oldest = places[i].lastMs; slot = i; }
   }
+  sweepPlaceStats((uint8_t)slot);   // A0: recycle must not orphan stats
   Place& p = places[slot];
   p.used = true;
   p.nAps = n;
@@ -105,7 +116,9 @@ void recordSighting(const uint8_t* key7, const char* label, int8_t rssi,
     for (size_t i = 0; i < wlCount; i++)
       if (macEq(whitelist[i], key7)) { d->whitelisted = true; break; }
   }
-  if (d->whitelisted || placeIdx < 0) return;
+  if (d->whitelisted || placeIdx < 0 || placeIdx >= (int8_t)MAX_PLACES ||
+      !places[placeIdx].used)
+    return;   // A0: never record against a dead/recycled place slot
   PlaceStat* ps = nullptr;
   for (auto& s : d->stats)
     if (s.live && s.place == placeIdx) { ps = &s; break; }
@@ -125,7 +138,9 @@ void recordSighting(const uint8_t* key7, const char* label, int8_t rssi,
 
 uint8_t devicePlaceCount(const Device& d) {
   bool seen[MAX_PLACES] = {};
-  for (auto& s : d.stats) if (s.live) seen[s.place] = true;
+  for (auto& s : d.stats)
+    if (s.live && s.place < MAX_PLACES && places[s.place].used)  // A0: skip dead/recycled slots
+      seen[s.place] = true;
   uint8_t n = 0;
   for (uint8_t i = 0; i < MAX_PLACES; i++) n += seen[i];
   return n;
@@ -290,13 +305,19 @@ void dataWipe() {
 }
 
 // ---- simulation: inject a synthetic stalker seen at 3 synthetic places ----
+// One-shot by design (A2): commits places directly, bypassing the two-scan
+// confirmation. Each call uses a fresh AP nonce so repeated injections
+// also exercise place-table eviction (A0 recycle sweep), and resets the
+// target device's place stats — every shot is a fresh scenario.
 bool simInject(bool tracker, const uint8_t mac[6]) {
+  static uint8_t nonce = 0;
+  nonce++;                                     // unique APs per call
   const uint8_t NPL = 3;                        // 3 distinct places
   int8_t made[NPL];
   for (uint8_t p = 0; p < NPL; p++) {
     uint8_t fm[MAX_FP_APS][6]; int8_t fr[MAX_FP_APS];
     for (uint8_t i = 0; i < MAX_FP_APS; i++) {  // unique fake APs per place
-      fm[i][0] = 0x02; fm[i][1] = 0xDE; fm[i][2] = 0xAD;
+      fm[i][0] = 0x02; fm[i][1] = 0xDE; fm[i][2] = (uint8_t)(0xAD ^ nonce);
       fm[i][3] = (uint8_t)(0xB0 | p); fm[i][4] = i; fm[i][5] = (uint8_t)(0x50 + p * 0x11 + i);
       fr[i] = (int8_t)(-40 - i * 3);
     }
@@ -304,23 +325,24 @@ bool simInject(bool tracker, const uint8_t mac[6]) {
   }
   uint8_t key[7]; memcpy(key, mac, 6); key[6] = K_BLE;
   uint32_t t = millis();
-  for (uint8_t p = 0; p < NPL; p++) {           // sightings 90/50/10 min ago
-    int8_t pi = made[p];
-    Device* d = findDevice(key, true);
-    if (!d) return false;
-    strncpy(d->label, tracker ? "SimAirTag" : "SimPhone", 16);
-    d->kind = K_BLE; d->isTracker = tracker; d->findMySeparated = tracker;
-    d->randomizedMac = !tracker;
-    d->highestRssi = -45;
-    if (!d->firstSeenMs) d->firstSeenMs = t - 90UL * 60000;
-    d->lastSeenMs = t - 10UL * 60000; d->hits += 5;
+  Device* d = findDevice(key, true);
+  if (!d) return false;
+  for (auto& s : d->stats) s.live = false;     // fresh scenario per shot
+  d->alerted = false; d->lastScore = 0;
+  strncpy(d->label, tracker ? "SimAirTag" : "SimPhone", 16);
+  d->kind = K_BLE; d->isTracker = tracker; d->findMySeparated = tracker;
+  d->randomizedMac = !tracker;
+  d->highestRssi = -45;
+  if (!d->firstSeenMs) d->firstSeenMs = t - 90UL * 60000;
+  d->lastSeenMs = t - 10UL * 60000; d->hits += 5;
+  for (uint8_t p = 0; p < NPL; p++) {           // sightings 80/55/30 min ago
     PlaceStat* ps = nullptr;
     for (auto& s : d->stats) if (!s.live) { ps = &s; break; }
     if (!ps) return false;
     memset(ps, 0, sizeof(*ps));
-    ps->live = true; ps->place = pi;
-    ps->firstMs = t - (uint32_t)(90 - p * 40) * 60000UL;
-    ps->lastMs  = t - (uint32_t)(90 - p * 40 - 20) * 60000UL;
+    ps->live = true; ps->place = made[p];
+    ps->firstMs = t - (uint32_t)(80 - p * 25) * 60000UL;
+    ps->lastMs  = t - (uint32_t)(60 - p * 25) * 60000UL;
     ps->bestRssi = -45 - p * 3;
   }
   return true;
