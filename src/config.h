@@ -75,6 +75,12 @@ static const uint32_t GATE_PROBE_MS  = 5000;  // WiFi probe per MAC
 static const uint32_t GATE_BEACON_MS = 20000; // AP beacon per BSSID
 
 // ================= companion link (GATT) =================
+// Persistent link: NimBLE stays up across WiFi phases (controller coex).
+// Possible on ESP32-S3/C3; NOT possible on classic ESP32 (prebuilt libs
+// assert in coex_core_enable both init orders — windowed link there).
+#ifndef TB_PERSISTENT_LINK
+#define TB_PERSISTENT_LINK 0
+#endif
 // Custom 128-bit UUIDs (mnemonic tail: 0x7461696c6261 == "tailba")
 #define TB_LINK_SVC_UUID   "a7f00001-e8a4-4b0e-a1c3-7461696c6261"
 #define TB_LINK_DATA_UUID  "a7f00002-e8a4-4b0e-a1c3-7461696c6261" // notify: records

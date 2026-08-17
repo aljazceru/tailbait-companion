@@ -47,16 +47,27 @@ void setup() {
   ui::begin();
 
   jout("{\"ev\":\"boot\",\"fw\":" + String(TB_FW_MAJOR) + "." + String(TB_FW_MINOR) +
-       ",\"mode\":\"" + (clink::mode() == MODE_CARRY ? "carry" : "sentinel") + "\"}");
+       ",\"mode\":\"" + (clink::mode() == MODE_CARRY ? "carry" : "sentinel") + "\"," +
+       "\"link\":\"" + String(TB_PERSISTENT_LINK ? "persistent" : "windowed") + "\"}");
+
+#if TB_PERSISTENT_LINK
+  // S3/C3: coex experiment — WiFi driver up FIRST, BT second, both stay up.
+  wifi::ensureStarted();
+  clink::stackUp();
+#endif
 
   // first place fingerprint before first detections (v0 boot order: WiFi-only
   // first, then full teardown, then the BLE window opens)
   wifi::updatePlace();
+#if !TB_PERSISTENT_LINK
   wifi::stop();
+#endif
   jout("{\"ev\":\"boot\",\"place\":" + String(curPlace) + "}");
 
   phase = PH_BLE; phaseStart = millis();
+#if !TB_PERSISTENT_LINK
   clink::stackUp();
+#endif
   ble::startScan();
   ui::draw(true, phase);
 }
@@ -73,7 +84,9 @@ void loop() {
     case PH_BLE:
       if (millis() - phaseStart >= PHASE_MS[PH_BLE]) {
         ble::stopScan();
+#if !TB_PERSISTENT_LINK
         clink::stackDown();   // BT fully down before WiFi phases (coex)
+#endif
         phase = PH_SNIFF; phaseStart = millis();
       }
       break;
@@ -86,11 +99,15 @@ void loop() {
       phase = PH_ANALYZE; phaseStart = millis();
       break;
     case PH_ANALYZE:
+#if !TB_PERSISTENT_LINK
       wifi::stop();                       // full teardown so BT can init
+#endif
       analyze();
       cycleCount++;
       phase = PH_BLE; phaseStart = millis();
+#if !TB_PERSISTENT_LINK
       clink::stackUp();                   // BLE window opens, phone reconnects
+#endif
       ble::startScan();
       break;
     default: phase = PH_BLE;
