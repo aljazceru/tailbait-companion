@@ -1,0 +1,102 @@
+=== a3 emitter driver start 2026-08-17T20:03:47.068411 ===
+[03:47] ets Jul 29 2019 12:21:46
+[03:47] rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+[03:47] configsip: 0, SPIWP:0xee
+[03:47] clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+[03:47] mode:DIO, clock div:2
+[03:47] load:0x3fff0030,len:1184
+[03:47] load:0x40078000,len:13232
+[03:47] load:0x40080400,len:3028
+[03:47] entry 0x400805e4
+[03:47] FAKE: fake-airtag emitter up (AirTag emulation, TailBait A3 rig)
+[03:47] FAKE: boot mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[03:47] FAKE: cmds: sep on|off | rot | rotmac | stop|start | status
+[03:52] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[03:53] >>> status
+[03:53] FAKE: > status
+[03:53] FAKE: status mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[03:57] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:02] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:07] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:12] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:17] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:22] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:27] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:32] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:37] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:42] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:47] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:52] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:57] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[04:57] >>> sep off
+[04:57] FAKE: > sep off
+[04:57] FAKE: sep off -> status=0x00 (adv data patched)
+[05:02] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:07] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:12] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:17] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:22] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:27] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:32] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:37] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:42] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:47] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:52] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:57] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=0 adv=up
+[05:57] >>> sep on
+[05:57] FAKE: > sep on
+[05:57] FAKE: sep on -> status=0x04 (adv data patched)
+[06:02] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:07] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:12] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:17] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:22] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:27] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:32] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:37] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:42] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:47] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:52] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:57] FAKE: hb mac=EA:72:40:96:AC:9E key=31167B4CB6C8 sep=1 adv=up
+[06:57] >>> rotmac
+[06:57] FAKE: > rotmac
+[06:57] FAKE: reinit old mac=EA:72:40:96:AC:9E old key=31167B4CB6C8
+[06:57] FAKE: reinit new mac=CD:46:0C:DB:67:8B new key=31167B4CB6C8
+[07:02] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:07] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:12] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:17] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:22] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:27] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:32] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:37] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:42] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:47] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:52] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:57] FAKE: hb mac=CD:46:0C:DB:67:8B key=31167B4CB6C8 sep=1 adv=up
+[07:57] >>> rot
+[07:57] FAKE: > rot
+[07:57] FAKE: reinit old mac=CD:46:0C:DB:67:8B old key=31167B4CB6C8
+[07:57] FAKE: reinit new mac=CD:05:2D:D4:2B:1C new key=1D2CF434CE2D
+[08:02] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:07] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:12] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:17] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:22] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:27] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:32] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:37] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:42] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:47] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:52] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:57] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[08:57] >>> status
+[08:57] FAKE: > status
+[08:57] FAKE: status mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=up
+[09:00] >>> stop
+[09:00] FAKE: > stop
+[09:00] FAKE: advertising stopped
+[09:02] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=down
+[09:07] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=down
+[09:12] FAKE: hb mac=CD:05:2D:D4:2B:1C key=1D2CF434CE2D sep=1 adv=down
+=== a3 emitter driver end ===

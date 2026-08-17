@@ -1,0 +1,90 @@
+08-17 20:06:52.344 I/TB-E2E  (15814): scan hit: 10:20:BA:66:3B:85 rssi=-45 name=null
+08-17 20:06:52.380 I/TB-E2E  (15814): connect(direct) -> 10:20:BA:66:3B:85
+08-17 20:06:52.866 I/TB-E2E  (15814): subscribed to DATA a7f00002-e8a4-4b0e-a1c3-7461696c6261
+08-17 20:06:53.265 I/TB-E2E  (15814): ctrl -> REQ_STATUS
+08-17 20:06:53.367 I/TB-E2E  (15814): BLE_ADV  BB:22:EC:EB:A6:D2 rssi=-45 t=283618090 advLen=8
+08-17 20:06:53.415 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=16 heap=249732 drops=27 ble=20 wifi=4 cycles=1 dwell=300ms
+08-17 20:06:53.515 I/TB-E2E  (15814): BLE_ADV  19:EB:4F:43:25:CA rssi=-96 t=283618204 advLen=8
+08-17 20:06:54.070 I/TB-E2E  (15814): BLE_ADV  C3:9F:5F:FB:9F:DA rssi=-39 t=283618854 advLen=8
+08-17 20:06:54.169 I/TB-E2E  (15814): BLE_ADV  DE:A0:7B:A0:E5:E6 rssi=-55 t=283618910 advLen=8
+08-17 20:06:54.215 I/TB-E2E  (15814): BLE_ADV  88:B7:9A:73:B3:D4 rssi=-34 t=283618915 advLen=8
+08-17 20:06:54.418 I/TB-E2E  (15814): BLE_ADV  55:20:3A:2D:7C:00 rssi=-93 t=283619039 advLen=60
+08-17 20:06:54.717 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=17 heap=249528 drops=27 ble=26 wifi=4 cycles=1 dwell=300ms
+08-17 20:06:55.469 I/TB-E2E  (15814): BLE_ADV  11:67:06:06:DF:E1 rssi=-92 t=283620157 advLen=48
+08-17 20:06:55.515 I/TB-E2E  (15814): BLE_ADV  04:03:5B:C5:CE:EE rssi=-90 t=283620172 advLen=8
+08-17 20:06:55.668 I/TB-E2E  (15814): BLE_ADV  A2:44:EC:E3:71:66 rssi=-89 t=283620345 advLen=52
+08-17 20:06:56.620 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=17 heap=249720 drops=27 ble=29 wifi=4 cycles=1 dwell=300ms
+08-17 20:06:57.471 I/TB-E2E  (15814): BLE_ADV  C6:2C:F7:7A:D8:6B rssi=-94 t=283622269 advLen=17
+08-17 20:06:57.769 I/TB-E2E  (15814): BLE_ADV  8B:67:DB:0C:46:CD rssi=-30 t=283622546 advLen=31
+08-17 20:06:58.270 I/TB-E2E  (15814): BLE_ADV  56:AB:19:FD:A5:D9 rssi=-84 t=283623074 advLen=8
+08-17 20:06:58.619 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=18 heap=249720 drops=27 ble=32 wifi=4 cycles=1 dwell=300ms
+08-17 20:07:00.621 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=18 heap=249720 drops=27 ble=32 wifi=4 cycles=1 dwell=300ms
+08-17 20:07:02.668 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=18 heap=249720 drops=27 ble=32 wifi=4 cycles=1 dwell=300ms
+08-17 20:07:02.868 I/TB-E2E  (15814): BLE_ADV  A8:97:38:AA:D4:73 rssi=-95 t=283627613 advLen=27
+08-17 20:07:03.403 I/TB-E2E  (15814): REPORT records=844 (ble=200 probe=49 sta=164 beacon=422 alert=9 status=557) sessions=41 reconnects=40 ctrlWrites=114
+08-17 20:07:04.118 I/TB-E2E  (15814): BLE_ADV  30:D6:6C:B5:6D:4D rssi=-94 t=283628834 advLen=19
+08-17 20:07:14.464 I/TB-E2E  (15814): scan hit: 10:20:BA:66:3B:85 rssi=-45 name=null
+08-17 20:07:14.495 I/TB-E2E  (15814): connect(direct) -> 10:20:BA:66:3B:85
+08-17 20:07:15.083 I/TB-E2E  (15814): subscribed to DATA a7f00002-e8a4-4b0e-a1c3-7461696c6261
+08-17 20:07:15.186 I/TB-E2E  (15814): BLE_ADV  F4:2B:DE:E5:DD:56 rssi=-47 t=283639935 advLen=18
+08-17 20:07:15.431 I/TB-E2E  (15814): BLE_ADV  BB:22:EC:EB:A6:D2 rssi=-46 t=283640197 advLen=8
+08-17 20:07:15.482 I/TB-E2E  (15814): ctrl -> REQ_STATUS
+08-17 20:07:15.583 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=3 devs=23 heap=249820 drops=40 ble=37 wifi=10 cycles=2 dwell=300ms
+08-17 20:07:16.181 I/TB-E2E  (15814): BLE_ADV  C3:9F:5F:FB:9F:DA rssi=-37 t=283640920 advLen=8
+08-17 20:07:16.281 I/TB-E2E  (15814): BLE_ADV  88:B7:9A:73:B3:D4 rssi=-31 t=283640972 advLen=8
+08-17 20:07:16.432 I/TB-E2E  (15814): BLE_ADV  DE:A0:7B:A0:E5:E6 rssi=-60 t=283640975 advLen=8
+08-17 20:07:16.530 I/TB-E2E  (15814): BLE_ADV  56:AB:19:FD:A5:D9 rssi=-93 t=283641105 advLen=8
+08-17 20:07:16.681 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=3 devs=23 heap=249660 drops=40 ble=44 wifi=10 cycles=2 dwell=300ms
+08-17 20:07:17.532 I/TB-E2E  (15814): BLE_ADV  04:03:5B:C5:CE:EE rssi=-89 t=283642246 advLen=8
+08-17 20:07:18.681 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=3 devs=23 heap=249660 drops=40 ble=45 wifi=10 cycles=2 dwell=300ms
+08-17 20:07:20.681 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=3 devs=23 heap=249660 drops=40 ble=45 wifi=10 cycles=2 dwell=300ms
+08-17 20:07:20.881 I/TB-E2E  (15814): BLE_ADV  22:E0:83:D8:57:ED rssi=-91 t=283645629 advLen=8
+08-17 20:07:21.281 I/TB-E2E  (15814): BLE_ADV  11:67:06:06:DF:E1 rssi=-92 t=283645989 advLen=48
+08-17 20:07:21.581 I/TB-E2E  (15814): BLE_ADV  C6:2C:F7:7A:D8:6B rssi=-92 t=283646334 advLen=17
+08-17 20:07:21.781 I/TB-E2E  (15814): BLE_ADV  A2:44:EC:E3:71:66 rssi=-90 t=283646482 advLen=52
+08-17 20:07:22.680 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=3 devs=23 heap=249852 drops=40 ble=49 wifi=10 cycles=2 dwell=300ms
+08-17 20:07:24.681 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=3 devs=23 heap=249768 drops=40 ble=49 wifi=10 cycles=2 dwell=300ms
+08-17 20:07:25.515 I/TB-E2E  (15814): REPORT records=856 (ble=212 probe=49 sta=164 beacon=422 alert=9 status=563) sessions=42 reconnects=41 ctrlWrites=117
+08-17 20:07:25.543 I/TB-E2E  (15814): BLE_ADV  19:EB:4F:43:25:CA rssi=-90 t=283650305 advLen=8
+08-17 20:07:25.831 I/TB-E2E  (15814): BLE_ADV  30:D6:6C:B5:6D:4D rssi=-93 t=283650543 advLen=19
+08-17 20:07:26.031 I/TB-E2E  (15814): BLE_ADV  55:20:3A:2D:7C:00 rssi=-94 t=283650777 advLen=31
+08-17 20:07:31.954 I/TB-E2E  (15814): scan hit: 10:20:BA:66:3B:85 rssi=-44 name=null
+08-17 20:07:31.994 I/TB-E2E  (15814): connect(direct) -> 10:20:BA:66:3B:85
+08-17 20:07:32.480 I/TB-E2E  (15814): subscribed to DATA a7f00002-e8a4-4b0e-a1c3-7461696c6261
+08-17 20:07:32.928 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=1 devs=13 heap=249976 drops=13 ble=13 wifi=0 cycles=0 dwell=300ms
+08-17 20:07:32.931 I/TB-E2E  (15814): ctrl -> REQ_STATUS
+08-17 20:07:33.131 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=1 devs=13 heap=249936 drops=13 ble=13 wifi=0 cycles=0 dwell=300ms
+08-17 20:07:33.533 I/TB-E2E  (15814): BLE_ADV  19:EB:4F:43:25:CA rssi=-97 t=283658333 advLen=8
+08-17 20:07:34.880 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=1 devs=14 heap=249976 drops=13 ble=14 wifi=0 cycles=0 dwell=300ms
+08-17 20:07:35.530 I/TB-E2E  (15814): BLE_ADV  04:03:5B:C5:CE:EE rssi=-90 t=283660268 advLen=8
+08-17 20:07:36.880 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=1 devs=15 heap=249976 drops=13 ble=15 wifi=0 cycles=0 dwell=300ms
+08-17 20:07:38.780 I/TB-E2E  (15814): BLE_ADV  0D:43:B8:A5:E5:11 rssi=-94 t=283663511 advLen=31
+08-17 20:07:38.929 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=1 devs=16 heap=249892 drops=13 ble=16 wifi=0 cycles=0 dwell=300ms
+08-17 20:07:40.430 I/TB-E2E  (15814): BLE_ADV  55:20:3A:2D:7C:00 rssi=-96 t=283665152 advLen=31
+08-17 20:07:43.013 I/TB-E2E  (15814): REPORT records=863 (ble=219 probe=49 sta=164 beacon=422 alert=9 status=568) sessions=43 reconnects=43 ctrlWrites=120
+08-17 20:07:50.830 I/TB-E2E  (15814): scan hit: 10:20:BA:66:3B:85 rssi=-46 name=null
+08-17 20:07:50.856 I/TB-E2E  (15814): connect(direct) -> 10:20:BA:66:3B:85
+08-17 20:07:51.665 I/TB-E2E  (15814): subscribed to DATA a7f00002-e8a4-4b0e-a1c3-7461696c6261
+08-17 20:07:51.696 I/TB-E2E  (15814): BLE_ADV  BB:22:EC:EB:A6:D2 rssi=-52 t=283676296 advLen=8
+08-17 20:07:51.796 I/TB-E2E  (15814): BLE_ADV  04:03:5B:C5:CE:EE rssi=-91 t=283676306 advLen=8
+08-17 20:07:52.147 I/TB-E2E  (15814): ctrl -> REQ_STATUS
+08-17 20:07:52.248 I/TB-E2E  (15814): BLE_ADV  C3:9F:5F:FB:9F:DA rssi=-38 t=283677004 advLen=8
+08-17 20:07:52.297 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=21 heap=249640 drops=28 ble=22 wifi=8 cycles=1 dwell=300ms
+08-17 20:07:52.398 I/TB-E2E  (15814): BLE_ADV  DE:A0:7B:A0:E5:E6 rssi=-56 t=283677055 advLen=8
+08-17 20:07:52.449 I/TB-E2E  (15814): BLE_ADV  88:B7:9A:73:B3:D4 rssi=-31 t=283677063 advLen=8
+08-17 20:07:52.999 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=21 heap=249640 drops=28 ble=27 wifi=8 cycles=1 dwell=300ms
+08-17 20:07:53.653 I/TB-E2E  (15814): BLE_ADV  C6:2C:F7:7A:D8:6B rssi=-93 t=283678439 advLen=17
+08-17 20:07:54.951 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=22 heap=249528 drops=28 ble=28 wifi=8 cycles=1 dwell=300ms
+08-17 20:07:55.650 I/TB-E2E  (15814): BLE_ADV  19:EB:4F:43:25:CA rssi=-94 t=283680374 advLen=8
+08-17 20:07:56.452 I/TB-E2E  (15814): BLE_ADV  56:AB:19:FD:A5:D9 rssi=-86 t=283681249 advLen=8
+08-17 20:07:56.952 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=22 heap=249528 drops=28 ble=30 wifi=8 cycles=1 dwell=300ms
+08-17 20:07:57.800 I/TB-E2E  (15814): BLE_ADV  1C:2B:D4:2D:05:CD rssi=-34 t=283682556 advLen=31
+08-17 20:07:58.347 I/TB-E2E  (15814): BLE_ADV  C9:1E:43:DA:AE:C5 rssi=-94 t=283683131 advLen=8
+08-17 20:07:58.752 I/TB-E2E  (15814): BLE_ADV  30:D6:6C:B5:6D:4D rssi=-91 t=283683514 advLen=19
+08-17 20:07:58.952 I/TB-E2E  (15814): BLE_ADV  22:E0:83:D8:57:ED rssi=-93 t=283683744 advLen=8
+08-17 20:07:59.101 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=25 heap=249564 drops=28 ble=34 wifi=8 cycles=1 dwell=300ms
+08-17 20:08:00.952 I/TB-E2E  (15814): STATUS   fw=0.2 mode=CARRY subscribed=1 tsync=1 phase=0 places=2 devs=25 heap=249612 drops=28 ble=34 wifi=8 cycles=1 dwell=300ms
+08-17 20:08:01.150 I/TB-E2E  (15814): BLE_ADV  11:67:06:06:DF:E1 rssi=-94 t=283685828 advLen=48
+08-17 20:08:01.300 I/TB-E2E  (15814): BLE_ADV  0D:43:B8:A5:E5:11 rssi=-95 t=283685920 advLen=31
+08-17 20:08:01.882 I/TB-E2E  (15814): REPORT records=877 (ble=233 probe=49 sta=164 beacon=422 alert=9 status=574) sessions=44 reconnects=43 ctrlWrites=123
+08-17 20:08:02.250 I/TB-E2E  (15814): BLE_ADV  55:20:3A:2D:7C:00 rssi=-94 t=283686986 advLen=31
