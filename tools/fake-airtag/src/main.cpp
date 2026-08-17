@@ -47,12 +47,13 @@ static void randomKey() {          // 6 random pubkey bytes at md[5..10]
   esp_fill_random(md + 5, 6);
 }
 
-static void rebuildMd() {          // md[4]=status, pad + hint stay zero
-  memset(md, 0, MD_LEN);
+static void rebuildMd() {
+  // header + status; md[5..10] (pubkey) is PRESERVED — callers set it via
+  // randomKey() before/without touching it. pad + hint stay zero.
+  memset(md + 11, 0, MD_LEN - 11);
   md[0] = 0x4C; md[1] = 0x00;      // Apple, little-endian
   md[2] = FM_TYPE; md[3] = FM_LEN;
   md[4] = status;
-  // md[5..10] kept from randomKey(); md[11..28] = pad/hint zeros
 }
 
 // ---------------- stack (de)init with custom address ----------------
