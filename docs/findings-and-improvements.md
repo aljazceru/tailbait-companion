@@ -1,5 +1,19 @@
 # E2E Findings & Improvement Backlog
 
+> **2026-08-17 update — Track A + B0 executed via parallel agents (see
+> docs/reports/). Status:** F1 ✅ fixed (runtime placeSim default 0.35,
+> hysteresis, 2-scan confirm, merge guard; host-tested 258 checks;
+> stationary/mobile bench pending long-run) · F2 ✅ fixed+verified on hw ·
+> F3 ✅ fixed (policy + evict events) · F4 ✅ verified via fake-AirTag rig
+> (parse offsets, key continuity across MAC rotation, SEP toggle, BLE_ADV
+> forwarding 371 records) + discovered the 12ms-vs-12s scan bug (NimBLE
+> start() unit) · F5 ✅ RESOLVED differently than written: pioarduino
+> (Arduino 3.3.11 / IDF 5.5.5) gives working coexistence with ZERO source
+> changes — persistent link live-proven (B0 PASS; prior 'libs lack coex
+> sdkconfig' diagnosis was wrong, it was a 2.0.x/IDF-4.4-era runtime
+> behavior). B1-B4 collapsed; remaining: B5 (30-min+soak, 24 h) and the
+> A2 stationary/mobile field runs.
+
 Evidence from the live session of 2025-08-17 (TTGO T-Display classic ESP32,
 Huawei P30 / Android 9, harness APK `../tb-e2e-harness`). Ordered by priority.
 
