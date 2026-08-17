@@ -1,0 +1,38 @@
+# B0 EXPERIMENTAL — sdkconfig defaults (see REPORT.md)
+#
+# NOTE: this file is INERT for the route that PASSED ([env:esp32-s3-pioa-coex],
+# framework=arduino): pioarduino/espressif prebuilt Arduino 3.3.11 libs
+# (IDF 5.5.5) already ship with CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y for every
+# WiFi+BT target — verified in
+# ~/.platformio/packages/framework-arduinoespressif32-libs/esp32s3/sdkconfig.
+#
+# It is the documented starting point for the escape-hatch env
+# [env:esp32-s3-idf-coex] (framework = arduino, espidf — Arduino compiled as
+# a real ESP-IDF component, full sdkconfig control). Copy to
+# sdkconfig.defaults if that env is promoted, then adjust.
+#
+# Derived from coex-spike/sdkconfig.defaults (pure-IDF 5.5.3 build that
+# proved WiFi promiscuous + NimBLE GATT coexistence on this exact S3FN8).
+
+# --- coexistence (the whole point of B0; default y in IDF 5.5 anyway) ---
+CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y
+
+# --- flash (S3FN8: 8MB embedded, QIO) ---
+CONFIG_ESPTOOLPY_FLASHSIZE_8MB=y
+CONFIG_ESPTOOLPY_FLASHMODE_QIO=y
+
+# --- BT: BLE only. If the NimBLE host comes from NimBLE-Arduino (bundled
+#     sources), the IDF bt component must build the controller ONLY
+#     (no duplicate host); drop this if using the IDF NimBLE host instead. ---
+CONFIG_BT_ENABLED=y
+CONFIG_BTDM_CTRL_MODE_BLE_ONLY=y
+
+# --- Arduino component ---
+CONFIG_AUTOSTART_ARDUINO=y
+
+# --- runtime tuning (matches the spike + current Arduino env behavior) ---
+CONFIG_FREERTOS_HZ=1000
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=8192
+
+# --- partitions: one big factory app (Arduino image is ~0.9-1.2 MB) ---
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
