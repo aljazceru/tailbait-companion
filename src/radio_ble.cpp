@@ -143,7 +143,10 @@ void startScan() {
   pScan->setScanCallbacks(&scanCallbacks, false);   // re-registered each window
   pScan->setActiveScan(true);
   pScan->setMaxResults(0);
-  bool ok = pScan->start(PHASE_MS[PH_BLE] / 1000, false, false);
+  // NimBLE-Arduino 2.x start() takes MILLISECONDS (NimBLEScan.cpp
+  // "duration in milliseconds"); the old /1000 made this a 12 ms scan —
+  // the "ble=1" near-zero catch rate of the live e2e session (findings F4).
+  bool ok = pScan->start(PHASE_MS[PH_BLE], false, false);
   jout("{\"ev\":\"ble_start\",\"ok\":" + String(ok ? 1 : 0) + "}");
 }
 
