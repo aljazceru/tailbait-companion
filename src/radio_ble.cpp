@@ -121,9 +121,13 @@ class ScanCallbacks : public NimBLEScanCallbacks {
 
 void startScan() {
   NimBLEScan* pScan = NimBLEDevice::getScan();
-  pScan->setScanCallbacks(new ScanCallbacks(), false);
-  pScan->setActiveScan(true);
-  pScan->setMaxResults(0);
+  static bool cbsInstalled = false;
+  if (!cbsInstalled) {   // install callbacks once; repeated calls would leak
+    pScan->setScanCallbacks(new ScanCallbacks(), false);
+    pScan->setActiveScan(true);
+    pScan->setMaxResults(0);
+    cbsInstalled = true;
+  }
   bool ok = pScan->start(PHASE_MS[PH_BLE] / 1000, false, false);
   jout("{\"ev\":\"ble_start\",\"ok\":" + String(ok ? 1 : 0) + "}");
 }

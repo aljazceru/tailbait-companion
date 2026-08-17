@@ -42,11 +42,12 @@ void setup() {
   Serial.begin(115200);
   delay(200);
 
-  ui::begin();
   wlLoad();
 
   // NimBLE init + GATT server + advertising; must precede any BLE scanning
+  // (also loads persisted mode/dwell so the UI shows real state)
   clink::begin();
+  ui::begin();
 
   jout("{\"ev\":\"boot\",\"fw\":" + String(TB_FW_MAJOR) + "." + String(TB_FW_MINOR) +
        ",\"mode\":\"" + (clink::mode() == MODE_CARRY ? "carry" : "sentinel") + "\"}");

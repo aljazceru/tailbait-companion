@@ -31,6 +31,9 @@ static uint32_t dropCount = 0;
 static Preferences prefs;
 
 // ---- ring buffer (TLV records, drop-oldest) ----
+// Writers: NimBLE host task (BLE adv), WiFi task (frames), loop task
+// (alerts). Reader: loop task (pump). Guarded with a spinlock.
+static portMUX_TYPE ringMux = portMUX_INITIALIZER_UNLOCKED;
 static uint8_t  ring[LINK_RING_SIZE];
 static volatile size_t rHead = 0;   // write pos
 static volatile size_t rTail = 0;   // read pos
@@ -47,7 +50,8 @@ static void ringSkipRecord() {  // drop oldest record
 
 static void ringWrite(uint8_t type, const uint8_t* payload, uint8_t len) {
   size_t rec = 2 + (size_t)len;
-  if (rec > LINK_RING_SIZE) { dropCount++; return; }
+  portENTER_CRITICAL(&ringMux);
+  if (rec > LINK_RING_SIZE) { dropCount++; portEXIT_CRITICAL(&ringMux); return; }
   while (rUsed + rec > LINK_RING_SIZE) { ringSkipRecord(); dropCount++; }
   size_t pos = rHead;
   ring[pos] = type; pos = (pos + 1) % LINK_RING_SIZE;
@@ -55,6 +59,7 @@ static void ringWrite(uint8_t type, const uint8_t* payload, uint8_t len) {
   for (uint8_t i = 0; i < len; i++) { ring[pos] = payload[i]; pos = (pos + 1) % LINK_RING_SIZE; }
   rHead = pos;
   rUsed += rec;
+  portEXIT_CRITICAL(&ringMux);
 }
 
 static uint32_t stampNow() {
@@ -158,16 +163,19 @@ void pump() {
   if (!dataChr || !dataSubscribed || !connActive) return;
   uint8_t n = 0;
   uint8_t buf[244];
-  while (n < LINK_MAX_NOTIF_PER_PUMP && rUsed >= 2) {
+  while (n < LINK_MAX_NOTIF_PER_PUMP) {
+    portENTER_CRITICAL(&ringMux);
+    if (rUsed < 2) { portEXIT_CRITICAL(&ringMux); break; }
     size_t rec = 2 + (size_t)ring[(rTail + 1) % LINK_RING_SIZE];
-    if (rec > rUsed) { rHead = rTail = rUsed = 0; break; }
+    if (rec > rUsed) { rHead = rTail = rUsed = 0; portEXIT_CRITICAL(&ringMux); break; }
     size_t mtuSpace = (peerMtu > 3 ? peerMtu - 3 : 20);
-    if (rec > mtuSpace || rec > sizeof(buf)) { ringSkipRecord(); dropCount++; continue; }
+    if (rec > mtuSpace || rec > sizeof(buf)) { ringSkipRecord(); dropCount++; portEXIT_CRITICAL(&ringMux); continue; }
     // read record bytes without popping
     size_t pos = rTail;
     for (size_t i = 0; i < rec; i++) { buf[i] = ring[pos]; pos = (pos + 1) % LINK_RING_SIZE; }
-    dataChr->notify(buf, rec);
     rTail = pos; rUsed -= rec;
+    portEXIT_CRITICAL(&ringMux);
+    dataChr->notify(buf, rec);
     n++;
   }
 }
