@@ -1,0 +1,1512 @@
+=== a3 S3 monitor start 2026-08-17T20:03:43.969971 ===
+[03:45] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[03:45] {"ev":"ble","id":"55:20:3A:2D:7C:00","mac":"55:20:3A:2D:7C:00","rssi":-94}
+[03:47] {v"iksubcrb""n"0}
+[03:47] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[03:47] ":lin_iconnect","reason":534}
+[03:47] {"ev":"link_down"}
+[03:48] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[03:48] {vwfi"m"":A6C9A:"r"-7,"adac":true}
+[03:51] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[03:51] ev:w_adow,s""TWQAMC,rsi"-70
+[03:52] >>> mode carry
+[03:56] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[03:56] vpac_new,d"1,"p"t"013:31:C8:DA:E3"}
+[03:56] >>> tsync 1786989823
+[03:57] {"ev":"place","id":1,"aps":6}
+[03:57] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[03:57] {"ev":"ble_start","ok":1}
+[03:57] {"ev":"tsync","epochSec":1786989823}
+[03:57] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-53,"type":"AirTag/FM","separated":true}
+[03:57] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-90}
+[03:57] {"ev":"ble","id":"38:81:11:47:3D:07","mac":"38:81:11:47:3D:07","rssi":-89}
+[03:57] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-78}
+[03:57] {"ev":"link_connect","mtu":23}
+[03:57] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-39,"type":"AirTag/FM","separated":true}
+[03:57] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-63,"type":"AirTag/FM","separated":true}
+[03:57] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-32,"type":"AirTag/FM","separated":true}
+[03:57] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-55}
+[03:57] {"ev":"link_subscribe","on":1}
+[03:57] {"ev":"link_mtu","mtu":247}
+[03:58] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[03:58] {"ev":"tsync","epochSec":1786989838}
+[03:58] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-93}
+[03:58] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-92,"type":"AirTag/FM"}
+[03:58] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-51,"type":"AirTag/FM"}
+[03:59] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[03:59] ev:be,"id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-86,"type":"AirTag/FM"}
+[04:00] {"ev":"ble","id":"A2:44:EC:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-92}
+[04:01] >>> devices
+[04:01]  ice 2) -
+[04:01] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:01] tma=F:602:8 kind=ble places=2 rssi=-55 hits=2 score=0.00
+[04:01] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-52 hits=2 score=0.00
+[04:01] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=2 rssi=-39 hits=2 score=0.00 TRK SEP!
+[04:01] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-90}
+[04:01] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=2 rssi=-57 hits=2 score=0.00 TRK SEP!
+[04:01] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=2 rssi=-32 hits=2 score=0.00 TRK SEP!
+[04:01] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=2 rssi=-86 hits=2 score=0.00 TRK
+[04:01] 38:81:11:47:3D:0 mac=38:81:11:47:3D:07 kind=ble places=2 rssi=-88 hits=2 score=0.00
+[04:01] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=2 rssi=-89 hits=2 score=0.00
+[04:01] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=2 rssi=-89 hits=2 score=0.00
+[04:01] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=2 rssi=-51 hits=2 score=0.00 TRK
+[04:01] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=1 rssi=-88 hits=1 score=0.00 TRK
+[04:01] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=1 rssi=-90 hits=1 score=0.00
+[04:01] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=2 rssi=-92 hits=2 score=0.00 TRK
+[04:01] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=2 rssi=-93 hits=2 score=0.00
+[04:01] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-97 hits=1 score=0.00 TRK
+[04:01] 55:20:3A:2D:7C:0 mac=55:20:3A:2D:7C:00 kind=ble places=1 rssi=-94 hits=1 score=0.00
+[04:01] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-69 hits=2 score=0.00
+[04:01] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-70 hits=1 score=0.00
+[04:01] B2:4D:47:C3:42:4 mac=B2:4D:47:C3:42:4E kind=wifi places=1 rssi=-74 hits=2 score=0.00
+[04:01] A0:F6:FD:5C:34:B mac=A0:F6:FD:5C:34:BF kind=wifi places=1 rssi=-72 hits=1 score=0.00
+[04:01] 70:4B:CA:8C:D6:9 mac=70:4B:CA:8C:D6:98 kind=wifi places=1 rssi=-66 hits=3 score=0.00
+[04:01] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-48 hits=1 score=0.00
+[04:01] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=1 rssi=-53 hits=1 score=0.00 TRK SEP!
+[04:01] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-90 hits=1 score=0.00
+[04:02] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:02] "e"ei""irag,ma:1:B:4F:43:25:CA","rssi":-95,"type":"AirTag/FM"}
+[04:04] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:04] "e"bl","i""C6:2C:F7:7A:D8:6B","mac":"C6:2C:F7:7A:D8:6B","rssi":-90}
+[04:05] >>> devices
+[04:05] -vie 2 -
+[04:05] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:05] 8122E bl lcs= rsi-55 hits=2 score=0.00
+[04:05] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-52 hits=2 score=0.00
+[04:05] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=2 rssi=-39 hits=2 score=0.00 TRK SEP!
+[04:05] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=2 rssi=-57 hits=2 score=0.00 TRK SEP!
+[04:05] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=2 rssi=-32 hits=2 score=0.00 TRK SEP!
+[04:05] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=2 rssi=-86 hits=2 score=0.00 TRK
+[04:05] 38:81:11:47:3D:0 mac=38:81:11:47:3D:07 kind=ble places=2 rssi=-88 hits=2 score=0.00
+[04:05] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=2 rssi=-89 hits=2 score=0.00
+[04:05] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=2 rssi=-89 hits=2 score=0.00
+[04:05] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=2 rssi=-51 hits=2 score=0.00 TRK
+[04:05] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=1 rssi=-88 hits=1 score=0.00 TRK
+[04:05] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=2 rssi=-90 hits=2 score=0.00
+[04:05] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=2 rssi=-92 hits=2 score=0.00 TRK
+[04:05] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=2 rssi=-93 hits=2 score=0.00
+[04:05] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=2 rssi=-95 hits=2 score=0.00 TRK
+[04:05] 55:20:3A:2D:7C:0 mac=55:20:3A:2D:7C:00 kind=ble places=1 rssi=-94 hits=1 score=0.00
+[04:05] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-69 hits=2 score=0.00
+[04:05] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-70 hits=1 score=0.00
+[04:06] B2:4D:47:C3:42:4 mac=B2:4D:47:C3:42:4E kind=wifi places=1 rssi=-74 hits=2 score=0.00
+[04:06] A0:F6:FD:5C:34:B mac=A0:F6:FD:5C:34:BF kind=wifi places=1 rssi=-72 hits=1 score=0.00
+[04:06] 70:4B:CA:8C:D6:9 mac=70:4B:CA:8C:D6:98 kind=wifi places=1 rssi=-66 hits=3 score=0.00
+[04:06] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-48 hits=1 score=0.00
+[04:06] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=1 rssi=-53 hits=1 score=0.00 TRK SEP!
+[04:06] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-90 hits=1 score=0.00
+[04:07] >>> link
+[04:07] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:07] {"link":{"connected":1,"subscribed":1,"tsync":1,"mode":"carry","dwell":300}}
+[04:08] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:08] {"ev":"ble","id":"55:20:3A:2D:7C:00","mac":"55:20:3A:2D:7C:00","rssi":-94}
+[04:08] {"ev":"ble","id":"F8:7D:7E:72:95:4A","mac":"F8:7D:7E:72:95:4A","rssi":-95}
+[04:09] {"ev":"link_subscribe","on":0}
+[04:09] {"ev":"link_disconnect","reason":534}
+[04:09] {"ev":"link_down"}
+[04:09] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:09] {"":"wfisadow","ssid":"FASTWEB-E1DC7F","rssi":-93}
+[04:09] {"ev":"wifi_shadow","ssid":"FASTWEB-E1DC7F","rssi":-93}
+[04:10] {"ev":"wifi_shadow","ssid":"FASTWEB-E1DC7F","rssi":-92}
+[04:14] >>> devices
+[04:17] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:17] - evces (27) --
+[04:17] net mac=6F:96:00:81:22:E8 kind=ble places=2 rssi=-55 hits=2 score=0.00
+[04:17] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-52 hits=2 score=0.00
+[04:17] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=2 rssi=-39 hits=2 score=0.00 TRK SEP!
+[04:17] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=2 rssi=-57 hits=2 score=0.00 TRK SEP!
+[04:17] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=2 rssi=-32 hits=2 score=0.00 TRK SEP!
+[04:17] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=2 rssi=-86 hits=2 score=0.00 TRK
+[04:17] 38:81:11:47:3D:0 mac=38:81:11:47:3D:07 kind=ble places=2 rssi=-88 hits=2 score=0.00
+[04:17] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=2 rssi=-89 hits=2 score=0.00
+[04:17] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=2 rssi=-89 hits=2 score=0.00
+[04:17] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=2 rssi=-51 hits=2 score=0.00 TRK
+[04:17] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=1 rssi=-88 hits=1 score=0.00 TRK
+[04:17] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=2 rssi=-90 hits=2 score=0.00
+[04:17] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=2 rssi=-92 hits=2 score=0.00 TRK
+[04:17] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=2 rssi=-93 hits=2 score=0.00
+[04:17] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=2 rssi=-95 hits=2 score=0.00 TRK
+[04:17] 55:20:3A:2D:7C:0 mac=55:20:3A:2D:7C:00 kind=ble places=2 rssi=-94 hits=2 score=0.00
+[04:17] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-69 hits=2 score=0.00
+[04:17] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-70 hits=1 score=0.00
+[04:17] B2:4D:47:C3:42:4 mac=B2:4D:47:C3:42:4E kind=wifi places=1 rssi=-74 hits=2 score=0.00
+[04:17] A0:F6:FD:5C:34:B mac=A0:F6:FD:5C:34:BF kind=wifi places=1 rssi=-72 hits=1 score=0.00
+[04:17] 70:4B:CA:8C:D6:9 mac=70:4B:CA:8C:D6:98 kind=wifi places=1 rssi=-66 hits=3 score=0.00
+[04:17] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-48 hits=1 score=0.00
+[04:17] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=1 rssi=-53 hits=1 score=0.00 TRK SEP!
+[04:17] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-90 hits=1 score=0.00
+[04:17] F8:7D:7E:72:95:4 mac=F8:7D:7E:72:95:4A kind=ble places=1 rssi=-95 hits=1 score=0.00
+[04:17] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=1 rssi=-92 hits=3 score=0.00
+[04:17] w:FASTWEB-E1DC7F mac=BC:7A:53:48:44:57 kind=shadow places=1 rssi=-92 hits=3 score=0.00
+[04:19] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:19] ""paenw,"d:,as::1:3:8DA:E3"}
+[04:19] {"ev":"place","id":2,"aps":6}
+[04:19] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[04:19] {"ev":"ble_start","ok":1}
+[04:19] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-59}
+[04:19] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-35,"type":"AirTag/FM","separated":true}
+[04:19] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-49}
+[04:19] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-39,"type":"AirTag/FM","separated":true}
+[04:19] {"ev":"link_connect","mtu":23}
+[04:19] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-59,"type":"AirTag/FM","separated":true}
+[04:19] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-32,"type":"AirTag/FM","separated":true}
+[04:19] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-89,"type":"AirTag/FM"}
+[04:19] {"ev":"link_subscribe","on":1}
+[04:19] {"ev":"link_mtu","mtu":247}
+[04:19] {"ev":"ble","id":"38:81:11:47:3D:07","mac":"38:81:11:47:3D:07","rssi":-88}
+[04:20] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:20] e:nc","epochSec":1786989860}
+[04:20] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-44,"type":"AirTag/FM"}
+[04:20] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-90,"type":"AirTag/FM"}
+[04:22] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:22] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-92}
+[04:22] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-93,"type":"AirTag/FM"}
+[04:24] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:24] {":e","d""AiTagFM","mac":"04:03:5B:C5:CE:EE","rssi":-93,"type":"AirTag/FM"}
+[04:25] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-92}
+[04:29] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:29] "e""e","id":"55:20:3A:2D:7C:00","mac":"55:20:3A:2D:7C:00","rssi":-93}
+[04:30] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-91}
+[04:30] >>> devices
+[04:30] -- devices (27) --
+[04:30] net mac=6F:96:00:81:22:E8 kind=ble places=3 rssi=-55 hits=3 score=0.00
+[04:30] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=3 rssi=-49 hits=3 score=0.00
+[04:30] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=3 rssi=-39 hits=3 score=0.00 TRK SEP!
+[04:30] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=3 rssi=-57 hits=3 score=0.00 TRK SEP!
+[04:30] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=3 rssi=-32 hits=3 score=0.00 TRK SEP!
+[04:30] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=3 rssi=-86 hits=3 score=0.00 TRK
+[04:30] 38:81:11:47:3D:0 mac=38:81:11:47:3D:07 kind=ble places=3 rssi=-88 hits=3 score=0.00
+[04:30] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=3 rssi=-89 hits=3 score=0.00
+[04:30] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=2 rssi=-89 hits=2 score=0.00
+[04:30] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=3 rssi=-44 hits=3 score=0.00 TRK
+[04:30] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=2 rssi=-88 hits=2 score=0.00 TRK
+[04:30] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=2 rssi=-90 hits=2 score=0.00
+[04:30] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=3 rssi=-92 hits=3 score=0.00 TRK
+[04:30] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=3 rssi=-92 hits=3 score=0.00
+[04:30] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=3 rssi=-90 hits=3 score=0.00 TRK
+[04:30] 55:20:3A:2D:7C:0 mac=55:20:3A:2D:7C:00 kind=ble places=3 rssi=-93 hits=3 score=0.00
+[04:30] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-69 hits=2 score=0.00
+[04:30] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-70 hits=1 score=0.00
+[04:30] B2:4D:47:C3:42:4 mac=B2:4D:47:C3:42:4E kind=wifi places=1 rssi=-74 hits=2 score=0.00
+[04:30] A0:F6:FD:5C:34:B mac=A0:F6:FD:5C:34:BF kind=wifi places=1 rssi=-72 hits=1 score=0.00
+[04:30] 70:4B:CA:8C:D6:9 mac=70:4B:CA:8C:D6:98 kind=wifi places=1 rssi=-66 hits=3 score=0.00
+[04:30] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-48 hits=1 score=0.00
+[04:30] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=2 rssi=-35 hits=2 score=0.00 TRK SEP!
+[04:30] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=2 rssi=-90 hits=2 score=0.00
+[04:30] F8:7D:7E:72:95:4 mac=F8:7D:7E:72:95:4A kind=ble places=1 rssi=-95 hits=1 score=0.00
+[04:30] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=1 rssi=-92 hits=3 score=0.00
+[04:30] w:FASTWEB-E1DC7F mac=BC:7A:53:48:44:57 kind=shadow places=1 rssi=-92 hits=3 score=0.00
+[04:31] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:31] Guru Meditation Error: Core  0 panic'ed (InstrFetchProhibited). Exception was unhandled.
+[04:31] Core  0 register dump:
+[04:31] PC      : 0x00000000  PS      : 0x00060430  A0      : 0x82007116  A1      : 0x3fcaf110
+[04:31] A2      : 0x3fca164c  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000
+[04:31] A6      : 0x3fced518  A7      : 0x80000001  A8      : 0x82016edc  A9      : 0x3fcaf0e0
+[04:31] A10     : 0x3fca164c  A11     : 0x00000000  A12     : 0x00060023  A13     : 0x80000000
+[04:31] A14     : 0x00000000  A15     : 0x00ffffff  SAR     : 0x00000013  EXCCAUSE: 0x00000014
+[04:31] EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0xffffffff
+[04:31] Backtrace: 0xfffffffd:0x3fcaf110 0x42007113:0x3fcaf130
+[04:31] ELF file SHA256: 6c520628c7677ff1
+[04:31] Rebooting...
+[04:31] ESP-ROM:esp32s3-20210327
+[04:31] Build:Mar 27 2021
+[04:31] rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+[04:31] Saved PC:0x40376e20
+[04:31] SPIWP:0xee
+[04:31] mode:DIO, clock div:1
+[04:31] load:0x3fce3808,len:0x4bc
+[04:31] load:0x403c9700,len:0xbd8
+[04:31] load:0x403cc700,len:0x2a0c
+[04:31] entry 0x403c98d0
+[04:31] [   415][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: wl NOT_FOUND
+[04:31] {"ev":"boot","fw":0.2,"mode":"carry","link":"windowed"}
+[04:33] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:33] """lcnw,i":0,"aps":6,"top":"10:13:31:C8:DA:E3"}
+[04:33] {"ev":"place","id":0,"aps":6}
+[04:33] {"ev":"boot","place":0}
+[04:33] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[04:33] {"ev":"ble_start","ok":1}
+[04:33] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-10,"type":"AirTag/FM","separated":true}
+[04:33] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-38,"type":"AirTag/FM","separated":true}
+[04:33] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-56}
+[04:33] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-33,"type":"AirTag/FM","separated":true}
+[04:34] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-89}
+[04:34] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-44}
+[04:34] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-86}
+[04:34] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:34] {ev:ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-53,"type":"AirTag/FM"}
+[04:35] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-61,"type":"AirTag/FM","separated":true}
+[04:35] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:35] {"v":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-93,"type":"AirTag/FM"}
+[04:36] {"ev":"link_connect","mtu":23}
+[04:36] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:36] {e"iksbsribe""on:1}
+[04:36] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-89,"type":"AirTag/FM"}
+[04:36] {"ev":"link_mtu","mtu":247}
+[04:37] {"ev":"tsync","epochSec":1786989877}
+[04:37] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-92}
+[04:38] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:38] vbe,"Ara/FM,"a""::F4:25:CA","rssi":-90,"type":"AirTag/FM"}
+[04:38] >>> devices
+[04:38] -- devices (13) --
+[04:38] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=1 rssi=-10 hits=1 score=0.00 TRK SEP!
+[04:38] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=1 rssi=-38 hits=1 score=0.00 TRK SEP!
+[04:38] net mac=6F:96:00:81:22:E8 kind=ble places=1 rssi=-56 hits=1 score=0.00
+[04:39] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=1 rssi=-33 hits=1 score=0.00 TRK SEP!
+[04:39] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=1 rssi=-89 hits=1 score=0.00
+[04:39] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=1 rssi=-44 hits=1 score=0.00
+[04:39] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=1 rssi=-86 hits=1 score=0.00
+[04:39] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=1 rssi=-53 hits=1 score=0.00 TRK
+[04:39] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=1 rssi=-61 hits=1 score=0.00 TRK SEP!
+[04:39] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=1 rssi=-93 hits=1 score=0.00 TRK
+[04:39] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=1 rssi=-89 hits=1 score=0.00 TRK
+[04:39] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=1 rssi=-92 hits=1 score=0.00
+[04:39] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-90 hits=1 score=0.00 TRK
+[04:39] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-92}
+[04:43] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:43] {"""l"i"24EE:166","mac":"A2:44:EC:E3:71:66","rssi":-91}
+[04:44] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-93,"type":"AirTag/FM"}
+[04:44] {"ev":"ble","id":"iBeacon","mac":"A8:97:38:AA:D4:73","rssi":-95,"type":"iBeacon"}
+[04:45] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:45] vbe",i":F77:295:4A","mac":"F8:7D:7E:72:95:4A","rssi":-93}
+[04:45] {"ev":"link_subscribe","on":0}
+[04:45] {"ev":"link_disconnect","reason":534}
+[04:45] {"ev":"link_down"}
+[04:46] {"ev":"wifi","mac":"24:52:6A:7F:5B:5B","rssi":-96}
+[04:46] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:46] {evwishad"si""FASTWEB-E1DC7F","rssi":-92}
+[04:46] {"ev":"wifi_shadow","ssid":"FASTWEB-E1DC7F","rssi":-92}
+[04:46] {"ev":"wifi_shadow","ssid":"FASTWEB-E1DC7F","rssi":-93}
+[04:46] {"ev":"wifi_shadow","ssid":"FASTWEB-E1DC7F","rssi":-92}
+[04:50] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:50] e:"wifi","mac":"24:52:6A:7F:5B:5B","rssi":-93}
+[04:51] {""wf_hd,sd:BWM,rsi":7}
+[04:51] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:51] {ev":wiisadw",si":"TAM","rssi":-72}
+[04:51] {"ev":"wifi_shadow","ssid":"BT-WQAFMC","rssi":-75}
+[04:53] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:53] "v:wfishadow","ssid":"FASTWEB-E1DC7F","rssi":-95}
+[04:55] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:55] {"ev":"place_new","id":1,"aps":8,"top":"10:13:31:C8:DA:E3"}
+[04:55] >>> devices
+[04:55] {"ev":"place","id":1,"aps":8}
+[04:55] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[04:55] {"ev":"ble_start","ok":1}
+[04:55] -- devices (24) --
+[04:55] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=1 rssi=-10 hits=1 score=0.00 TRK SEP!
+[04:55] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-9,"type":"AirTag/FM","separated":true}
+[04:55] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=1 rssi=-38 hits=1 score=0.00 TRK SEP!
+[04:55] net mac=6F:96:00:81:22:E8 kind=ble places=1 rssi=-56 hits=1 score=0.00
+[04:55] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=1 rssi=-33 hits=1 score=0.00 TRK SEP!
+[04:55] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=1 rssi=-89 hits=1 score=0.00
+[04:55] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=1 rssi=-44 hits=1 score=0.00
+[04:55] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=1 rssi=-86 hits=1 score=0.00
+[04:55] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=1 rssi=-53 hits=1 score=0.00 TRK
+[04:55] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-88}
+[04:55] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=1 rssi=-61 hits=1 score=0.00 TRK SEP!
+[04:55] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=1 rssi=-93 hits=1 score=0.00 TRK
+[04:55] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-55}
+[04:55] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=1 rssi=-89 hits=1 score=0.00 TRK
+[04:55] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=1 rssi=-92 hits=1 score=0.00
+[04:55] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-92}
+[04:55] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-90 hits=1 score=0.00 TRK
+[04:55] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-92 hits=1 score=0.00
+[04:55] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=1 rssi=-91 hits=1 score=0.00
+[04:55] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-93 hits=1 score=0.00 TRK
+[04:55] iBeacon mac=A8:97:38:AA:D4:73 kind=ble places=1 rssi=-95 hits=1 score=0.00
+[04:55] F8:7D:7E:72:95:4 mac=F8:7D:7E:72:95:4A kind=ble places=1 rssi=-93 hits=1 score=0.00
+[04:55] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=1 rssi=-91 hits=15 score=0.00
+[04:55] w:FASTWEB-E1DC7F mac=BC:7A:53:48:44:57 kind=shadow places=1 rssi=-92 hits=5 score=0.00
+[04:55] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-69 hits=3 score=0.00
+[04:55] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-48 hits=2 score=0.00
+[04:55] 64:FF:0A:A3:01:D mac=64:FF:0A:A3:01:D0 kind=wifi places=1 rssi=-94 hits=1 score=0.00
+[04:55] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-71 hits=3 score=0.00
+[04:55] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-47}
+[04:55] {"ev":"ble","id":"[TV] Samsung The","mac":"55:20:3A:2D:7C:00","rssi":-94}
+[04:55] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-39,"type":"AirTag/FM","separated":true}
+[04:55] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-35,"type":"AirTag/FM","separated":true}
+[04:55] {"ev":"link_connect","mtu":23}
+[04:55] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-86,"type":"AirTag/FM"}
+[04:56] {"ev":"link_subscribe","on":1}
+[04:56] {"ev":"link_mtu","mtu":247}
+[04:56] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:56] "e":"le","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-53,"type":"AirTag/FM"}
+[04:56] {"ev":"tsync","epochSec":1786989896}
+[04:56] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-95}
+[04:57] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-58,"type":"AirTag/FM","separated":true}
+[04:58] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[04:58] ebe,""AiTg/FM","mac":"04:03:5B:C5:CE:EE","rssi":-89,"type":"AirTag/FM"}
+[04:59] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-90,"type":"AirTag/FM"}
+[05:04] >>> devices
+[05:04] dvc2 -
+[05:04] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:04] -- eies (5)-AirTgFMmc43:1:7B:4C kind=ble places=2 rssi=-9 hits=2 score=0.00 TRK SEP!
+[05:04] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=2 rssi=-38 hits=2 score=0.00 TRK SEP!
+[05:04] net mac=6F:96:00:81:22:E8 kind=ble places=2 rssi=-55 hits=2 score=0.00
+[05:04] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=2 rssi=-33 hits=2 score=0.00 TRK SEP!
+[05:04] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=2 rssi=-88 hits=2 score=0.00
+[05:04] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-44 hits=2 score=0.00
+[05:04] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=2 rssi=-86 hits=2 score=0.00
+[05:04] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=2 rssi=-53 hits=2 score=0.00 TRK
+[05:04] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=2 rssi=-58 hits=2 score=0.00 TRK SEP!
+[05:04] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=2 rssi=-86 hits=2 score=0.00 TRK
+[05:04] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=2 rssi=-89 hits=2 score=0.00 TRK
+[05:04] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=2 rssi=-92 hits=2 score=0.00
+[05:04] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=2 rssi=-90 hits=2 score=0.00 TRK
+[05:04] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-92 hits=1 score=0.00
+[05:04] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=1 rssi=-91 hits=1 score=0.00
+[05:04] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-93 hits=1 score=0.00 TRK
+[05:04] iBeacon mac=A8:97:38:AA:D4:73 kind=ble places=1 rssi=-95 hits=1 score=0.00
+[05:04] F8:7D:7E:72:95:4 mac=F8:7D:7E:72:95:4A kind=ble places=1 rssi=-93 hits=1 score=0.00
+[05:04] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=1 rssi=-91 hits=15 score=0.00
+[05:04] w:FASTWEB-E1DC7F mac=BC:7A:53:48:44:57 kind=shadow places=1 rssi=-92 hits=5 score=0.00
+[05:04] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-69 hits=3 score=0.00
+[05:04] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-48 hits=2 score=0.00
+[05:04] 64:FF:0A:A3:01:D mac=64:FF:0A:A3:01:D0 kind=wifi places=1 rssi=-94 hits=1 score=0.00
+[05:04] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-71 hits=3 score=0.00
+[05:04] [TV] Samsung The mac=55:20:3A:2D:7C:00 kind=ble places=1 rssi=-94 hits=1 score=0.00
+[05:04] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-92,"type":"AirTag/FM"}
+[05:06] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:06] {"v""be,i""30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-90}
+[05:07] """iksusibe""o"0
+[05:07] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:07] _disonnct","reason":534}
+[05:07] {"ev":"link_down"}
+[05:08] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:08] "e""f","mac":"A4:93:3F:D4:87:5B","rssi":-27}
+[05:09] {"ev":"wifi_shadow","ssid":"FASTWEB-E1DC7F","rssi":-92}
+[05:17] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:17] {"ev":"place_new","id":2,"aps":6,"top":"D6:92:5E:B2:0C:7D"}
+[05:17] {"ev":"place","id":2,"aps":6}
+[05:17] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[05:17] {"ev":"ble_start","ok":1}
+[05:17] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-32,"type":"AirTag/FM"}
+[05:17] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-47}
+[05:17] {"ev":"link_connect","mtu":23}
+[05:17] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-56}
+[05:17] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-89}
+[05:17] {"ev":"link_subscribe","on":1}
+[05:17] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-38,"type":"AirTag/FM","separated":true}
+[05:17] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-58,"type":"AirTag/FM","separated":true}
+[05:17] {"ev":"link_mtu","mtu":247}
+[05:17] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-33,"type":"AirTag/FM","separated":true}
+[05:18] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:18] {"d:"AirTa/F"c""22E3:85:D","rsi":95"e"irTag/FM"}
+[05:18] {"ev":"ble","id":"[TV] Samsung The","mac":"55:20:3A:2D:7C:00","rssi":-93}
+[05:18] {"ev":"tsync","epochSec":1786989918}
+[05:18] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-90}
+[05:19] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:19] "v"bdBA:B7:5","a"BAC:B:7D:5F","rssi":-87}
+[05:20] >>> devices
+[05:20] die 9-
+[05:20] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:20] rTg/Mm464D3:6B:Ckn=bepae=3 rssi=-9 hits=3 score=0.00 TRK SEP!
+[05:20] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=3 rssi=-38 hits=3 score=0.00 TRK SEP!
+[05:20] net mac=6F:96:00:81:22:E8 kind=ble places=3 rssi=-55 hits=3 score=0.00
+[05:20] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=3 rssi=-33 hits=3 score=0.00 TRK SEP!
+[05:20] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=3 rssi=-88 hits=3 score=0.00
+[05:20] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=3 rssi=-44 hits=3 score=0.00
+[05:20] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=3 rssi=-86 hits=3 score=0.00
+[05:20] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=2 rssi=-53 hits=2 score=0.00 TRK
+[05:20] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=3 rssi=-58 hits=3 score=0.00 TRK SEP!
+[05:20] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=2 rssi=-86 hits=2 score=0.00 TRK
+[05:20] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=2 rssi=-89 hits=2 score=0.00 TRK
+[05:20] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=2 rssi=-92 hits=2 score=0.00
+[05:20] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=2 rssi=-90 hits=2 score=0.00 TRK
+[05:20] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=3 rssi=-90 hits=3 score=0.00
+[05:20] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=1 rssi=-91 hits=1 score=0.00
+[05:20] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=3 rssi=-92 hits=3 score=0.00 TRK
+[05:20] iBeacon mac=A8:97:38:AA:D4:73 kind=ble places=1 rssi=-95 hits=1 score=0.00
+[05:20] F8:7D:7E:72:95:4 mac=F8:7D:7E:72:95:4A kind=ble places=1 rssi=-93 hits=1 score=0.00
+[05:20] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=2 rssi=-91 hits=18 score=0.00
+[05:20] w:FASTWEB-E1DC7F mac=BC:7A:53:48:44:57 kind=shadow places=2 rssi=-92 hits=6 score=0.00
+[05:20] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=2 rssi=-69 hits=5 score=0.00
+[05:20] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=2 rssi=-48 hits=5 score=0.00
+[05:20] 64:FF:0A:A3:01:D mac=64:FF:0A:A3:01:D0 kind=wifi places=1 rssi=-94 hits=1 score=0.00
+[05:20] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-71 hits=3 score=0.00
+[05:20] [TV] Samsung The mac=55:20:3A:2D:7C:00 kind=ble places=2 rssi=-93 hits=2 score=0.00
+[05:20] B2:4D:47:C3:42:4 mac=B2:4D:47:C3:42:4E kind=wifi places=1 rssi=-81 hits=1 score=0.00
+[05:20] 70:4B:CA:8C:D6:9 mac=70:4B:CA:8C:D6:98 kind=wifi places=1 rssi=-64 hits=2 score=0.00
+[05:20] A4:93:3F:D4:87:5 mac=A4:93:3F:D4:87:5B kind=wifi places=1 rssi=-27 hits=1 score=0.00
+[05:20] BC:30:7D:DC:EF:E mac=BC:30:7D:DC:EF:EE kind=wifi places=1 rssi=-92 hits=1 score=0.00
+[05:20] {"ev":"ble","id":"A2:44:EC:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-89}
+[05:21] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:21] {"v":"le","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-86,"type":"AirTag/FM"}
+[05:22] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-93}
+[05:22] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-47,"type":"AirTag/FM"}
+[05:25] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:25] vl""id:"Aira/FM,"mc:"04:03:5B:C5:CE:EE","rssi":-90,"type":"AirTag/FM"}
+[05:25] {"ev":"ble","id":"C6:2C:F7:7A:D8:6B","mac":"C6:2C:F7:7A:D8:6B","rssi":-90}
+[05:29] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:29] {e:l""d:AiTgF""c:19:EB:4F:43:25:CA","rssi":-90,"type":"AirTag/FM"}
+[05:29] Guru Meditation Error: Core  0 panic'ed (InstrFetchProhibited). Exception was unhandled.
+[05:29] Core  0 register dump:
+[05:29] PC      : 0x00000000  PS      : 0x00060430  A0      : 0x82007116  A1      : 0x3fcaf110
+[05:29] A2      : 0x3fca164c  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000
+[05:29] A6      : 0x3fced518  A7      : 0x80000001  A8      : 0x82016edc  A9      : 0x3fcaf0e0
+[05:29] A10     : 0x3fca164c  A11     : 0x00000000  A12     : 0x00060023  A13     : 0x80000000
+[05:29] A14     : 0x00000000  A15     : 0x00ffffff  SAR     : 0x00000019  EXCCAUSE: 0x00000014
+[05:29] EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0xffffffff
+[05:29] Backtrace: 0xfffffffd:0x3fcaf110 0x42007113:0x3fcaf130
+[05:29] ELF file SHA256: 6c520628c7677ff1
+[05:29] Rebooting...
+[05:29] ESP-ROM:esp32s3-20210327
+[05:29] Build:Mar 27 2021
+[05:29] rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+[05:29] Saved PC:0x40376e20
+[05:29] SPIWP:0xee
+[05:29] mode:DIO, clock div:1
+[05:29] load:0x3fce3808,len:0x4bc
+[05:29] load:0x403c9700,len:0xbd8
+[05:29] load:0x403cc700,len:0x2a0c
+[05:29] entry 0x403c98d0
+[05:29] [   415][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: wl NOT_FOUND
+[05:29] {"ev":"boot","fw":0.2,"mode":"carry","link":"windowed"}
+[05:30] >>> devices
+[05:31] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:31] {"ev":"place_new","id":0,"aps":8,"top":"D6:92:5E:B2:0C:7D"}
+[05:31] {"ev":"place","id":0,"aps":8}
+[05:31] {"ev":"boot","place":0}
+[05:31] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[05:31] {"ev":"ble_start","ok":1}
+[05:31] -- devices (0) --
+[05:31] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-56}
+[05:31] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-38,"type":"AirTag/FM","separated":true}
+[05:31] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-88}
+[05:31] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-62,"type":"AirTag/FM","separated":true}
+[05:31] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-33,"type":"AirTag/FM"}
+[05:31] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-90,"type":"AirTag/FM"}
+[05:32] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-47}
+[05:32] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:32] {"v""e"d":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-47,"type":"AirTag/FM"}
+[05:33] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-90}
+[05:33] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-35,"type":"AirTag/FM","separated":true}
+[05:34] ev:le,"d:"Aia/M,c"2E3:7E","ss":94"tye:"ATa/M}
+[05:34] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:34] {"ev":"link_connect","mtu":23}
+[05:34] {"ev":"link_subscribe","on":1}
+[05:35] {"ev":"link_mtu","mtu":247}
+[05:35] {"ev":"tsync","epochSec":1786989935}
+[05:37] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:37] "v:e"d:AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-91,"type":"AirTag/FM"}
+[05:37] {"ev":"ble","id":"C6:2C:F7:7A:D8:6B","mac":"C6:2C:F7:7A:D8:6B","rssi":-91}
+[05:37] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-89}
+[05:41] v""l"i:A:4E:37:6,m""24CE:16"si:3
+[05:41] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:41] {"e:be,"d""24:CE:16""ac:A:4:E:37:6",rs"-9}{""e,i":Goe_60C_61"a1:7:06:06:DF:E1","rssi":-93}
+[05:43] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:43] {"ev":"link_subscribe","on":0}
+[05:43] {"ev":"link_disconnect","reason":534}
+[05:43] {"ev":"link_down"}
+[05:45] "e":wf,:090:9CE7rsi"-0
+[05:46] {v"ii""mac""A:5:5:C:B","s:5}
+[05:46] >>> devices
+[05:51] {vwiho""dB-AMC","ssi7
+[05:51] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:51] "e":"wifi_shadow","ssid":"BT-WQAFMC","rssi":-70}
+[05:51] -- devices (22) --
+[05:51] net mac=6F:96:00:81:22:E8 kind=ble places=1 rssi=-56 hits=1 score=0.00
+[05:51] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=1 rssi=-38 hits=1 score=0.00 TRK SEP!
+[05:51] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=1 rssi=-88 hits=1 score=0.00
+[05:51] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=1 rssi=-62 hits=1 score=0.00 TRK SEP!
+[05:51] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=1 rssi=-33 hits=1 score=0.00 TRK
+[05:51] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=1 rssi=-90 hits=1 score=0.00 TRK
+[05:51] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=1 rssi=-47 hits=1 score=0.00
+[05:51] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=1 rssi=-47 hits=1 score=0.00 TRK
+[05:51] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-90 hits=1 score=0.00
+[05:51] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=1 rssi=-35 hits=1 score=0.00 TRK SEP!
+[05:51] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-94 hits=1 score=0.00 TRK
+[05:51] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-91 hits=1 score=0.00 TRK
+[05:51] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=1 rssi=-91 hits=1 score=0.00
+[05:51] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=1 rssi=-89 hits=1 score=0.00
+[05:51] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=1 rssi=-93 hits=1 score=0.00
+[05:51] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=1 rssi=-93 hits=1 score=0.00
+[05:51] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-41 hits=3 score=0.00
+[05:51] BC:30:7D:DC:EF:E mac=BC:30:7D:DC:EF:EE kind=wifi places=1 rssi=-90 hits=1 score=0.00
+[05:51] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-69 hits=4 score=0.00
+[05:51] B2:4D:47:C3:42:4 mac=B2:4D:47:C3:42:4E kind=wifi places=1 rssi=-86 hits=1 score=0.00
+[05:51] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=1 rssi=-90 hits=2 score=0.00
+[05:51] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-70 hits=2 score=0.00
+[05:53] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:53] "ev":"pae_e","d:1"p"7"o""013::8DA:E3"}
+[05:53] {"ev":"place","id":1,"aps":7}
+[05:53] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[05:53] {"ev":"ble_start","ok":1}
+[05:53] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-77}
+[05:53] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-58}
+[05:53] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-38,"type":"AirTag/FM","separated":true}
+[05:53] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-10,"type":"AirTag/FM"}
+[05:53] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-89}
+[05:53] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-58,"type":"AirTag/FM","separated":true}
+[05:54] {"ev":"link_connect","mtu":23}
+[05:54] {"ev":"link_subscribe","on":1}
+[05:54] {"ev":"link_mtu","mtu":247}
+[05:54] >>> devices
+[05:54] -- vcs(-
+[05:54] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:54] deie 22) -ntmc6F:96008:2E8 kind=ble places=2 rssi=-56 hits=2 score=0.00
+[05:54] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=2 rssi=-38 hits=2 score=0.00 TRK SEP!
+[05:54] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=2 rssi=-88 hits=2 score=0.00
+[05:54] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=2 rssi=-58 hits=2 score=0.00 TRK SEP!
+[05:54] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=2 rssi=-10 hits=2 score=0.00 TRK
+[05:54] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=1 rssi=-90 hits=1 score=0.00 TRK
+[05:54] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-47 hits=2 score=0.00
+[05:54] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=1 rssi=-47 hits=1 score=0.00 TRK
+[05:54] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-90 hits=1 score=0.00
+[05:54] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=1 rssi=-35 hits=1 score=0.00 TRK SEP!
+[05:54] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-94 hits=1 score=0.00 TRK
+[05:54] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-91 hits=1 score=0.00 TRK
+[05:54] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=1 rssi=-91 hits=1 score=0.00
+[05:54] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=1 rssi=-89 hits=1 score=0.00
+[05:54] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=1 rssi=-93 hits=1 score=0.00
+[05:54] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=1 rssi=-93 hits=1 score=0.00
+[05:54] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-41 hits=3 score=0.00
+[05:54] BC:30:7D:DC:EF:E mac=BC:30:7D:DC:EF:EE kind=wifi places=1 rssi=-90 hits=1 score=0.00
+[05:54] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-69 hits=4 score=0.00
+[05:54] B2:4D:47:C3:42:4 mac=B2:4D:47:C3:42:4E kind=wifi places=1 rssi=-86 hits=1 score=0.00
+[05:54] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=1 rssi=-90 hits=2 score=0.00
+[05:54] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-70 hits=2 score=0.00
+[05:54] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-46,"type":"AirTag/FM"}
+[05:54] {"ev":"tsync","epochSec":1786989955}
+[05:55] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:55] {"v""l"i""B:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-91}
+[05:55] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-31,"type":"AirTag/FM","separated":true}
+[05:55] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-91}
+[05:55] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-90,"type":"AirTag/FM"}
+[05:56] {"ev":"ble","id":"[TV] Samsung The","mac":"55:20:3A:2D:7C:00","rssi":-94}
+[05:57] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:57] vedC:2CF77:"m"C7A6B,"rssi":-92}
+[05:59] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[05:59] "v:ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-88,"type":"AirTag/FM"}
+[05:59] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-94,"type":"AirTag/FM"}
+[06:00] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:00] {ev:be,"d:A:4:EC:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-90}
+[06:04] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:04] {v:ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-92}
+[06:04] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-92,"type":"AirTag/FM"}
+[06:05] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:05] {v"iksbcrb""n:0}
+[06:05] {"ev":"link_disconnect","reason":534}
+[06:05] {"ev":"link_down"}
+[06:06] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:06] {v:"iisd""sd":BTWAMC""rsi"-75}
+[06:09] >>> devices
+[06:11] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:11] "e"wif""mc:"70:A6:CC:39:A3:FA","rssi":-70,"randmac":true}
+[06:13] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:13] - evices (25) --
+[06:13] net mac=6F:96:00:81:22:E8 kind=ble places=2 rssi=-56 hits=2 score=0.00
+[06:13] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=2 rssi=-38 hits=2 score=0.00 TRK SEP!
+[06:13] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=2 rssi=-88 hits=2 score=0.00
+[06:13] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=2 rssi=-58 hits=2 score=0.00 TRK SEP!
+[06:13] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=2 rssi=-10 hits=2 score=0.00 TRK
+[06:13] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=2 rssi=-90 hits=2 score=0.00 TRK
+[06:13] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-47 hits=2 score=0.00
+[06:13] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=2 rssi=-46 hits=2 score=0.00 TRK
+[06:13] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=2 rssi=-90 hits=2 score=0.00
+[06:13] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=2 rssi=-31 hits=2 score=0.00 TRK SEP!
+[06:13] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=2 rssi=-92 hits=2 score=0.00 TRK
+[06:13] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=2 rssi=-91 hits=2 score=0.00 TRK
+[06:13] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=2 rssi=-91 hits=2 score=0.00
+[06:13] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=2 rssi=-89 hits=2 score=0.00
+[06:13] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=2 rssi=-90 hits=2 score=0.00
+[06:13] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=2 rssi=-92 hits=2 score=0.00
+[06:13] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=2 rssi=-41 hits=4 score=0.00
+[06:13] BC:30:7D:DC:EF:E mac=BC:30:7D:DC:EF:EE kind=wifi places=1 rssi=-90 hits=1 score=0.00
+[06:13] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=2 rssi=-69 hits=8 score=0.00
+[06:13] B2:4D:47:C3:42:4 mac=B2:4D:47:C3:42:4E kind=wifi places=2 rssi=-79 hits=2 score=0.00
+[06:13] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=1 rssi=-90 hits=2 score=0.00
+[06:13] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=2 rssi=-70 hits=3 score=0.00
+[06:13] [TV] Samsung The mac=55:20:3A:2D:7C:00 kind=ble places=1 rssi=-94 hits=1 score=0.00
+[06:14] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=1 rssi=-88 hits=1 score=0.00 TRK
+[06:14] 76:0C:7D:FF:28:7 mac=76:0C:7D:FF:28:7E kind=wifi places=1 rssi=-90 hits=1 score=0.00
+[06:15] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:15] {ev"lc_e,i"2,ap"8"o"01:1C8:DA:E3"}
+[06:15] {"ev":"place","id":2,"aps":8}
+[06:15] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[06:15] {"ev":"ble_start","ok":1}
+[06:15] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-10,"type":"AirTag/FM","separated":true}
+[06:15] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-38,"type":"AirTag/FM","separated":true}
+[06:15] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-87}
+[06:15] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-57,"type":"AirTag/FM","separated":true}
+[06:15] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-32,"type":"AirTag/FM","separated":true}
+[06:15] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-56}
+[06:16] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-84,"type":"AirTag/FM"}
+[06:16] {"ev":"link_connect","mtu":23}
+[06:16] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-45}
+[06:16] {"ev":"link_subscribe","on":1}
+[06:16] {"ev":"link_mtu","mtu":247}
+[06:16] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:16] {"ev":"tsync","epochSec":1786989976}
+[06:17] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-46,"type":"AirTag/FM"}
+[06:17] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-92}
+[06:17] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-91,"type":"AirTag/FM"}
+[06:17] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-91}
+[06:18] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:18] {v"be,i""AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-90,"type":"AirTag/FM"}
+[06:19] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-94,"type":"AirTag/FM"}
+[06:19] >>> devices
+[06:19] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:19] -- devices (25) --
+[06:19] net mac=6F:96:00:81:22:E8 kind=ble places=3 rssi=-56 hits=3 score=0.00
+[06:19] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=3 rssi=-38 hits=3 score=0.00 TRK SEP!
+[06:19] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=3 rssi=-87 hits=3 score=0.00
+[06:19] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=3 rssi=-57 hits=3 score=0.00 TRK SEP!
+[06:19] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=3 rssi=-10 hits=3 score=0.00 TRK SEP!
+[06:19] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=3 rssi=-84 hits=3 score=0.00 TRK
+[06:19] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=3 rssi=-45 hits=3 score=0.00
+[06:19] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=3 rssi=-46 hits=3 score=0.00 TRK
+[06:19] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=2 rssi=-90 hits=2 score=0.00
+[06:19] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=3 rssi=-31 hits=3 score=0.00 TRK SEP!
+[06:19] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=3 rssi=-90 hits=3 score=0.00 TRK
+[06:19] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=3 rssi=-91 hits=3 score=0.00 TRK
+[06:19] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=2 rssi=-91 hits=2 score=0.00
+[06:19] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=3 rssi=-89 hits=3 score=0.00
+[06:19] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=2 rssi=-90 hits=2 score=0.00
+[06:19] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=3 rssi=-92 hits=3 score=0.00
+[06:19] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=2 rssi=-41 hits=4 score=0.00
+[06:19] BC:30:7D:DC:EF:E mac=BC:30:7D:DC:EF:EE kind=wifi places=1 rssi=-90 hits=1 score=0.00
+[06:19] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=2 rssi=-69 hits=8 score=0.00
+[06:19] B2:4D:47:C3:42:4 mac=B2:4D:47:C3:42:4E kind=wifi places=2 rssi=-79 hits=2 score=0.00
+[06:19] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=1 rssi=-90 hits=2 score=0.00
+[06:19] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=2 rssi=-70 hits=3 score=0.00
+[06:19] [TV] Samsung The mac=55:20:3A:2D:7C:00 kind=ble places=1 rssi=-94 hits=1 score=0.00
+[06:19] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=2 rssi=-88 hits=2 score=0.00 TRK
+[06:19] 76:0C:7D:FF:28:7 mac=76:0C:7D:FF:28:7E kind=wifi places=1 rssi=-90 hits=1 score=0.00
+[06:23] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:23] {"ev":"ble","id":"C6:2C:F7:7A:D8:6B","mac":"C6:2C:F7:7A:D8:6B","rssi":-92}
+[06:24] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:24] ebe,i"A4E:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-90}
+[06:27] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:27] e"l,i":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-93}
+[06:27] Guru Meditation Error: Core  0 panic'ed (InstrFetchProhibited). Exception was unhandled.
+[06:27] Core  0 register dump:
+[06:27] PC      : 0x00000000  PS      : 0x00060430  A0      : 0x82007116  A1      : 0x3fcaf110
+[06:27] A2      : 0x3fca164c  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000
+[06:27] A6      : 0x3fced518  A7      : 0x80000001  A8      : 0x82016edc  A9      : 0x3fcaf0e0
+[06:27] A10     : 0x3fca164c  A11     : 0x00000000  A12     : 0x00060023  A13     : 0x80000000
+[06:27] A14     : 0x00000000  A15     : 0x00ffffff  SAR     : 0x0000001c  EXCCAUSE: 0x00000014
+[06:27] EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0xffffffff
+[06:27] Backtrace: 0xfffffffd:0x3fcaf110 0x42007113:0x3fcaf130
+[06:27] ELF file SHA256: 6c520628c7677ff1
+[06:28] Rebooting...
+[06:28] ���ESP-ROM:esp32s3-20210327
+[06:28] Build:Mar 27 2021
+[06:28] rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+[06:28] Saved PC:0x40376e20
+[06:28] SPIWP:0xee
+[06:28] mode:DIO, clock div:1
+[06:28] load:0x3fce3808,len:0x4bc
+[06:28] load:0x403c9700,len:0xbd8
+[06:28] load:0x403cc700,len:0x2a0c
+[06:28] entry 0x403c98d0
+[06:28] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:28] [   415][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: wl NOT_FOUND
+[06:28] {"ev":"boot","fw":0.2,"mode":"carry","link":"windowed"}
+[06:30] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:30] "ep_w",s:"o""0318D:3"}
+[06:30] {"ev":"place","id":0,"aps":7}
+[06:30] {"ev":"boot","place":0}
+[06:30] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[06:30] {"ev":"ble_start","ok":1}
+[06:30] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-57}
+[06:30] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-33,"type":"AirTag/FM","separated":true}
+[06:30] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-47}
+[06:30] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-87}
+[06:31] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-47,"type":"AirTag/FM"}
+[06:31] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-93}
+[06:31] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:31] {ev:"le,i"E:AC:B7D5""mc":"EB:6A:C4:9B:7D:5F","rssi":-90}
+[06:31] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-38,"type":"AirTag/FM","separated":true}
+[06:31] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-57,"type":"AirTag/FM","separated":true}
+[06:31] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-34,"type":"AirTag/FM","separated":true}
+[06:32] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:32] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-91,"type":"AirTag/FM"}
+[06:33] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-90,"type":"AirTag/FM"}
+[06:33] {"ev":"link_connect","mtu":23}
+[06:33] {"ev":"link_subscribe","on":1}
+[06:33] {"ev":"link_mtu","mtu":247}
+[06:33] v""sn",pcSc":786893
+[06:34] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:34] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-86,"type":"AirTag/FM"}
+[06:35] >>> devices
+[06:35] -- devies(13) --
+[06:35] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:35]  mac=F:9:00:81:22:E8 kind=ble places=1 rssi=-57 hits=1 score=0.00
+[06:35] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=1 rssi=-33 hits=1 score=0.00 TRK SEP!
+[06:35] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=1 rssi=-47 hits=1 score=0.00
+[06:35] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=1 rssi=-87 hits=1 score=0.00
+[06:35] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=1 rssi=-47 hits=1 score=0.00 TRK
+[06:35] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=1 rssi=-93 hits=1 score=0.00
+[06:35] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=1 rssi=-90 hits=1 score=0.00
+[06:35] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=1 rssi=-38 hits=1 score=0.00 TRK SEP!
+[06:35] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=1 rssi=-57 hits=1 score=0.00 TRK SEP!
+[06:35] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=1 rssi=-34 hits=1 score=0.00 TRK SEP!
+[06:35] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-91 hits=1 score=0.00 TRK
+[06:35] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=1 rssi=-90 hits=1 score=0.00 TRK
+[06:35] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=1 rssi=-86 hits=1 score=0.00 TRK
+[06:40] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:40] {"ev":"ble","id":"A2:44:EC:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-94}
+[06:41] {"ev":"ble","id":"55:20:3A:2D:7C:00","mac":"55:20:3A:2D:7C:00","rssi":-95}
+[06:42] {v""ikuie,n}
+[06:42] "e:ln_sbscrb""o":0{""ln_isonnc""reson:53}
+[06:42] ev:"ikdcet,a"4{"ev":"likdw"
+[06:43] n_on}
+[06:43] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:43] {"ev":"wifi","mac":"A0:59:50:9C:EC:B7","rssi":-51}
+[06:43] >>> devices
+[06:50] --dvcs1-
+[06:50] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:50]  eie (6) -ntmc6:6:0:8:2:E8 kind=ble places=1 rssi=-57 hits=1 score=0.00
+[06:50] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=1 rssi=-33 hits=1 score=0.00 TRK SEP!
+[06:50] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=1 rssi=-47 hits=1 score=0.00
+[06:50] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=1 rssi=-87 hits=1 score=0.00
+[06:50] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=1 rssi=-47 hits=1 score=0.00 TRK
+[06:50] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=1 rssi=-93 hits=1 score=0.00
+[06:50] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=1 rssi=-90 hits=1 score=0.00
+[06:50] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=1 rssi=-38 hits=1 score=0.00 TRK SEP!
+[06:50] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=1 rssi=-57 hits=1 score=0.00 TRK SEP!
+[06:50] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=1 rssi=-34 hits=1 score=0.00 TRK SEP!
+[06:50] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-91 hits=1 score=0.00 TRK
+[06:50] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=1 rssi=-90 hits=1 score=0.00 TRK
+[06:50] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=1 rssi=-86 hits=1 score=0.00 TRK
+[06:50] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=1 rssi=-94 hits=1 score=0.00
+[06:50] 55:20:3A:2D:7C:0 mac=55:20:3A:2D:7C:00 kind=ble places=1 rssi=-95 hits=1 score=0.00
+[06:50] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-51 hits=4 score=0.00
+[06:52] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:52] {"ev":"place_new","id":1,"aps":7,"top":"10:13:31:C8:DA:E3"}
+[06:52] {"ev":"place","id":1,"aps":7}
+[06:52] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[06:52] {"ev":"ble_start","ok":1}
+[06:52] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-10,"type":"AirTag/FM","separated":true}
+[06:52] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-86}
+[06:52] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-56}
+[06:52] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-78}
+[06:52] {"ev":"link_connect","mtu":23}
+[06:52] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-88}
+[06:52] {"ev":"link_subscribe","on":1}
+[06:52] {"ev":"link_mtu","mtu":247}
+[06:52] {"ev":"tsync","epochSec":1786990013}
+[06:53] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-45,"type":"AirTag/FM"}
+[06:53] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:53] e:le,"d:iragF""mac":"19:EB:4F:43:25:CA","rssi":-96,"type":"AirTag/FM"}
+[06:53] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-39,"type":"AirTag/FM","separated":true}
+[06:53] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-55,"type":"AirTag/FM","separated":true}
+[06:53] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-34,"type":"AirTag/FM","separated":true}
+[06:54] {"ev":"ble","id":"[TV] Samsung The","mac":"55:20:3A:2D:7C:00","rssi":-93}
+[06:55] e"d:"vH0C611""a":"1:6:6:06:F:E""s-2
+[06:55] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:55] {e"e,i""T/M,m""40:5B:C5:CE:EE","rssi":-90,"type":"AirTag/FM"}
+[06:55] {"ev":"ble","id":"A2:44:EC:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-89}
+[06:57] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[06:57] "e":bl",id""62CF77AD:6B","mac":"C6:2C:F7:7A:D8:6B","rssi":-94}
+[06:57] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-30,"type":"AirTag/FM","separated":true}
+[06:58] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-84,"type":"AirTag/FM"}
+[07:02] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[07:02] {"ev":"ble","id":"iBeacon","mac":"A8:97:38:AA:D4:73","rssi":-95,"type":"iBeacon"}
+[07:03] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[07:03] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-94}
+[07:04] {"ev":"link_subscribe","on":0}
+[07:04] {"ev":"link_disconnect","reason":534}
+[07:04] {"ev":"link_down"}
+[07:06] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[07:06] ":"if_hdw"si""B-QFC""rsi":-7}
+[07:06] {"ev":"wifi_shadow","ssid":"BT-WQAFMC","rssi":-83}
+[07:09] >>> devices
+[07:12] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[07:12] --deics(2)-
+[07:12] net mac=6F:96:00:81:22:E8 kind=ble places=2 rssi=-56 hits=2 score=0.00
+[07:12] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=2 rssi=-10 hits=3 score=0.00 TRK SEP!
+[07:12] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-47 hits=2 score=0.00
+[07:12] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=2 rssi=-86 hits=2 score=0.00
+[07:12] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=2 rssi=-45 hits=2 score=0.00 TRK
+[07:12] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=2 rssi=-92 hits=2 score=0.00
+[07:12] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=2 rssi=-88 hits=2 score=0.00
+[07:12] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=2 rssi=-38 hits=2 score=0.00 TRK SEP!
+[07:12] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=2 rssi=-55 hits=2 score=0.00 TRK SEP!
+[07:12] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=2 rssi=-34 hits=2 score=0.00 TRK SEP!
+[07:12] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-91 hits=1 score=0.00 TRK
+[07:12] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=2 rssi=-90 hits=2 score=0.00 TRK
+[07:12] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=2 rssi=-84 hits=2 score=0.00 TRK
+[07:12] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=2 rssi=-89 hits=2 score=0.00
+[07:12] [TV] Samsung The mac=55:20:3A:2D:7C:00 kind=ble places=2 rssi=-93 hits=2 score=0.00
+[07:12] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=2 rssi=-50 hits=5 score=0.00
+[07:12] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-96 hits=1 score=0.00 TRK
+[07:12] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=1 rssi=-94 hits=1 score=0.00
+[07:12] iBeacon mac=A8:97:38:AA:D4:73 kind=ble places=1 rssi=-95 hits=1 score=0.00
+[07:12] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-94 hits=1 score=0.00
+[07:12] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-78 hits=2 score=0.00
+[07:12] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-78 hits=2 score=0.00
+[07:12] BC:30:7D:DC:EF:E mac=BC:30:7D:DC:EF:EE kind=wifi places=1 rssi=-93 hits=1 score=0.00
+[07:13] >>> alerts
+[07:14] e:"pace_e"id:,as7t""10133:8:3"}
+[07:14] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[07:14] ev:"lc"d2"p":7}
+[07:14] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[07:14] {"ev":"ble_start","ok":1}
+[07:14] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-30,"type":"AirTag/FM","separated":true}
+[07:14] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-54}
+[07:14] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-90}
+[07:14] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-95}
+[07:14] {"ev":"link_connect","mtu":23}
+[07:14] {"ev":"link_subscribe","on":1}
+[07:14] >>> devices
+[07:14] -- devices (23) --
+[07:14] net mac=6F:96:00:81:22:E8 kind=ble places=3 rssi=-54 hits=3 score=0.00
+[07:14] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=3 rssi=-10 hits=4 score=0.00 TRK SEP!
+[07:14] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-47 hits=2 score=0.00
+[07:14] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=3 rssi=-86 hits=3 score=0.00
+[07:14] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=2 rssi=-45 hits=2 score=0.00 TRK
+[07:14] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=2 rssi=-92 hits=2 score=0.00
+[07:14] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=3 rssi=-88 hits=3 score=0.00
+[07:14] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=2 rssi=-38 hits=2 score=0.00 TRK SEP!
+[07:14] {"ev":"link_mtu","mtu":247}
+[07:14] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=2 rssi=-55 hits=2 score=0.00 TRK SEP!
+[07:14] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=2 rssi=-34 hits=2 score=0.00 TRK SEP!
+[07:14] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-91 hits=1 score=0.00 TRK
+[07:14] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=2 rssi=-90 hits=2 score=0.00 TRK
+[07:14] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=2 rssi=-84 hits=2 score=0.00 TRK
+[07:14] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=2 rssi=-89 hits=2 score=0.00
+[07:14] [TV] Samsung The mac=55:20:3A:2D:7C:00 kind=ble places=2 rssi=-93 hits=2 score=0.00
+[07:14] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=2 rssi=-50 hits=5 score=0.00
+[07:14] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-96 hits=1 score=0.00 TRK
+[07:14] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=1 rssi=-94 hits=1 score=0.00
+[07:15] iBeacon mac=A8:97:38:AA:D4:73 kind=ble places=1 rssi=-95 hits=1 score=0.00
+[07:15] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-47}
+[07:15] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-94 hits=1 score=0.00
+[07:15] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-78 hits=2 score=0.00
+[07:15] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-78 hits=2 score=0.00
+[07:15] BC:30:7D:DC:EF:E mac=BC:30:7D:DC:EF:EE kind=wifi places=1 rssi=-93 hits=1 score=0.00
+[07:15] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[07:15] {"v":"tsync","epochSec":1786990035}
+[07:15] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-46,"type":"AirTag/FM"}
+[07:15] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-37,"type":"AirTag/FM","separated":true}
+[07:16] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-31,"type":"AirTag/FM","separated":true}
+[07:16] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-60,"type":"AirTag/FM","separated":true}
+[07:16] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-93,"type":"AirTag/FM"}
+[07:17] {"v""l""i""ra/F",mc:4:03:B:CEEE,rsi"-89"yp"rag/M"
+[07:18] e:be,d:AiTgM"a""05:C5:""s:,te:"AiTF}
+[07:20] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[07:20] {"v":bl""d:"ArTg/FM","mac":"22:E0:83:D8:57:ED","rssi":-91,"type":"AirTag/FM"}
+[07:21] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-92}
+[07:21] {"ev":"ble","id":"C6:2C:F7:7A:D8:6B","mac":"C6:2C:F7:7A:D8:6B","rssi":-92}
+[07:21] {"ev":"ble","id":"A2:44:EC:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-90}
+[07:25] ERR SerialException('device reports readiness to read but returned no data (device disconnected or multiple access on port?)')
+[07:25] {e:iATg"c9F325CA,"s:-0"ye":"AirTag/FM"}
+[07:25] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-93}
+[07:25] {"ev":"ble","id":"55:20:3A:2D:7C:00","mac":"55:20:3A:2D:7C:00","rssi":-94}
+[07:26] Guru Meditation Error: Core  0 panic'ed (InstrFetchProhibited). Exception was unhandled.
+[07:26] Core  0 register dump:
+[07:26] PC      : 0x00000000  PS      : 0x00060430  A0      : 0x82007116  A1      : 0x3fcaf110
+[07:26] A2      : 0x3fca164c  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000
+[07:26] A6      : 0x3fced518  A7      : 0x80000001  A8      : 0x82016edc  A9      : 0x3fcaf0e0
+[07:26] A10     : 0x3fca164c  A11     : 0x00000000  A12     : 0x00060023  A13     : 0x80000000
+[07:26] A14     : 0x00000000  A15     : 0x00ffffff  SAR     : 0x00000019  EXCCAUSE: 0x00000014
+[07:26] EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0xffffffff
+[07:26] Backtrace: 0xfffffffd:0x3fcaf110 0x42007113:0x3fcaf130
+[07:26] ELF file SHA256: 6c520628c7677ff1
+=== a3 S3 monitor end ===
+[07:26] Rebooting...
+[07:26] ESP-ROM:esp32s3-20210327
+[07:26] Build:Mar 27 2021
+[07:26] rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+[07:26] Saved PC:0x40376e20
+[07:26] SPIWP:0xee
+[07:26] mode:DIO, clock div:1
+[07:26] load:0x3fce3808,len:0x4bc
+[07:26] load:0x403c9700,len:0xbd8
+[07:26] load:0x403cc700,len:0x2a0c
+[07:26] entry 0x403c98d0
+[07:26] [   415][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: wl NOT_FOUND
+[07:26] {"ev":"boot","fw":0.2,"mode":"carry","link":"windowed"}
+[07:28] {"ev":"place_new","id":0,"aps":7,"top":"10:13:31:C8:DA:E3"}
+[07:28] {"ev":"place","id":0,"aps":7}
+[07:28] {"ev":"boot","place":0}
+[07:28] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[07:28] {"ev":"ble_start","ok":1}
+[07:28] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-93,"type":"AirTag/FM"}
+[07:28] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-10,"type":"AirTag/FM","separated":true}
+[07:28] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-87}
+[07:28] {"ev":"ble","id":"A2:44:EC:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-88}
+[07:28] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-77}
+[07:28] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-56}
+[07:28] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-92}
+[07:28] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-89}
+[07:29] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-47,"type":"AirTag/FM"}
+[07:30] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-38,"type":"AirTag/FM","separated":true}
+[07:30] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-91,"type":"AirTag/FM"}
+[07:32] {"ev":"link_connect","mtu":23}
+[07:32] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-34,"type":"AirTag/FM","separated":true}
+[07:32] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-56,"type":"AirTag/FM","separated":true}
+[07:32] {"ev":"link_subscribe","on":1}
+[07:32] {"ev":"link_mtu","mtu":247}
+[07:32] {"ev":"tsync","epochSec":1786990052}
+[07:33] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-97,"type":"AirTag/FM"}
+[07:34] >>> devices
+[07:34] -- devices (14) --
+[07:34] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-93 hits=1 score=0.00 TRK
+[07:34] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=1 rssi=-10 hits=1 score=0.00 TRK SEP!
+[07:34] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=1 rssi=-87 hits=1 score=0.00
+[07:34] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=1 rssi=-88 hits=1 score=0.00
+[07:34] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=1 rssi=-77 hits=1 score=0.00
+[07:34] net mac=6F:96:00:81:22:E8 kind=ble places=1 rssi=-56 hits=1 score=0.00
+[07:34] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=1 rssi=-92 hits=1 score=0.00
+[07:34] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=1 rssi=-89 hits=1 score=0.00
+[07:34] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=1 rssi=-47 hits=1 score=0.00 TRK
+[07:34] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=1 rssi=-38 hits=1 score=0.00 TRK SEP!
+[07:34] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=1 rssi=-91 hits=1 score=0.00 TRK
+[07:34] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=1 rssi=-34 hits=1 score=0.00 TRK SEP!
+[07:34] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=1 rssi=-56 hits=1 score=0.00 TRK SEP!
+[07:34] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-97 hits=1 score=0.00 TRK
+[07:35] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-90,"type":"AirTag/FM"}
+[07:38] {"ev":"ble","id":"0D:43:B8:A5:E5:11","mac":"0D:43:B8:A5:E5:11","rssi":-94}
+[07:40] {"ev":"ble","id":"55:20:3A:2D:7C:00","mac":"55:20:3A:2D:7C:00","rssi":-96}
+[07:40] {"ev":"link_subscribe","on":0}
+[07:40] {"ev":"link_disconnect","reason":534}
+[07:40] {"ev":"link_down"}
+[07:41] {"ev":"wifi","mac":"4E:0A:C6:8C:C3:93","rssi":-89,"randmac":true}
+[07:50] {"ev":"place_new","id":1,"aps":8,"top":"10:13:31:C8:DA:E3"}
+[07:50] {"ev":"place","id":1,"aps":8}
+[07:50] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[07:50] {"ev":"ble_start","ok":1}
+[07:50] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-55}
+[07:50] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-87}
+[07:50] {"ev":"ble","id":"AirTag/FM","mac":"31:16:7B:4C:B6:01","rssi":-30,"type":"AirTag/FM","separated":true}
+[07:50] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-90}
+[07:50] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-77}
+[07:50] {"ev":"link_connect","mtu":23}
+[07:51] {"ev":"link_subscribe","on":1}
+[07:51] {"ev":"link_mtu","mtu":247}
+[07:51] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-52,"type":"AirTag/FM"}
+[07:51] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-91,"type":"AirTag/FM"}
+[07:51] {"ev":"tsync","epochSec":1786990071}
+[07:52] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-38,"type":"AirTag/FM","separated":true}
+[07:52] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-56,"type":"AirTag/FM","separated":true}
+[07:52] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-31,"type":"AirTag/FM","separated":true}
+[07:53] {"ev":"ble","id":"C6:2C:F7:7A:D8:6B","mac":"C6:2C:F7:7A:D8:6B","rssi":-93}
+[07:55] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-94,"type":"AirTag/FM"}
+[07:56] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-86,"type":"AirTag/FM"}
+[07:57] {"ev":"ble","id":"AirTag/FM","mac":"1D:2C:F4:34:CE:01","rssi":-34,"type":"AirTag/FM","separated":true}
+[07:58] {"ev":"ble","id":"AirTag/FM","mac":"C9:1E:43:DA:AE:C5","rssi":-94,"type":"AirTag/FM"}
+[07:58] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-91}
+[07:58] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-93,"type":"AirTag/FM"}
+[07:59] >>> devices
+[07:59] -- devices (25) --
+[07:59] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=2 rssi=-93 hits=2 score=0.00 TRK
+[07:59] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=2 rssi=-10 hits=2 score=0.00 TRK SEP!
+[07:59] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=2 rssi=-87 hits=2 score=0.00
+[07:59] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=1 rssi=-88 hits=1 score=0.00
+[07:59] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-77 hits=2 score=0.00
+[07:59] net mac=6F:96:00:81:22:E8 kind=ble places=2 rssi=-55 hits=2 score=0.00
+[07:59] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=1 rssi=-92 hits=1 score=0.00
+[07:59] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=2 rssi=-89 hits=2 score=0.00
+[07:59] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=2 rssi=-47 hits=2 score=0.00 TRK
+[07:59] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=2 rssi=-38 hits=2 score=0.00 TRK SEP!
+[07:59] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=2 rssi=-86 hits=2 score=0.00 TRK
+[07:59] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=2 rssi=-31 hits=2 score=0.00 TRK SEP!
+[07:59] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=2 rssi=-56 hits=2 score=0.00 TRK SEP!
+[07:59] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=2 rssi=-94 hits=2 score=0.00 TRK
+[07:59] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=2 rssi=-90 hits=2 score=0.00 TRK
+[07:59] 0D:43:B8:A5:E5:1 mac=0D:43:B8:A5:E5:11 kind=ble places=1 rssi=-94 hits=1 score=0.00
+[07:59] 55:20:3A:2D:7C:0 mac=55:20:3A:2D:7C:00 kind=ble places=1 rssi=-96 hits=1 score=0.00
+[07:59] 4E:0A:C6:8C:C3:9 mac=4E:0A:C6:8C:C3:93 kind=wifi places=1 rssi=-89 hits=1 score=0.00
+[07:59] 48:E1:E9:C7:B4:4 mac=48:E1:E9:C7:B4:4C kind=wifi places=1 rssi=-92 hits=1 score=0.00
+[07:59] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-69 hits=3 score=0.00
+[07:59] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-54 hits=3 score=0.00
+[07:59] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=1 rssi=-93 hits=1 score=0.00
+[07:59] AirTag/FM mac=46:4D:1D:2C:F4:34 kind=ble places=1 rssi=-34 hits=1 score=0.00 TRK SEP!
+[08:00] AirTag/FM mac=C9:1E:43:DA:AE:C5 kind=ble places=1 rssi=-94 hits=1 score=0.00 TRK
+[08:00] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-91 hits=1 score=0.00
+[08:00] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-94}
+[08:00] {"ev":"ble","id":"0D:43:B8:A5:E5:11","mac":"0D:43:B8:A5:E5:11","rssi":-95}
+[08:02] {"ev":"ble","id":"55:20:3A:2D:7C:00","mac":"55:20:3A:2D:7C:00","rssi":-94}
+[08:02] {"ev":"link_subscribe","on":0}
+[08:02] {"ev":"link_disconnect","reason":534}
+[08:02] {"ev":"link_down"}
+[08:06] {"ev":"wifi_shadow","ssid":"BT-WQAFMC","rssi":-73}
+[08:08] {"ev":"wifi","mac":"70:A6:CC:39:A3:FA","rssi":-70,"randmac":true}
+[08:12] {"ev":"place_new","id":2,"aps":8,"top":"10:13:31:C8:DA:E3"}
+[08:12] {"ev":"place","id":2,"aps":8}
+[08:12] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[08:12] {"ev":"ble_start","ok":1}
+[08:12] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-53}
+[08:12] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-88}
+[08:12] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-56}
+[08:12] {"ev":"ble","id":"AirTag/FM","mac":"1D:2C:F4:34:CE:01","rssi":-55,"type":"AirTag/FM","separated":true}
+[08:12] {"ev":"link_connect","mtu":23}
+[08:12] {"ev":"link_subscribe","on":1}
+[08:13] {"ev":"link_mtu","mtu":247}
+[08:13] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-52,"type":"AirTag/FM"}
+[08:13] {"ev":"tsync","epochSec":1786990093}
+[08:14] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-92}
+[08:14] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-38,"type":"AirTag/FM","separated":true}
+[08:14] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-56,"type":"AirTag/FM","separated":true}
+[08:14] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-31,"type":"AirTag/FM","separated":true}
+[08:14] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-90,"type":"AirTag/FM"}
+[08:15] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-97,"type":"AirTag/FM"}
+[08:15] {"ev":"ble","id":"0D:43:B8:A5:E5:11","mac":"0D:43:B8:A5:E5:11","rssi":-95}
+[08:20] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-96}
+[08:21] {"ev":"ble","id":"F2:18:46:88:8C:3B","mac":"F2:18:46:88:8C:3B","rssi":-93}
+[08:23] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-95}
+[08:24] {"ev":"ble","id":"A2:44:EC:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-94}
+[08:24] >>> devices
+[08:24] -- devices (27) --
+[08:24] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=2 rssi=-93 hits=2 score=0.00 TRK
+[08:24] AirTag/FM mac=46:4D:31:16:7B:4C kind=ble places=2 rssi=-10 hits=2 score=0.00 TRK SEP!
+[08:24] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=3 rssi=-87 hits=3 score=0.00
+[08:24] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=2 rssi=-88 hits=2 score=0.00
+[08:24] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=3 rssi=-53 hits=3 score=0.00
+[08:24] net mac=6F:96:00:81:22:E8 kind=ble places=3 rssi=-55 hits=3 score=0.00
+[08:24] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=3 rssi=-92 hits=3 score=0.00
+[08:24] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=3 rssi=-89 hits=3 score=0.00
+[08:24] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=3 rssi=-47 hits=3 score=0.00 TRK
+[08:24] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=3 rssi=-38 hits=3 score=0.00 TRK SEP!
+[08:24] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=3 rssi=-86 hits=3 score=0.00 TRK
+[08:24] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=3 rssi=-31 hits=3 score=0.00 TRK SEP!
+[08:24] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=3 rssi=-56 hits=3 score=0.00 TRK SEP!
+[08:24] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=3 rssi=-94 hits=3 score=0.00 TRK
+[08:24] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=2 rssi=-90 hits=2 score=0.00 TRK
+[08:24] 0D:43:B8:A5:E5:1 mac=0D:43:B8:A5:E5:11 kind=ble places=3 rssi=-94 hits=3 score=0.00
+[08:24] 55:20:3A:2D:7C:0 mac=55:20:3A:2D:7C:00 kind=ble places=2 rssi=-94 hits=2 score=0.00
+[08:24] 4E:0A:C6:8C:C3:9 mac=4E:0A:C6:8C:C3:93 kind=wifi places=1 rssi=-89 hits=1 score=0.00
+[08:24] 48:E1:E9:C7:B4:4 mac=48:E1:E9:C7:B4:4C kind=wifi places=1 rssi=-92 hits=1 score=0.00
+[08:24] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=2 rssi=-69 hits=6 score=0.00
+[08:24] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=2 rssi=-52 hits=8 score=0.00
+[08:24] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=1 rssi=-93 hits=1 score=0.00
+[08:24] AirTag/FM mac=46:4D:1D:2C:F4:34 kind=ble places=2 rssi=-34 hits=2 score=0.00 TRK SEP!
+[08:24] AirTag/FM mac=C9:1E:43:DA:AE:C5 kind=ble places=1 rssi=-94 hits=1 score=0.00 TRK
+[08:24] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=2 rssi=-91 hits=2 score=0.00
+[08:24] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-73 hits=1 score=0.00
+[08:24] F2:18:46:88:8C:3 mac=F2:18:46:88:8C:3B kind=ble places=1 rssi=-93 hits=1 score=0.00
+[08:24] Guru Meditation Error: Core  0 panic'ed (InstrFetchProhibited). Exception was unhandled.
+[08:24] Core  0 register dump:
+[08:24] PC      : 0x00000000  PS      : 0x00060430  A0      : 0x82007116  A1      : 0x3fcaf110
+[08:24] A2      : 0x3fca164c  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000
+[08:24] A6      : 0x3fced518  A7      : 0x80000001  A8      : 0x82016edc  A9      : 0x3fcaf0e0
+[08:24] A10     : 0x3fca164c  A11     : 0x00000000  A12     : 0x00060023  A13     : 0x80000000
+[08:24] A14     : 0x00000000  A15     : 0x00ffffff  SAR     : 0x00000013  EXCCAUSE: 0x00000014
+[08:24] EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0xffffffff
+[08:24] Backtrace: 0xfffffffd:0x3fcaf110 0x42007113:0x3fcaf130
+[08:24] ELF file SHA256: 6c520628c7677ff1
+[08:24] Rebooting...
+[08:24] ESP-ROM:esp32s3-20210327
+[08:24] Build:Mar 27 2021
+[08:24] rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+[08:24] Saved PC:0x40376e20
+[08:24] SPIWP:0xee
+[08:24] mode:DIO, clock div:1
+[08:24] load:0x3fce3808,len:0x4bc
+[08:24] load:0x403c9700,len:0xbd8
+[08:24] load:0x403cc700,len:0x2a0c
+[08:24] entry 0x403c98d0
+[08:25] [   415][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: wl NOT_FOUND
+[08:25] {"ev":"boot","fw":0.2,"mode":"carry","link":"windowed"}
+[08:26] {"ev":"place_new","id":0,"aps":7,"top":"10:13:31:C8:DA:E3"}
+[08:26] {"ev":"place","id":0,"aps":7}
+[08:26] {"ev":"boot","place":0}
+[08:26] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[08:26] {"ev":"ble_start","ok":1}
+[08:26] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-54}
+[08:26] {"ev":"ble","id":"AirTag/FM","mac":"1D:2C:F4:34:CE:01","rssi":-10,"type":"AirTag/FM","separated":true}
+[08:26] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-88}
+[08:27] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-45}
+[08:27] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-54,"type":"AirTag/FM"}
+[08:28] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-39,"type":"AirTag/FM","separated":true}
+[08:28] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-56,"type":"AirTag/FM","separated":true}
+[08:28] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-33,"type":"AirTag/FM","separated":true}
+[08:28] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-85,"type":"AirTag/FM"}
+[08:28] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-95,"type":"AirTag/FM"}
+[08:29] {"ev":"link_connect","mtu":23}
+[08:29] {"ev":"link_subscribe","on":1}
+[08:30] {"ev":"link_mtu","mtu":247}
+[08:30] {"ev":"ble","id":"0D:43:B8:A5:E5:11","mac":"0D:43:B8:A5:E5:11","rssi":-93}
+[08:30] {"ev":"tsync","epochSec":1786990110}
+[08:31] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-91}
+[08:32] {"ev":"ble","id":"47:5D:88:6D:BB:78","mac":"47:5D:88:6D:BB:78","rssi":-90}
+[08:34] {"ev":"ble","id":"4F:C8:90:87:02:6F","mac":"4F:C8:90:87:02:6F","rssi":-92}
+[08:34] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-94}
+[08:35] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-93,"type":"AirTag/FM"}
+[08:37] {"ev":"ble","id":"A2:44:EC:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-93}
+[08:37] {"ev":"ble","id":"C6:2C:F7:7A:D8:6B","mac":"C6:2C:F7:7A:D8:6B","rssi":-92}
+[08:37] {"ev":"ble","id":"[TV] Samsung The","mac":"55:20:3A:2D:7C:00","rssi":-95}
+[08:38] {"ev":"link_subscribe","on":0}
+[08:38] {"ev":"link_disconnect","reason":534}
+[08:38] {"ev":"link_down"}
+[08:40] {"ev":"wifi","mac":"70:4B:CA:8C:D6:98","rssi":-58,"randmac":true}
+[08:48] {"ev":"place_new","id":1,"aps":6,"top":"10:13:31:C8:DA:E3"}
+[08:48] {"ev":"place","id":1,"aps":6}
+[08:48] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[08:48] {"ev":"ble_start","ok":1}
+[08:48] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-52}
+[08:48] {"ev":"ble","id":"AirTag/FM","mac":"1D:2C:F4:34:CE:01","rssi":-34,"type":"AirTag/FM","separated":true}
+[08:48] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-56}
+[08:48] {"ev":"ble","id":"AA:7B:93:94:68:75","mac":"AA:7B:93:94:68:75","rssi":-94}
+[08:48] {"ev":"link_connect","mtu":23}
+[08:49] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-89}
+[08:49] >>> devices
+[08:49] {"ev":"link_subscribe","on":1}
+[08:49] -- devices (25) --
+[08:49] net mac=6F:96:00:81:22:E8 kind=ble places=2 rssi=-54 hits=2 score=0.00
+[08:49] AirTag/FM mac=46:4D:1D:2C:F4:34 kind=ble places=2 rssi=-10 hits=2 score=0.00 TRK SEP!
+[08:49] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=2 rssi=-88 hits=2 score=0.00
+[08:49] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-45 hits=2 score=0.00
+[08:49] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=1 rssi=-54 hits=1 score=0.00 TRK
+[08:49] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-88}
+[08:49] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=1 rssi=-39 hits=1 score=0.00 TRK SEP!
+[08:49] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=1 rssi=-56 hits=1 score=0.00 TRK SEP!{"ev":"link_mtu","mtu":247}
+[08:49] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=1 rssi=-33 hits=1 score=0.00 TRK SEP!
+[08:49] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=1 rssi=-85 hits=1 score=0.00 TRK
+[08:49] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-95 hits=1 score=0.00 TRK
+[08:49] 0D:43:B8:A5:E5:1 mac=0D:43:B8:A5:E5:11 kind=ble places=1 rssi=-93 hits=1 score=0.00
+[08:49] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=2 rssi=-88 hits=2 score=0.00
+[08:49] 47:5D:88:6D:BB:7 mac=47:5D:88:6D:BB:78 kind=ble places=1 rssi=-90 hits=1 score=0.00
+[08:49] 4F:C8:90:87:02:6 mac=4F:C8:90:87:02:6F kind=ble places=1 rssi=-92 hits=1 score=0.00
+[08:49] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=1 rssi=-94 hits=1 score=0.00
+[08:49] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-93 hits=1 score=0.00 TRK
+[08:49] A2:44:EC:E3:71:6 mac=A2:44:EC:E3:71:66 kind=ble places=1 rssi=-93 hits=1 score=0.00
+[08:49] C6:2C:F7:7A:D8:6 mac=C6:2C:F7:7A:D8:6B kind=ble places=1 rssi=-92 hits=1 score=0.00
+[08:49] [TV] Samsung The mac=55:20:3A:2D:7C:00 kind=ble places=1 rssi=-95 hits=1 score=0.00
+[08:49] 70:4B:CA:8C:D6:9 mac=70:4B:CA:8C:D6:98 kind=wifi places=1 rssi=-58 hits=1 score=0.00
+[08:49] A0:F6:FD:5C:34:B mac=A0:F6:FD:5C:34:BF kind=wifi places=1 rssi=-68 hits=1 score=0.00
+[08:49] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=1 rssi=-71 hits=3 score=0.00
+[08:49] 16:DE:5D:86:3E:8 mac=16:DE:5D:86:3E:8A kind=wifi places=1 rssi=-95 hits=1 score=0.00
+[08:49] E6:54:0F:7E:8B:A mac=E6:54:0F:7E:8B:A0 kind=wifi places=1 rssi=-54 hits=1 score=0.00
+[08:49] AA:7B:93:94:68:7 mac=AA:7B:93:94:68:75 kind=ble places=1 rssi=-94 hits=1 score=0.00
+[08:49] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-52,"type":"AirTag/FM"}
+[08:49] {"ev":"tsync","epochSec":1786990129}
+[08:49] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-93}
+[08:50] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-38,"type":"AirTag/FM","separated":true}
+[08:50] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-34,"type":"AirTag/FM","separated":true}
+[08:50] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-86,"type":"AirTag/FM"}
+[08:51] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-87,"type":"AirTag/FM"}
+[08:52] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-61,"type":"AirTag/FM","separated":true}
+[08:54] {"ev":"ble","id":"C4:20:22:AD:D8:75","mac":"C4:20:22:AD:D8:75","rssi":-90}
+[08:55] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-94,"type":"AirTag/FM"}
+[08:55] {"ev":"ble","id":"C6:2C:F7:7A:D8:6B","mac":"C6:2C:F7:7A:D8:6B","rssi":-94}
+[08:56] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-91}
+[08:56] {"ev":"ble","id":"A2:44:EC:E3:71:66","mac":"A2:44:EC:E3:71:66","rssi":-90}
+[08:57] {"ev":"ble","id":"AirTag/FM","mac":"43:56:CB:05:05:D0","rssi":-88,"type":"AirTag/FM"}
+[08:59] {"ev":"ble","id":"55:20:3A:2D:7C:00","mac":"55:20:3A:2D:7C:00","rssi":-95}
+[09:00] {"ev":"ble","id":"56:65:78:41:73:79","mac":"56:65:78:41:73:79","rssi":-95}
+[09:00] Guru Meditation Error: Core  0 panic'ed (InstrFetchProhibited). Exception was unhandled.
+[09:00] Core  0 register dump:
+[09:00] PC      : 0x00000000  PS      : 0x00060930  A0      : 0x82007116  A1      : 0x3fcaf110
+[09:00] A2      : 0x3fca164c  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000
+[09:00] A6      : 0x3fced518  A7      : 0x80000001  A8      : 0x82016edc  A9      : 0x3fcaf0e0
+[09:00] A10     : 0x3fca164c  A11     : 0x00000000  A12     : 0x00060023  A13     : 0x80000000
+[09:00] A14     : 0x00000000  A15     : 0x00ffffff  SAR     : 0x0000001e  EXCCAUSE: 0x00000014
+[09:00] EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0xffffffff
+[09:00] Backtrace: 0xfffffffd:0x3fcaf110 0x42007113:0x3fcaf130
+[09:00] ELF file SHA256: 6c520628c7677ff1
+[09:00] Rebooting...
+[09:00] ESP-ROM:esp32s3-20210327
+[09:00] Build:Mar 27 2021
+[09:01] rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+[09:01] Saved PC:0x40376e20
+[09:01] SPIWP:0xee
+[09:01] mode:DIO, clock div:1
+[09:01] load:0x3fce3808,len:0x4bc
+[09:01] load:0x403c9700,len:0xbd8
+[09:01] load:0x403cc700,len:0x2a0c
+[09:01] entry 0x403c98d0
+[09:01] [   415][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: wl NOT_FOUND
+[09:01] {"ev":"boot","fw":0.2,"mode":"carry","link":"windowed"}
+[09:03] {"ev":"place_new","id":0,"aps":8,"top":"10:13:31:C8:DA:E3"}
+[09:03] {"ev":"place","id":0,"aps":8}
+[09:03] {"ev":"boot","place":0}
+[09:03] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[09:03] {"ev":"ble_start","ok":1}
+[09:03] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-57}
+[09:03] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-92}
+[09:03] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-47}
+[09:03] {"ev":"ble","id":"AirTag/FM","mac":"43:56:CB:05:05:D0","rssi":-90,"type":"AirTag/FM"}
+[09:03] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-85,"type":"AirTag/FM"}
+[09:03] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-88}
+[09:03] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-94,"type":"AirTag/FM"}
+[09:03] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-47,"type":"AirTag/FM"}
+[09:03] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-88}
+[09:04] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-39,"type":"AirTag/FM","separated":true}
+[09:04] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-32,"type":"AirTag/FM","separated":true}
+[09:04] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-91,"type":"AirTag/FM"}
+[09:06] {"ev":"link_connect","mtu":23}
+[09:06] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-58,"type":"AirTag/FM","separated":true}
+[09:06] {"ev":"link_subscribe","on":1}
+[09:06] {"ev":"link_mtu","mtu":247}
+[09:06] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-88,"type":"AirTag/FM"}
+[09:06] {"ev":"tsync","epochSec":1786990146}
+[09:13] {"ev":"ble","id":"55:20:3A:2D:7C:00","mac":"55:20:3A:2D:7C:00","rssi":-94}
+[09:13] {"ev":"ble","id":"C4:20:22:AD:D8:75","mac":"C4:20:22:AD:D8:75","rssi":-87}
+[09:13] {"ev":"ble","id":"30:D6:6C:B5:6D:4D","mac":"30:D6:6C:B5:6D:4D","rssi":-92}
+[09:14] >>> devices
+[09:14] -- devices (17) --
+[09:14] net mac=6F:96:00:81:22:E8 kind=ble places=1 rssi=-57 hits=1 score=0.00
+[09:14] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=1 rssi=-92 hits=1 score=0.00
+[09:14] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=1 rssi=-47 hits=1 score=0.00
+[09:14] AirTag/FM mac=43:56:CB:05:05:D0 kind=ble places=1 rssi=-90 hits=1 score=0.00 TRK
+[09:14] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=1 rssi=-85 hits=1 score=0.00 TRK
+[09:14] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=1 rssi=-88 hits=1 score=0.00
+[09:14] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-94 hits=1 score=0.00 TRK
+[09:14] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=1 rssi=-47 hits=1 score=0.00 TRK
+[09:14] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=1 rssi=-88 hits=1 score=0.00
+[09:14] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=1 rssi=-39 hits=1 score=0.00 TRK SEP!
+[09:14] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=1 rssi=-32 hits=1 score=0.00 TRK SEP!
+[09:14] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-91 hits=1 score=0.00 TRK
+[09:14] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=1 rssi=-58 hits=1 score=0.00 TRK SEP!
+[09:14] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=1 rssi=-88 hits=1 score=0.00 TRK
+[09:14] 55:20:3A:2D:7C:0 mac=55:20:3A:2D:7C:00 kind=ble places=1 rssi=-94 hits=1 score=0.00
+[09:14] C4:20:22:AD:D8:7 mac=C4:20:22:AD:D8:75 kind=ble places=1 rssi=-87 hits=1 score=0.00
+[09:14] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-92 hits=1 score=0.00
+[09:15] {"ev":"link_subscribe","on":0}
+[09:15] {"ev":"link_disconnect","reason":534}
+[09:15] {"ev":"link_down"}
+[09:16] {"ev":"wifi","mac":"70:A6:CC:39:A3:FA","rssi":-71,"randmac":true}
+[09:22] {"ev":"wifi_shadow","ssid":"BT-WQAFMC","rssi":-72}
+[09:24] {"ev":"place_new","id":1,"aps":6,"top":"10:13:31:C8:DA:E3"}
+[09:24] {"ev":"place","id":1,"aps":6}
+[09:25] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[09:25] {"ev":"ble_start","ok":1}
+[09:25] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-56}
+[09:25] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-48}
+[09:25] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-89}
+[09:25] {"ev":"link_connect","mtu":23}
+[09:25] {"ev":"link_subscribe","on":1}
+[09:25] {"ev":"link_mtu","mtu":247}
+[09:25] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-86,"type":"AirTag/FM"}
+[09:25] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-87}
+[09:25] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-42,"type":"AirTag/FM"}
+[09:26] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-94}
+[09:26] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-39,"type":"AirTag/FM","separated":true}
+[09:26] {"ev":"tsync","epochSec":1786990166}
+[09:27] {"ev":"ble","id":"AirTag/FM","mac":"7A:EE:D6:AE:99:C6","rssi":-92,"type":"AirTag/FM","separated":true}
+[09:28] {"ev":"ble","id":"54:56:70:AD:AB:1C","mac":"54:56:70:AD:AB:1C","rssi":-93}
+[09:30] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-61,"type":"AirTag/FM","separated":true}
+[09:30] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-93,"type":"AirTag/FM"}
+[09:32] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-36,"type":"AirTag/FM","separated":true}
+[09:35] {"ev":"ble","id":"55:20:3A:2D:7C:00","mac":"55:20:3A:2D:7C:00","rssi":-94}
+[09:37] {"ev":"link_subscribe","on":0}
+[09:37] {"ev":"link_disconnect","reason":534}
+[09:37] {"ev":"link_down"}
+[09:39] >>> devices
+[09:45] -- devices (28) --
+[09:45] net mac=6F:96:00:81:22:E8 kind=ble places=2 rssi=-56 hits=2 score=0.00
+[09:45] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=2 rssi=-92 hits=2 score=0.00
+[09:45] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=2 rssi=-47 hits=2 score=0.00
+[09:45] AirTag/FM mac=43:56:CB:05:05:D0 kind=ble places=1 rssi=-90 hits=1 score=0.00 TRK
+[09:45] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=2 rssi=-85 hits=2 score=0.00 TRK
+[09:45] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=2 rssi=-87 hits=2 score=0.00
+[09:45] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-94 hits=1 score=0.00 TRK
+[09:45] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=2 rssi=-42 hits=2 score=0.00 TRK
+[09:45] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=2 rssi=-88 hits=2 score=0.00
+[09:45] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=2 rssi=-39 hits=2 score=0.00 TRK SEP!
+[09:45] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=2 rssi=-32 hits=2 score=0.00 TRK SEP!
+[09:45] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-91 hits=1 score=0.00 TRK
+[09:45] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=2 rssi=-58 hits=2 score=0.00 TRK SEP!
+[09:45] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=2 rssi=-88 hits=2 score=0.00 TRK
+[09:45] 55:20:3A:2D:7C:0 mac=55:20:3A:2D:7C:00 kind=ble places=2 rssi=-94 hits=2 score=0.00
+[09:45] C4:20:22:AD:D8:7 mac=C4:20:22:AD:D8:75 kind=ble places=1 rssi=-87 hits=1 score=0.00
+[09:45] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-92 hits=1 score=0.00
+[09:45] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=2 rssi=-70 hits=3 score=0.00
+[09:45] E6:54:0F:7E:8B:A mac=E6:54:0F:7E:8B:A0 kind=wifi places=2 rssi=-48 hits=3 score=0.00
+[09:45] A4:93:3F:D4:87:5 mac=A4:93:3F:D4:87:5B kind=wifi places=1 rssi=-28 hits=1 score=0.00
+[09:45] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-72 hits=1 score=0.00
+[09:45] AirTag/FM mac=7A:EE:D6:AE:99:C6 kind=ble places=1 rssi=-92 hits=1 score=0.00 TRK SEP!
+[09:45] 54:56:70:AD:AB:1 mac=54:56:70:AD:AB:1C kind=ble places=1 rssi=-93 hits=1 score=0.00
+[09:45] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=1 rssi=-95 hits=1 score=0.00
+[09:45] FC:11:65:56:31:1 mac=FC:11:65:56:31:10 kind=wifi places=1 rssi=-97 hits=1 score=0.00
+[09:45] 70:4B:CA:8C:D6:9 mac=70:4B:CA:8C:D6:98 kind=wifi places=1 rssi=-67 hits=2 score=0.00
+[09:45] 4A:91:B1:B2:A9:1 mac=4A:91:B1:B2:A9:12 kind=wifi places=1 rssi=-89 hits=2 score=0.00
+[09:45] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=1 rssi=-50 hits=1 score=0.00
+[09:47] {"ev":"place_new","id":2,"aps":7,"top":"10:13:31:C8:DA:E3"}
+[09:47] {"ev":"place","id":2,"aps":7}
+[09:47] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[09:47] {"ev":"ble_start","ok":1}
+[09:47] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-46}
+[09:47] {"ev":"ble","id":"AirTag/FM","mac":"7A:EE:D6:AE:99:C6","rssi":-89,"type":"AirTag/FM","separated":true}
+[09:47] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-56}
+[09:47] {"ev":"link_connect","mtu":23}
+[09:47] {"ev":"link_subscribe","on":1}
+[09:47] {"ev":"link_mtu","mtu":247}
+[09:47] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-43,"type":"AirTag/FM"}
+[09:48] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-88}
+[09:48] {"ev":"ble","id":"4F:94:27:BF:9C:61","mac":"4F:94:27:BF:9C:61","rssi":-87}
+[09:48] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-88}
+[09:48] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-36,"type":"AirTag/FM","separated":true}
+[09:48] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-60,"type":"AirTag/FM","separated":true}
+[09:48] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-92,"type":"AirTag/FM"}
+[09:48] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-93}
+[09:49] {"ev":"tsync","epochSec":1786990189}
+[09:49] {"ev":"ble","id":"[TV] Samsung The","mac":"55:20:3A:2D:7C:00","rssi":-93}
+[09:51] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-88,"type":"AirTag/FM"}
+[09:52] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-39,"type":"AirTag/FM","separated":true}
+[09:57] {"ev":"ble","id":"CB:86:8C:F8:5E:52","mac":"CB:86:8C:F8:5E:52","rssi":-90}
+[09:59] {"ev":"link_subscribe","on":0}
+[09:59] {"ev":"link_disconnect","reason":534}
+[09:59] {"ev":"link_down"}
+[10:00] {"ev":"wifi","mac":"A0:59:50:9C:EC:B7","rssi":-46}
+[10:03] {"ev":"wifi_shadow","ssid":"FASTWEB-E1DC7F","rssi":-93}
+[10:04] >>> devices
+[10:07] -- devices (33) --
+[10:07] net mac=6F:96:00:81:22:E8 kind=ble places=3 rssi=-56 hits=3 score=0.00
+[10:07] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=3 rssi=-92 hits=3 score=0.00
+[10:07] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=3 rssi=-46 hits=3 score=0.00
+[10:07] AirTag/FM mac=43:56:CB:05:05:D0 kind=ble places=1 rssi=-90 hits=1 score=0.00 TRK
+[10:07] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=3 rssi=-85 hits=3 score=0.00 TRK
+[10:07] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=3 rssi=-87 hits=3 score=0.00
+[10:07] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=1 rssi=-94 hits=1 score=0.00 TRK
+[10:07] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=3 rssi=-42 hits=3 score=0.00 TRK
+[10:07] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=3 rssi=-88 hits=3 score=0.00
+[10:07] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=3 rssi=-39 hits=3 score=0.00 TRK SEP!
+[10:07] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=3 rssi=-32 hits=3 score=0.00 TRK SEP!
+[10:07] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=1 rssi=-91 hits=1 score=0.00 TRK
+[10:07] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=3 rssi=-58 hits=3 score=0.00 TRK SEP!
+[10:07] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=3 rssi=-88 hits=3 score=0.00 TRK
+[10:07] [TV] Samsung The mac=55:20:3A:2D:7C:00 kind=ble places=3 rssi=-93 hits=3 score=0.00
+[10:07] C4:20:22:AD:D8:7 mac=C4:20:22:AD:D8:75 kind=ble places=1 rssi=-87 hits=1 score=0.00
+[10:07] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-92 hits=1 score=0.00
+[10:07] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=3 rssi=-70 hits=5 score=0.00
+[10:07] E6:54:0F:7E:8B:A mac=E6:54:0F:7E:8B:A0 kind=wifi places=2 rssi=-48 hits=3 score=0.00
+[10:07] A4:93:3F:D4:87:5 mac=A4:93:3F:D4:87:5B kind=wifi places=1 rssi=-28 hits=1 score=0.00
+[10:07] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-72 hits=1 score=0.00
+[10:07] AirTag/FM mac=7A:EE:D6:AE:99:C6 kind=ble places=2 rssi=-89 hits=2 score=0.00 TRK SEP!
+[10:07] 54:56:70:AD:AB:1 mac=54:56:70:AD:AB:1C kind=ble places=1 rssi=-93 hits=1 score=0.00
+[10:07] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=2 rssi=-94 hits=4 score=0.00
+[10:07] FC:11:65:56:31:1 mac=FC:11:65:56:31:10 kind=wifi places=1 rssi=-97 hits=1 score=0.00
+[10:07] 70:4B:CA:8C:D6:9 mac=70:4B:CA:8C:D6:98 kind=wifi places=2 rssi=-67 hits=3 score=0.00
+[10:07] 4A:91:B1:B2:A9:1 mac=4A:91:B1:B2:A9:12 kind=wifi places=1 rssi=-89 hits=2 score=0.00
+[10:07] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=2 rssi=-46 hits=6 score=0.00
+[10:07] 4F:94:27:BF:9C:6 mac=4F:94:27:BF:9C:61 kind=ble places=1 rssi=-87 hits=1 score=0.00
+[10:07] CB:86:8C:F8:5E:5 mac=CB:86:8C:F8:5E:52 kind=ble places=1 rssi=-90 hits=1 score=0.00
+[10:07] C0:E7:BF:EF:A4:9 mac=C0:E7:BF:EF:A4:9B kind=wifi places=1 rssi=-93 hits=1 score=0.00
+[10:07] w:FASTWEB-E1DC7F mac=BC:7A:53:48:44:57 kind=shadow places=1 rssi=-93 hits=1 score=0.00
+[10:07] BA:9E:65:AA:E9:F mac=BA:9E:65:AA:E9:F7 kind=wifi places=1 rssi=-48 hits=3 score=0.00
+[10:09] {"ev":"place_new","id":3,"aps":6,"top":"10:13:31:C8:DA:E3"}
+[10:09] {"ev":"place","id":3,"aps":6}
+[10:09] {"ev":"ALERT","id":"net","score":0.53,"places":3}
+[10:09] {"ev":"ALERT","id":"F4:2B:DE:E5:DD:5","score":0.56,"places":3}
+[10:09] {"ev":"ALERT","id":"AirTag/FM","score":0.55,"places":3,"tracker":true}
+[10:09] {"ev":"ALERT","id":"AirTag/FM","score":0.63,"places":3,"tracker":true}
+[10:09] {"ev":"ALERT","id":"AirTag/FM","score":0.68,"places":3,"tracker":true,"separated":true}
+[10:09] {"ev":"ALERT","id":"AirTag/FM","score":0.71,"places":3,"tracker":true,"separated":true}
+[10:09] {"ev":"ALERT","id":"AirTag/FM","score":0.65,"places":3,"tracker":true,"separated":true}
+[10:09] {"ev":"ALERT","id":"AirTag/FM","score":0.55,"places":3,"tracker":true}
+[10:09] {"ev":"ALERT","id":"70:A6:CC:39:A3:F","score":0.56,"places":3}
+[10:09] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[10:09] {"ev":"ble_start","ok":1}
+[10:09] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-57}
+[10:09] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-47}
+[10:09] {"ev":"link_connect","mtu":23}
+[10:09] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-88}
+[10:09] {"ev":"link_subscribe","on":1}
+[10:09] {"ev":"link_mtu","mtu":247}
+[10:09] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-42,"type":"AirTag/FM"}
+[10:10] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-91,"type":"AirTag/FM"}
+[10:10] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-39,"type":"AirTag/FM","separated":true}
+[10:10] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-60,"type":"AirTag/FM","separated":true}
+[10:10] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-88}
+[10:11] {"ev":"tsync","epochSec":1786990211}
+[10:11] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-92,"type":"AirTag/FM"}
+[10:11] {"ev":"ble","id":"[TV] Samsung The","mac":"55:20:3A:2D:7C:00","rssi":-93}
+[10:12] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-36,"type":"AirTag/FM","separated":true}
+[10:12] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-84,"type":"AirTag/FM"}
+[10:12] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-92}
+[10:13] {"ev":"ble","id":"AirTag/FM","mac":"7A:EE:D6:AE:99:C6","rssi":-92,"type":"AirTag/FM","separated":true}
+[10:14] {"ev":"ble","id":"4F:94:27:BF:9C:61","mac":"4F:94:27:BF:9C:61","rssi":-91}
+[10:20] {"ev":"ble","id":"CB:86:8C:F8:5E:52","mac":"CB:86:8C:F8:5E:52","rssi":-93}
+[10:21] {"ev":"link_subscribe","on":0}
+[10:21] {"ev":"link_disconnect","reason":534}
+[10:21] {"ev":"link_down"}
+[10:21] {"ev":"wifi","mac":"24:52:6A:7F:5B:5B","rssi":-95}
+[10:26] {"ev":"wifi","mac":"70:A6:CC:39:A3:FA","rssi":-73,"randmac":true}
+[10:30] {"ev":"place_new","id":4,"aps":8,"top":"10:13:31:C8:DA:E3"}
+[10:30] {"ev":"place","id":4,"aps":8}
+[10:30] {"ev":"ALERT","id":"Govee_H605C_6711","score":0.52,"places":4}
+[10:31] {"ev":"ALERT","id":"FF:3B:79:78:21:2","score":0.52,"places":4}
+[10:31] {"ev":"ALERT","id":"EB:6A:C4:9B:7D:5","score":0.52,"places":4}
+[10:31] {"ev":"ALERT","id":"[TV] Samsung The","score":0.52,"places":4}
+[10:31] {"ev":"ALERT","id":"E6:54:0F:7E:8B:A","score":0.60,"places":3}
+[10:31] {"ev":"ALERT","id":"AirTag/FM","score":0.56,"places":3,"tracker":true,"separated":true}
+[10:31] {"ev":"ALERT","id":"A0:59:50:9C:EC:B","score":0.58,"places":3}
+[10:31] {"ev":"link_up","svc":"a7f00001-e8a4-4b0e-a1c3-7461696c6261"}
+[10:31] {"ev":"ble_start","ok":1}
+[10:31] {"ev":"ble","id":"net","mac":"6F:96:00:81:22:E8","rssi":-55}
+[10:31] {"ev":"ble","id":"EB:6A:C4:9B:7D:5F","mac":"EB:6A:C4:9B:7D:5F","rssi":-86}
+[10:31] {"ev":"ble","id":"FF:3B:79:78:21:20","mac":"FF:3B:79:78:21:20","rssi":-88}
+[10:31] {"ev":"link_connect","mtu":23}
+[10:31] {"ev":"ble","id":"F4:2B:DE:E5:DD:56","mac":"F4:2B:DE:E5:DD:56","rssi":-76}
+[10:31] {"ev":"link_subscribe","on":1}
+[10:31] {"ev":"ble","id":"AirTag/FM","mac":"BB:22:EC:EB:A6:D2","rssi":-46,"type":"AirTag/FM"}
+[10:31] {"ev":"link_mtu","mtu":247}
+[10:32] {"ev":"ble","id":"Govee_H605C_6711","mac":"11:67:06:06:DF:E1","rssi":-94}
+[10:32] >>> alerts
+[10:32] {"ev":"ble","id":"AirTag/FM","mac":"C3:9F:5F:FB:9F:DA","rssi":-39,"type":"AirTag/FM","separated":true}
+[10:32] {"ev":"ble","id":"AirTag/FM","mac":"DE:A0:7B:A0:E5:E6","rssi":-63,"type":"AirTag/FM","separated":true}
+[10:32] {"ev":"ble","id":"AirTag/FM","mac":"88:B7:9A:73:B3:D4","rssi":-32,"type":"AirTag/FM","separated":true}
+[10:32] {"ev":"ble","id":"AirTag/FM","mac":"56:AB:19:FD:A5:D9","rssi":-86,"type":"AirTag/FM"}
+[10:32] {"ev":"tsync","epochSec":1786990232}
+[10:33] {"ev":"ble","id":"[TV] Samsung The","mac":"55:20:3A:2D:7C:00","rssi":-94}
+[10:33] {"ev":"ble","id":"AirTag/FM","mac":"04:03:5B:C5:CE:EE","rssi":-89,"type":"AirTag/FM"}
+[10:33] {"ev":"ble","id":"AirTag/FM","mac":"19:EB:4F:43:25:CA","rssi":-99,"type":"AirTag/FM"}
+[10:34] >>> devices
+[10:34] -- devices (36) --
+[10:34] net mac=6F:96:00:81:22:E8 kind=ble places=5 rssi=-55 hits=5 score=0.65
+[10:34] Govee_H605C_6711 mac=11:67:06:06:DF:E1 kind=ble places=5 rssi=-92 hits=5 score=0.60
+[10:34] F4:2B:DE:E5:DD:5 mac=F4:2B:DE:E5:DD:56 kind=ble places=5 rssi=-46 hits=5 score=0.56
+[10:34] AirTag/FM mac=43:56:CB:05:05:D0 kind=ble places=1 rssi=-90 hits=1 score=0.00 TRK
+[10:34] AirTag/FM mac=04:03:5B:C5:CE:EE kind=ble places=5 rssi=-85 hits=5 score=0.60 TRK
+[10:34] FF:3B:79:78:21:2 mac=FF:3B:79:78:21:20 kind=ble places=5 rssi=-87 hits=5 score=0.60
+[10:34] AirTag/FM mac=19:EB:4F:43:25:CA kind=ble places=2 rssi=-94 hits=2 score=0.00 TRK
+[10:34] AirTag/FM mac=BB:22:EC:EB:A6:D2 kind=ble places=5 rssi=-42 hits=5 score=0.63 TRK
+[10:34] EB:6A:C4:9B:7D:5 mac=EB:6A:C4:9B:7D:5F kind=ble places=5 rssi=-86 hits=5 score=0.60
+[10:34] AirTag/FM mac=C3:9F:5F:FB:9F:DA kind=ble places=5 rssi=-39 hits=5 score=0.68 TRK SEP!
+[10:34] AirTag/FM mac=88:B7:9A:73:B3:D4 kind=ble places=5 rssi=-32 hits=5 score=0.71 TRK SEP!
+[10:34] AirTag/FM mac=22:E0:83:D8:57:ED kind=ble places=2 rssi=-91 hits=2 score=0.00 TRK
+[10:35] AirTag/FM mac=DE:A0:7B:A0:E5:E6 kind=ble places=5 rssi=-58 hits=5 score=0.69 TRK SEP!
+[10:35] AirTag/FM mac=56:AB:19:FD:A5:D9 kind=ble places=5 rssi=-84 hits=5 score=0.60 TRK
+[10:35] [TV] Samsung The mac=55:20:3A:2D:7C:00 kind=ble places=5 rssi=-93 hits=5 score=0.52
+[10:35] C4:20:22:AD:D8:7 mac=C4:20:22:AD:D8:75 kind=ble places=1 rssi=-87 hits=1 score=0.00
+[10:35] 30:D6:6C:B5:6D:4 mac=30:D6:6C:B5:6D:4D kind=ble places=1 rssi=-92 hits=1 score=0.00
+[10:35] 70:A6:CC:39:A3:F mac=70:A6:CC:39:A3:FA kind=wifi places=4 rssi=-70 hits=9 score=0.61
+[10:35] E6:54:0F:7E:8B:A mac=E6:54:0F:7E:8B:A0 kind=wifi places=3 rssi=-47 hits=6 score=0.60
+[10:35] A4:93:3F:D4:87:5 mac=A4:93:3F:D4:87:5B kind=wifi places=1 rssi=-28 hits=1 score=0.00
+[10:35] w:BT-WQAFMC mac=6A:F1:53:48:44:57 kind=shadow places=1 rssi=-72 hits=1 score=0.00
+[10:35] AirTag/FM mac=7A:EE:D6:AE:99:C6 kind=ble places=3 rssi=-89 hits=3 score=0.56 TRK SEP!
+[10:35] 54:56:70:AD:AB:1 mac=54:56:70:AD:AB:1C kind=ble places=1 rssi=-93 hits=1 score=0.00
+[10:35] 24:52:6A:7F:5B:5 mac=24:52:6A:7F:5B:5B kind=wifi places=3 rssi=-94 hits=6 score=0.50
+[10:35] FC:11:65:56:31:1 mac=FC:11:65:56:31:10 kind=wifi places=1 rssi=-97 hits=1 score=0.00
+[10:35] 70:4B:CA:8C:D6:9 mac=70:4B:CA:8C:D6:98 kind=wifi places=2 rssi=-67 hits=3 score=0.00
+[10:35] 4A:91:B1:B2:A9:1 mac=4A:91:B1:B2:A9:12 kind=wifi places=1 rssi=-89 hits=2 score=0.00
+[10:35] A0:59:50:9C:EC:B mac=A0:59:50:9C:EC:B7 kind=wifi places=3 rssi=-45 hits=12 score=0.58
+[10:35] 4F:94:27:BF:9C:6 mac=4F:94:27:BF:9C:61 kind=ble places=2 rssi=-87 hits=2 score=0.00
+[10:35] CB:86:8C:F8:5E:5 mac=CB:86:8C:F8:5E:52 kind=ble places=2 rssi=-90 hits=2 score=0.00
+[10:35] C0:E7:BF:EF:A4:9 mac=C0:E7:BF:EF:A4:9B kind=wifi places=1 rssi=-93 hits=1 score=0.00
+[10:35] w:FASTWEB-E1DC7F mac=BC:7A:53:48:44:57 kind=shadow places=1 rssi=-93 hits=1 score=0.00
+[10:35] BA:9E:65:AA:E9:F mac=BA:9E:65:AA:E9:F7 kind=wifi places=1 rssi=-48 hits=3 score=0.00
+[10:35] C4:E9:84:0A:35:4 mac=C4:E9:84:0A:35:4C kind=wifi places=1 rssi=-45 hits=2 score=0.00
+[10:35] B2:4D:47:C3:42:4 mac=B2:4D:47:C3:42:4E kind=wifi places=1 rssi=-74 hits=2 score=0.00
+[10:35] 36:43:AA:5D:9A:8 mac=36:43:AA:5D:9A:85 kind=wifi places=1 rssi=-94 hits=1 score=0.00
+[10:38] {"ev":"ble","id":"AirTag/FM","mac":"22:E0:83:D8:57:ED","rssi":-90,"type":"AirTag/FM"}
+[10:38] {"ev":"ble","id":"F2:18:46:88:8C:3B","mac":"F2:18:46:88:8C:3B","rssi":-90}
+[10:43] Guru Meditation Error: Core  0 panic'ed (InstrFetchProhibited). Exception was unhandled.
+[10:43] Core  0 register dump:
+[10:43] PC      : 0x00000000  PS      : 0x00060a30  A0      : 0x82007116  A1      : 0x3fcaf110
+[10:43] A2      : 0x3fca164c  A3      : 0x00000000  A4      : 0x00000000  A5      : 0x00000000
+[10:43] A6      : 0x3fcee76c  A7      : 0x80000001  A8      : 0x82016edc  A9      : 0x3fcaf0e0
+[10:43] A10     : 0x3fca164c  A11     : 0x00000000  A12     : 0x00060023  A13     : 0x80000000
+[10:43] A14     : 0x00000000  A15     : 0x00ffffff  SAR     : 0x0000001e  EXCCAUSE: 0x00000014
+[10:43] EXCVADDR: 0x00000000  LBEG    : 0x40056f5c  LEND    : 0x40056f72  LCOUNT  : 0xffffffff
+[10:43] Backtrace: 0xfffffffd:0x3fcaf110 0x42007113:0x3fcaf130
+[10:43] ELF file SHA256: 6c520628c7677ff1
+[10:43] Rebooting...
+[10:43] ���ESP-ROM:esp32s3-20210327
+[10:43] Build:Mar 27 2021
+[10:43] rst:0xc (RTC_SW_CPU_RST),boot:0x9 (SPI_FAST_FLASH_BOOT)
+[10:43] Saved PC:0x40376e20
+[10:43] SPIWP:0xee
+[10:43] mode:DIO, clock div:1
+[10:43] load:0x3fce3808,len:0x4bc
+[10:43] load:0x403c9700,len:0xbd8
+[10:43] load:0x403cc700,len:0x2a0c
+[10:43] entry 0x403c98d0
+[10:43] [   415][E][Preferences.cpp:503] getBytesLength(): nvs_get_blob len fail: wl NOT_FOUND
+[10:43] {"ev":"boot","fw":0.2,"mode":"carry","link":"windowed"}
+=== a3 S3 monitor end ===
