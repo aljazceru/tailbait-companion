@@ -137,6 +137,19 @@ bounded scan bursts (~5 s) instead of 30 s waits, and a "companion lost
 - **Alert dedup on phone:** ESP re-alerts on score delta ≥ 0.1 (by
   design); app should correlate by fingerprint, not label.
 
+## 24h soak verdict (2026-08-18, full report: tools/e2e/soak/SOAK_VERDICT.md)
+
+**PASS.** 3,502 cycles, 0 crashes, heap flat to the byte, 89,375 records
+at 0.016% drop rate, persistent link held (1 self-recovered blip in 22.8 h),
+2 places/23 h stationary with 0 false alerts (pre-fix: 5 places/30 min),
+46 real assoc events captured overnight. B5 closed.
+
+New: **F15 (P1)** device-table thrash in FM-dense envs — 24k evictions/23 h;
+fix = MAX_DEVICES 48→256 on S3 + eviction protection for fingerprinted rows
+(carry mode low impact — phone DB authoritative; sentinel mode high impact).
+**F16 (P3)** one BLE supervision blip/23 h, self-recovered. **F13r (P3)**
+pace initial flush after resubscribe.
+
 ---
 *Execution plan for F1–F5: see `workplan-p0-and-idf-port.md` (Track A = P0
 fixes on the Arduino build, Track B = IDF port for the persistent link,
