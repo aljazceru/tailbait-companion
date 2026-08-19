@@ -292,9 +292,9 @@ void emitWifiSta(const uint8_t* mac, int8_t rssi, uint8_t ch) {
 }
 
 void emitWifiBeacon(const uint8_t* mac, int8_t rssi, uint8_t ch,
-                    const uint8_t* ssid, uint8_t ssidLen) {
+                    const uint8_t* ssid, uint8_t ssidLen, uint8_t bflags) {
   if (curMode != MODE_CARRY) return;
-  uint8_t p[6 + 1 + 1 + 4 + 1 + 32];
+  uint8_t p[6 + 1 + 1 + 4 + 1 + 32 + 1];
   uint8_t n = 0;
   memcpy(p, mac, 6); n += 6;
   p[n++] = (uint8_t)rssi;
@@ -304,6 +304,7 @@ void emitWifiBeacon(const uint8_t* mac, int8_t rssi, uint8_t ch,
   uint8_t sl = ssidLen > 32 ? 32 : ssidLen;
   p[n++] = sl;
   if (sl && ssid) { memcpy(p + n, ssid, sl); n += sl; }
+  p[n++] = bflags;   // b0: privacy/encrypted (wardriving metadata)
   ringWrite(R_WIFI_BEACON, p, n);
 }
 

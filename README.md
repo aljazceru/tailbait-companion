@@ -70,7 +70,8 @@ default to 247).
   - `02 WIFI_PROBE` mac[6] rssi(i8) ch(u8) t(u32) ssidLen(u8) ssid[]
   - `03 WIFI_STA`  mac[6] rssi(i8) ch(u8) t(u32)
   - `06 WIFI_ASSOC` mac[6] rssi(i8) ch(u8) t(u32) ssidLen(u8) ssid[]  (assoc/reassoc request)
-  - `04 WIFI_BEACON` mac[6] rssi(i8) ch(u8) t(u32) ssidLen(u8) ssid[]
+  - `04 WIFI_BEACON` mac[6] rssi(i8) ch(u8) t(u32) ssidLen(u8) ssid[] flags(u8)
+    (flags b0 = privacy/encrypted — wardriving metadata)
   - `05 ALERT`     score255(u8) places(u8) flags(u8) labelLen(u8) label[]
   - `10 STATUS`    fwMaj fwMin mode subscribed tsync phase placeCnt devCnt
     (u8×8) heap(u32) drops(u32) ble(u32) wifi(u32) cycle(u32) dwell(u16) rsv(u16)

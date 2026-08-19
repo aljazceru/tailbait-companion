@@ -60,7 +60,7 @@ void emitWifiProbe(const uint8_t* mac, int8_t rssi, uint8_t ch,
                    const uint8_t* ssid, uint8_t ssidLen);
 void emitWifiSta(const uint8_t* mac, int8_t rssi, uint8_t ch);
 void emitWifiBeacon(const uint8_t* mac, int8_t rssi, uint8_t ch,
-                    const uint8_t* ssid, uint8_t ssidLen);
+                    const uint8_t* ssid, uint8_t ssidLen, uint8_t bflags = 0);
 // F12: association request record (client joining network w/ SSID)
 void emitWifiAssoc(const uint8_t* mac, int8_t rssi, uint8_t ch,
                    const uint8_t* ssid, uint8_t ssidLen);

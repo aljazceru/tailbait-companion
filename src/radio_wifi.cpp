@@ -130,13 +130,18 @@ static void snifferCb(void* buf, wifi_promiscuous_pkt_type_t /*type*/) {
   }
 
   if (isBeacon) {
-    // stream beacons to phone (hotspot-follow detection); not tracked locally
+    // stream beacons to phone (hotspot-follow + wardriving); not tracked locally
     // (stationary APs would flood the device table; place fingerprints cover them)
     uint8_t sl = 0;
     const uint8_t* ssid = findSsidIe(ies, iesLen, sl);
+    // capability info lives just before the IE area (f+34..35); privacy bit
+    // 0x0010 = encrypted network — wardriving metadata for the phone DB
+    uint16_t caps = ((uint16_t)f[35] << 8) | f[34];
+    uint8_t bflags = (caps & 0x0010) ? 1 : 0;   // b0: privacy/encrypted
     if (beaconGate.allow(tx, now))
-      clink::emitWifiBeacon(tx, rssi, ch, (ssid && sl && sl <= 32) ? ssid : nullptr,
-                            (ssid && sl) ? sl : 0);
+      clink::emitWifiBeacon(tx, rssi, ch,
+                            (ssid && sl && sl <= 32) ? ssid : nullptr,
+                            (ssid && sl) ? sl : 0, bflags);
     return;
   }
 

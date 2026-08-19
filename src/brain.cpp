@@ -163,11 +163,17 @@ uint8_t usedDeviceCount() {
 // A1: eviction candidate = oldest lastSeenMs among devices that are NOT
 // whitelisted, NOT alerted, and seen at <= 1 place (harmless one-placers).
 // Fallback: oldest lastSeenMs overall except whitelisted.
+// F15: Find My fingerprint rows (key starts 'F','M') are exactly the class
+// the detector exists to track across MAC rotation — protect them from the
+// strict eviction pass; the fallback pass may still take them if the table
+// contains nothing else evictable.
+static bool isFmRow(const Device& d) { return d.key[0] == 'F' && d.key[1] == 'M'; }
+
 static Device* pickEvictee(bool strict) {
   Device* best = nullptr;
   for (auto& d : devices) {
     if (!d.used || d.whitelisted) continue;
-    if (strict && (d.alerted || devicePlaceCount(d) > 1)) continue;
+    if (strict && (d.alerted || isFmRow(d) || devicePlaceCount(d) > 1)) continue;
     if (!best || d.lastSeenMs < best->lastSeenMs) best = &d;
   }
   return best;

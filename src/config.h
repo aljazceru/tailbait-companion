@@ -36,7 +36,8 @@ enum Phase : uint8_t { PH_BLE = 0, PH_SNIFF, PH_PLACE, PH_ANALYZE, PH_COUNT };
 static const uint32_t PHASE_MS[PH_COUNT] = { 12000, 8000, 0 /*blocking*/, 0 };
 
 // ================= data model sizes =================
-static const size_t MAX_DEVICES   = 48;
+static const size_t MAX_DEVICES   = 256;  // F15: 48 thrashed in FM-dense envs
+                                           // (24k evictions/23h soak); ~130B/row
 static const size_t MAX_PLACES    = 10;
 static const size_t MAX_STATS     = 8;   // per-device place stats
 static const size_t MAX_FP_APS    = 8;   // place fingerprint AP count
