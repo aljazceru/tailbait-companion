@@ -15,7 +15,7 @@
 > A2 stationary/mobile field runs.
 
 Evidence from the live session of 2025-08-17 (TTGO T-Display classic ESP32,
-Huawei P30 / Android 9, harness APK `../tb-e2e-harness`). Ordered by priority.
+Huawei P30 / Android 9, harness APK `tb-e2e-harness` (bench repo, local)). Ordered by priority.
 
 ## P0 — correctness of the detection core (false positives, live-observed)
 

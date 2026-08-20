@@ -1,8 +1,8 @@
 # TailBait-Companion
 
-ESP32 companion firmware for [TailBait](../tailbait/) — the anti-stalking
+ESP32 companion firmware for [TailBait](https://github.com/aljazceru/tailbait) — the anti-stalking
 detector for Android. Evolved from the standalone
-[tailbait-esp32](../tailbait-esp32/) port into a **dual-mode** device.
+[tailbait-esp32](https://github.com/aljazceru/tailbait-esp32) port into a **dual-mode** device.
 
 Built and verified with PlatformIO for four boards (TTGO T-Display v1.1,
 generic ESP32, ESP32-S3, ESP32-C3).
@@ -139,5 +139,5 @@ Plain boards (esp32dev/S3/C3) build without the display module
 - `SNIFF_DWELL_MS_DEFAULT`, `PHASE_MS` — sniffer cadence.
 - `MAX_*` — memory budget for the device/place tables.
 
-See `../tailbait/docs/esp32-companion-deep-dive.md` for the full design
-rationale (why GATT backhaul, randomization reality, roadmap).
+See [the deep-dive doc](https://github.com/aljazceru/tailbait/blob/main/docs/esp32-companion-deep-dive.md)
+for the full design rationale (why GATT backhaul, randomization reality, roadmap).
